@@ -98,7 +98,7 @@
     "Bee": null
   },
   "Apostolic": {
-    "nt": ["Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "Jude", "Revelation"],
+    "nt": ["Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "1 John", "2 John", "3 John", "Jude", "Revelation"],
     "paul-and-thecla": null,
     "apostles-creed": null,
     "laodiceans": null,
@@ -126,7 +126,6 @@
   },
   "Unknown": {
     "ot": ["Job", "Joel", "Obadiah"],
-    "nt": ["1 John", "2 John", "3 John"],
     "kjv-apocrypha": ["Jdt"],
     "Barn": null,
     "odes-of-solomon": null
