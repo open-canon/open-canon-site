@@ -1,0 +1,134 @@
+{
+  "Primordial / Creation": {
+    "ot": ["Genesis"],
+    "pgp": ["Moses", "Abraham"],
+    "vita-adae-et-evae": null,
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Jub": null,
+    "Bee": null,
+    "adam-and-eve": ["1-adam-and-eve"]
+  },
+  "Antediluvian": {
+    "ot": ["Genesis"],
+    "pgp": ["Moses"],
+    "1En": null,
+    "2En": null,
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Jub": null,
+    "Bee": null,
+    "adam-and-eve": ["2-adam-and-eve"]
+  },
+  "Postdiluvian": {
+    "ot": ["Genesis"],
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Jub": null,
+    "Bee": null
+  },
+  "Patriarchal": {
+    "ot": ["Genesis"],
+    "pgp": ["Abraham"],
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Jub": null,
+    "Bee": null,
+    "T12Patr": ["T12Patr.TReu", "T12Patr.TSim", "T12Patr.TLevi", "T12Patr.TJud", "T12Patr.TIss", "T12Patr.TZeb", "T12Patr.TDan", "T12Patr.TNaph", "T12Patr.TGad", "T12Patr.TAsh", "T12Patr.TJos", "T12Patr.TBenj"]
+  },
+  "Mosaic / Exodus": {
+    "ot": ["Exodus", "Leviticus", "Numbers", "Deuteronomy", "Psalms"],
+    "pgp": ["Moses"],
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Jub": null,
+    "Bee": null
+  },
+  "Conquest and Judges": {
+    "ot": ["Joshua", "Judges", "Ruth", "1 Samuel"],
+    "Jasher": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Bee": null
+  },
+  "United Monarchy": {
+    "ot": ["1 Samuel", "2 Samuel", "1 Kings", "1 Chronicles", "2 Chronicles", "Psalms", "Proverbs", "Ecclesiastes", "Song of Solomon"],
+    "kjv-apocrypha": ["Wis"],
+    "psalms-of-solomon": null,
+    "CaveOfTreasures": null,
+    "PsPhilo": null,
+    "Bee": null,
+    "Kebra-Nagast": null
+  },
+  "Divided Monarchy": {
+    "ot": ["1 Kings", "2 Kings", "2 Chronicles", "Proverbs", "Isaiah", "Jeremiah", "Hosea", "Amos", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah"],
+    "kjv-apocrypha": ["Tob", "PrMan", "1Esd"],
+    "story-of-ahikar": null,
+    "CaveOfTreasures": null,
+    "Bee": null
+  },
+  "Babylonian Exile": {
+    "ot": ["2 Kings", "2 Chronicles", "Psalms", "Jeremiah", "Lamentations", "Ezekiel", "Daniel"],
+    "kjv-apocrypha": ["1Esd", "2Esd", "Bar", "PrAzar", "Sus", "Bel"],
+    "CaveOfTreasures": null
+  },
+  "Second Temple": {
+    "ot": ["Ezra", "Nehemiah", "Esther", "Daniel", "2 Chronicles", "Haggai", "Zechariah", "Malachi"],
+    "kjv-apocrypha": ["1Esd", "AddEsth", "Sir", "1Macc", "2Macc"],
+    "4Macc": null,
+    "letter-of-aristeas": null,
+    "CaveOfTreasures": null
+  },
+  "Life and Ministry of Christ": {
+    "nt": ["Matthew", "Mark", "Luke", "John"],
+    "pgp": ["Joseph Smith--Matthew"],
+    "birth-of-mary": null,
+    "protevangelion": null,
+    "first-infancy-gospel": null,
+    "thomas-infancy-gospel": null,
+    "gospel-of-nicodemus": null,
+    "abgarus-correspondence": null,
+    "gospel-of-peter": null,
+    "CaveOfTreasures": null,
+    "Bee": null
+  },
+  "Apostolic": {
+    "nt": ["Acts", "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians", "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon", "Hebrews", "James", "1 Peter", "2 Peter", "Jude", "Revelation"],
+    "paul-and-thecla": null,
+    "apostles-creed": null,
+    "laodiceans": null,
+    "paul-and-seneca": null,
+    "herod-and-pilate": null,
+    "Bee": null
+  },
+  "Post-Apostolic": {
+    "1Clem": null,
+    "2Clem": null,
+    "Pol": null,
+    "Herm": null,
+    "Bee": null,
+    "Kebra-Nagast": null,
+    "Ign": ["Ign.Eph", "Ign.Magn", "Ign.Trall", "Ign.Rom", "Ign.Phld", "Ign.Smyrn", "Ign.Pol"]
+  },
+  "Latter-day Restoration": {
+    "pgp": ["Moses", "Abraham", "Joseph Smith--Matthew", "Joseph Smith--History", "Articles of Faith"],
+    "bom": null,
+    "dc": null,
+    "Elias": null,
+    "LivingChrist": null,
+    "LoF": ["LoF", "LoFRSE"],
+    "Proclamations": ["Proc1980", "Proc1995", "Proc2020"]
+  },
+  "Unknown": {
+    "ot": ["Job", "Joel", "Obadiah"],
+    "nt": ["1 John", "2 John", "3 John"],
+    "kjv-apocrypha": ["Jdt"],
+    "Barn": null,
+    "odes-of-solomon": null
+  }
+}

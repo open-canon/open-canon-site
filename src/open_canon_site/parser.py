@@ -83,6 +83,7 @@ class DivisionData:
     title: str  # display title
     short_title: str = ""  # conventional/abbreviated name (e.g. "1 Nephi")
     chapters: list[ChapterData] = field(default_factory=list)
+    is_book: bool = True  # False for standalone front matter or a container introduction
 
 
 @dataclass
@@ -651,6 +652,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
                 title=title,
                 short_title=short_title,
                 chapters=chapters,
+                is_book=_is_division_container(div),
             )
 
         # Treat the whole book as a single pseudo-chapter
@@ -677,6 +679,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
         title=title,
         short_title=short_title,
         chapters=chapters,
+        is_book=_is_division_container(div),
     )
 
 
@@ -699,6 +702,8 @@ def _collect_book_divs(divs: list[DivCt], doc_slug: str) -> list[DivisionData]:
                 own_div = _copy_item_with_updates(div, {"content": own_content})
                 own_division = _parse_book_div(own_div, doc_slug)
                 if own_division.chapters:
+                    # Retain its reading URL, but it is not an independent book.
+                    own_division.is_book = False
                     divisions.append(own_division)
                 divisions.extend(_collect_book_divs(child_divisions, doc_slug))
                 continue

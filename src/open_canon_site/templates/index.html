@@ -9,7 +9,31 @@
   <h1>Open Canon Library</h1>
   <p class="subtitle">Select a document below to begin reading.</p>
 
+  {% if periods %}
+  <details class="collection period-collections" id="periods">
+    <summary class="collection-name">Periods</summary>
+    <div class="period-groups">
+      {% for period in periods %}
+      <details class="collection">
+        <summary class="collection-name">{{ period.name }}</summary>
+        {% for entry in period.documents %}
+        <a class="doc-card" href="{{ entry.url }}">
+          <h2>{{ entry.title }}</h2>
+          <p class="meta">
+            {{ entry.subtitle }}
+            &nbsp;·&nbsp;
+            Work ID: {{ entry.work_id }}
+          </p>
+        </a>
+        {% endfor %}
+      </details>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+
   {% if collections %}
+    <section id="library-collections" aria-label="Library collections">
     {% for collection in collections %}
     <details class="collection" open>
       <summary class="collection-name">{{ collection.name }}</summary>
@@ -25,6 +49,7 @@
       {% endfor %}
     </details>
     {% endfor %}
+    </section>
   {% else %}
     <p>No documents found. Add OSIS XML files and regenerate the site.</p>
   {% endif %}

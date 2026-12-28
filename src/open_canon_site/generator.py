@@ -41,6 +41,7 @@ def _make_env() -> Environment:
 
 #: Path to the default collections configuration shipped with the package.
 _DEFAULT_COLLECTIONS_PATH = Path(__file__).parent / "collections.json"
+_DEFAULT_PERIODS_PATH = Path(__file__).parent / "periods.json"
 
 
 @dataclass
@@ -221,6 +222,92 @@ def _group_into_collections(
     return result
 
 
+def _group_into_periods(
+    documents: list[DocumentData],
+    config: dict[str, dict[str, list[str] | None]] | None = None,
+) -> list[dict[str, object]]:
+    """Resolve the independent, book-level Periods index.
+
+    A period maps work IDs to either null (a whole work) or a list of book
+    division IDs scoped to that work. Explicit whole-work entries handle
+    standalone texts and exceptions such as the Book of Mormon. Unclassified
+    books (not their volume or its front matter) fall back to Unknown.
+    """
+    if config is None:
+        config = json.loads(_DEFAULT_PERIODS_PATH.read_text(encoding="utf-8"))
+
+    # Build the collection units independently of ordinary library collections.
+    whole_work_ids = {
+        work_id.casefold()
+        for works in config.values()
+        for work_id, book_ids in works.items()
+        if book_ids is None
+    }
+    split_work_ids = {
+        work_id.casefold()
+        for works in config.values()
+        for work_id, book_ids in works.items()
+        if book_ids is not None
+    }
+    units: dict[tuple[str, str | None], list[CollectionEntry]] = {}
+    for doc in documents:
+        work_id = doc.work_id.casefold()
+        books = [div for div in doc.divisions if div.is_book and div.chapters]
+        split = work_id not in whole_work_ids and (work_id in split_work_ids or len(books) > 1)
+        if split and books:
+            for div in books:
+                n = len(div.chapters)
+                entry = CollectionEntry(
+                    title=div.short_title or div.title,
+                    url=f"{doc.slug}/{div.slug}/{div.chapters[0].slug}.html",
+                    doc_slug=doc.slug,
+                    work_id=doc.work_id,
+                    subtitle=f"{n} chapter{'s' if n != 1 else ''}",
+                )
+                units.setdefault((work_id, div.div_id.casefold()), []).append(entry)
+        else:
+            n = len(doc.divisions)
+            entry = CollectionEntry(
+                title=doc.title,
+                url=f"{doc.slug}/index.html",
+                doc_slug=doc.slug,
+                work_id=doc.work_id,
+                subtitle=f"{n} division{'s' if n != 1 else ''}",
+            )
+            units.setdefault((work_id, None), []).append(entry)
+
+    # Match selectors in curated order; overlaps across periods are intentional.
+    grouped: dict[str, list[CollectionEntry]] = {}
+    classified: set[tuple[str, str | None]] = set()
+    for name, works in config.items():
+        entries: list[CollectionEntry] = []
+        seen_urls: set[str] = set()
+        for work_id, book_ids in works.items():
+            keys = (
+                [(work_id.casefold(), None)]
+                if book_ids is None
+                else [(work_id.casefold(), book_id.casefold()) for book_id in book_ids]
+            )
+            for key in keys:
+                for entry in units.get(key, []):
+                    classified.add(key)
+                    if entry.url not in seen_urls:
+                        entries.append(entry)
+                        seen_urls.add(entry.url)
+        grouped[name] = entries
+
+    unknown = grouped.setdefault("Unknown", [])
+    seen_unknown = {entry.url for entry in unknown}
+    for key, entries in units.items():
+        if key not in classified:
+            for entry in entries:
+                if entry.url not in seen_unknown:
+                    unknown.append(entry)
+                    seen_unknown.add(entry.url)
+
+    return [{"name": name, "documents": entries} for name, entries in grouped.items() if entries]
+
+
 # ---------------------------------------------------------------------------
 # Template context helpers
 # ---------------------------------------------------------------------------
@@ -274,7 +361,11 @@ def _generate_index(
     template = env.get_template("index.html")
     grouped = _group_into_collections(documents, collections)
     html = template.render(
-        documents=documents, collections=grouped, version=__version__, changelog_url=changelog_url
+        documents=documents,
+        collections=grouped,
+        periods=_group_into_periods(documents),
+        version=__version__,
+        changelog_url=changelog_url,
     )
     (output_dir / "index.html").write_text(html, encoding="utf-8")
 

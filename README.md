@@ -60,6 +60,25 @@ If you provide a custom collections file with `--collections`, the collections
 themselves follow the JSON array order, and the books within each collection
 follow the `work_ids` list order.
 
+### Periods index
+
+The library index has a separate, expandable **Periods** section grouping works
+by their claimed narrative period first, claimed date of origin second, and
+scholarly composition consensus third. Its curated taxonomy is maintained in
+`src/open_canon_site/periods.json` independently of ordinary collections (including
+custom `--collections` files).
+
+Each period maps a work ID to `null` for a whole-work entry or an array of actual
+OSIS book division IDs scoped to that work. A work or book can appear in more
+than one period. Unclassified books and works appear under Unknown; anthology
+introductions are not listed as separate books. Latter-day restored ancient
+texts appear in both the Restoration and their applicable ancient periods; the
+Book of Mormon is a whole-work Restoration entry. Periods are navigation
+metadata, not claims about historical authenticity.
+
+When adding or updating texts, follow
+[the period categorization skill](.agents/skills/categorize-text-periods/SKILL.md).
+
 ## Scrapers
 
 The repository also ships scrapers that fetch public-domain texts and write the OSIS XML
