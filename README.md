@@ -101,6 +101,7 @@ Common options (accepted by every scraper and by `all`):
 | `lds-proclamations` | [churchofjesuschrist.org](https://www.churchofjesuschrist.org/study/scriptures/the-family-a-proclamation-to-the-world) | `lds_proclamations.xml` (1980, 1995 and 2020 official proclamations; option: `--lang eng`) |
 | `lds-living-christ` | [churchofjesuschrist.org](https://www.churchofjesuschrist.org/study/manual/the-living-christ-the-testimony-of-the-apostles/the-living-christ-the-testimony-of-the-apostles) | `the_living_christ.xml` (option: `--lang eng`) |
 | `lectures-on-faith` | [lecturesonfaith.com](https://lecturesonfaith.com/) | `lectures_on_faith.xml` (book group: the canonical 1835 edition as `LoF`, and the site's Revised Standard Edition as non-canonical `LoFRSE`) |
+| `elias` | [Project Gutenberg](https://www.gutenberg.org/ebooks/37718), Whitney's 1914 revised edition | `elias.xml` |
 
 Tests that hit the network are skipped unless `OPEN_CANON_NETWORK_TESTS=1` is set.
 

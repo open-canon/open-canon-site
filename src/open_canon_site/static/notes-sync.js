@@ -23,7 +23,7 @@
 
   /** All verse elements in reading order */
   const verseEls = /** @type {HTMLElement[]} */ (
-    Array.from(document.querySelectorAll(".verse[data-verse]"))
+    Array.from(document.querySelectorAll(".verse[data-verse], .l[data-verse]"))
   );
 
   let ticking = false;
@@ -94,10 +94,10 @@
     }
 
     // Also highlight the verse in the main text
-    document.querySelectorAll(".verse.note-highlighted").forEach((el) => {
+    document.querySelectorAll(".verse.note-highlighted, .l.note-highlighted").forEach((el) => {
       el.classList.remove("note-highlighted");
     });
-    const verseEl = document.querySelector(`.verse[data-verse="${CSS.escape(vid)}"]`);
+    const verseEl = document.querySelector(`.verse[data-verse="${CSS.escape(vid)}"], .l[data-verse="${CSS.escape(vid)}"]`);
     if (verseEl && noteMap.has(vid)) {
       verseEl.classList.add("note-highlighted");
     }

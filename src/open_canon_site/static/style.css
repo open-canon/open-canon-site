@@ -237,7 +237,7 @@ details.nav-section[open] > summary::after {
   transition: background .2s;
 }
 
-.verse.note-highlighted { background: var(--color-highlight); }
+.verse.note-highlighted, .l.note-highlighted { background: var(--color-highlight); }
 
 .verse-number {
   display: inline-block;
@@ -296,7 +296,10 @@ details.nav-section[open] > summary::after {
 
 /* Poetry */
 .lg { margin: .5rem 0; }
-.l  { padding-left: 2rem; font-family: var(--font-serif); font-size: 1.05rem; }
+.l  { padding-left: calc(2rem + min(20%, var(--poetry-indent, 0) * .5rem)); font-family: var(--font-serif); font-size: 1.05rem; }
+.l:has(.poetry-line-number) { display: flex; align-items: baseline; gap: .75rem; justify-content: space-between; }
+.poetry-line-text { min-width: 0; }
+.poetry-line-number { flex-shrink: 0; color: var(--color-muted); font-size: .8em; font-variant-numeric: tabular-nums; }
 .q  { padding-left: 2rem; font-family: var(--font-serif); font-size: 1.05rem; margin: .2rem 0; }
 .q-1 { padding-left: 1rem; }
 .q-2 { padding-left: 2rem; }
