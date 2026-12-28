@@ -12,6 +12,7 @@ from pyosis.generated.osis_core_2_1_1 import (
     ChapterCt,
     DivCt,
     HeadCt,
+    LCt,
     NoteCt,
     OsisDivs,
     OsisTextCt,
@@ -337,6 +338,11 @@ def _extract_notes_from_item(
         ]
 
     notes: list[NoteData] = []
+
+    # Unlike unnumbered prose blocks, an identified poetic line is a citation
+    # target in its own right, so synchronize its notes at that line.
+    if isinstance(item, LCt) and item.osis_id:
+        context_id = " ".join(item.osis_id)
 
     content = getattr(item, "content", None)
     if isinstance(content, list):

@@ -112,7 +112,7 @@ def _render_item(item: Any, nc: list[int]) -> str:
     if isinstance(item, LgCt):
         return f'<div class="lg">{render_content(_container_children(item), nc)}</div>'
     if isinstance(item, LCt):
-        return f'<div class="l">{render_content(item.content, nc)}</div>'
+        return _render_line(item, nc)
     if isinstance(item, QCt):
         level = getattr(item, "level", 1) or 1
         return f'<div class="q q-{level}">{render_content(item.content, nc)}</div>'
@@ -148,6 +148,24 @@ def _render_item(item: Any, nc: list[int]) -> str:
     if children:
         return render_content(children, nc)
     return ""
+
+
+def _render_line(item: LCt, nc: list[int]) -> str:
+    """Render poetic lines, preserving optional source numbers and indent levels."""
+    attrs = 'class="l"'
+    if item.level and item.level > 1:
+        attrs += f' style="--poetry-indent: {item.level - 1}"'
+    if item.osis_id:
+        line_id = html.escape(" ".join(item.osis_id), quote=True)
+        attrs += f' id="v-{line_id}" data-verse="{line_id}"'
+    content = render_content(item.content, nc)
+    if item.n:
+        number = html.escape(str(item.n))
+        content = (
+            f'<span class="poetry-line-text">{content}</span>'
+            f'<span class="poetry-line-number">{number}</span>'
+        )
+    return f"<div {attrs}>{content}</div>"
 
 
 # ---------------------------------------------------------------------------
