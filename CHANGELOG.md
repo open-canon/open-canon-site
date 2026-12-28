@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.19.0 (2026-12-28)
+
+### Features
+
+- **texts**: Add Elias (1914) OSIS text
+  ([`b127db6`](https://github.com/open-canon/open-canon-site/commit/b127db63d6cc77eac9ca1ebe51bb4fb1b881cb20))
+
+
 ## v1.18.0 (2026-11-11)
 
 ### Bug Fixes
