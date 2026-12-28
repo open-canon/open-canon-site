@@ -2,6 +2,19 @@
 
 <!-- version list -->
 
+## v1.20.0 (2026-12-28)
+
+### Bug Fixes
+
+- Classify Johannine epistles as Apostolic
+  ([`ad77e84`](https://github.com/open-canon/open-canon-site/commit/ad77e845110d55c4ccf5df397b769946f26cb62d))
+
+### Features
+
+- Add Periods collections to the library index
+  ([`6879566`](https://github.com/open-canon/open-canon-site/commit/687956634b7f04e85f69a676b21f86eb07cac088))
+
+
 ## v1.19.0 (2026-12-28)
 
 ### Features
