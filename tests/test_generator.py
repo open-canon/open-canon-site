@@ -403,7 +403,8 @@ def test_collection_osis_ids_order_preserved(output_dir, tmp_path):
     generate_site([osis_path], output_dir, collections_path=custom_collections)
     html = (output_dir / "index.html").read_text()
 
-    assert html.index("Book B") < html.index("Book A")
+    ordinary = html.split('id="library-collections"', 1)[1]
+    assert ordinary.index("Book B") < ordinary.index("Book A")
 
 
 def test_collection_osis_ids_prevents_doc_from_appearing_in_other(output_dir, tmp_path):
