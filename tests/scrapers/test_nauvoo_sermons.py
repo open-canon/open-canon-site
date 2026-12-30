@@ -1,5 +1,6 @@
 """Checks for the Nauvoo sermon sources and the collection's reading order."""
 
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -7,8 +8,10 @@ from bs4 import BeautifulSoup
 from open_canon_site.generator import generate_site
 from open_canon_site.parser import parse_osis_file
 from open_canon_site.scrapers.nauvoo_sermons import (
+    DUNFORD,
     FILENAME,
     _commentary,
+    _grove_verses,
     _publication,
     _reports,
 )
@@ -114,3 +117,40 @@ def test_omitted_diary_still_bounds_the_previous_report(change):
     )
     with pytest.raises(ValueError, match="Incomplete or reordered"):
         _reports(html, headings, date)
+
+
+def test_grove_parallel_passages(tmp_path):
+    """Each address opens at a parallel passage in the original witness's order."""
+    grove = parse_osis_file(DOCUMENT).divisions[1]
+    generate_site([DOCUMENT], tmp_path)
+    numbers = [list(range(1, 28)), [1, 11, 5, 13, 16], [13, 16, 21], [1]]
+    for chapter, expected in zip(grove.chapters, numbers, strict=True):
+        page = tmp_path / "nauvoosermons" / grove.slug / (chapter.slug + ".html")
+        soup = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+        assert [int(v.get_text(strip=True)) for v in soup.select(".verse-number")] == expected
+        assert [v["id"] for v in soup.select(".verse")] == [
+            f"v-{chapter.chapter_id}.{n}" for n in expected
+        ]
+        assert DUNFORD in [a["href"] for a in soup.select(".chapter-summary a")]
+        assert not soup.select_one(".chapter-body:not(.chapter-body-trailing) p")
+        if chapter.number == "2":
+            assert "82 psalm" in soup.select_one(".chapter-body-trailing").get_text()
+            assert "82 psalm" not in soup.select(".verse-text")[-1].get_text()
+
+
+def test_grove_missing_or_duplicated_boundary(monkeypatch):
+    """Stop rather than silently renumbering an edited transcription."""
+    from open_canon_site.scrapers.nauvoo_sermons import GROVE_STARTS
+
+    monkeypatch.setitem(GROVE_STARTS, "Witness", ((1, "First"), (3, "Third")))
+    for html in ("<p>First only.</p>", "<p>First Third Third</p>"):
+        with pytest.raises(ValueError, match="Missing or ambiguous"):
+            _grove_verses(
+                ET.Element("div", osisID="Grove.1"),
+                BeautifulSoup(html, "html.parser").select("p"),
+                "Witness",
+            )
+    html = "<p>First[?]—Third &amp; last.</p>"
+    chapter = ET.Element("div", osisID="Grove.1")
+    _grove_verses(chapter, BeautifulSoup(html, "html.parser").select("p"), "Witness")
+    assert [v.text for v in chapter] == ["First[?]—", "Third & last."]

@@ -1,6 +1,6 @@
 """Collect the April and June 1844 Nauvoo sermons as parallel reports.
 
-Keep the sources' paragraph boundaries and manuscript corrections. Chapter
+Keep manuscript corrections and align June passages with Dunford’s numbers. Chapter
 numbers identify accounts within a book, not the order in which notes were taken.
 """
 
@@ -49,6 +49,58 @@ JUNE_SECTIONS = (
     "Joseph Smith Diary, by Willard Richards",
     "William Clayton Diary",
 )
+
+
+DUNFORD = "https://brotherdunford.org/pdf/SermonGrove.pdf"
+
+# Parallel passages in Dunford's numbered edition (Teachings, pp. 369–376).
+# Match the witnesses' own words, not the wording of the later compilation.
+# A report can omit passages or revisit an earlier one (McIntire 11 → 5).
+GROVE_STARTS: dict[str, tuple[tuple[int | None, str], ...]] = {
+    "Thomas Bullock Report": (
+        (1, "Prayer by N Whitney"),
+        (2, "It is altogr. correct"),
+        (3, "it has been my intentn."),
+        (4, "the plurarlity of"),
+        (5, "I have always decld."),
+        (6, "our text says"),
+        (7, "John was one of the men"),
+        (8, "Paul says there are gods many"),
+        (9, "mankind verily say that"),
+        (10, "some say I do not"),
+        (11, "the head God—organized"),
+        (12, "in the very beginning"),
+        (13, "Men say there is one"),
+        (14, "I learned a test."),
+        (15, "if Abra. reasoned"),
+        (16, "I want you all to pay"),
+        (17, "I have reason to think"),
+        (18, "I want to stick to my"),
+        (19, "they found fault with"),
+        (20, "go & read the vision"),
+        (21, "Paul—says there is one"),
+        (22, "the Scrip are a very"),
+        (23, "John sd. he was a"),
+        (24, "old Catholic Church is"),
+        (25, "I testify again as God"),
+        (26, "God always sent a new"),
+        (27, "did I build on anotr."),
+    ),
+    "George Laub Journal": (
+        (13, "The Scripture Say I and"),
+        (16, "as the Savior did or as"),
+        (21, "the Scripture Say those"),
+    ),
+    "McIntire Minute Book": (
+        (1, "Sunday the 16th of June"),
+        (11, "He then preceded to"),
+        (5, "and that God was a"),
+        (13, "he quoted the 17th of"),
+        (16, "Jesus said that all"),
+        (None, "and also the 82 psalm"),  # Psalm 82:1 has no direct parallel in Dunford.
+    ),
+    "Alexander Neibaur Diary": ((1, "Preached from 1"),),
+}
 
 
 def _reports(html: str, headings: tuple[str, ...], closing_date: str) -> dict[str, list[Tag]]:
@@ -176,7 +228,43 @@ def _paragraph(parent: ET.Element, p: Tag) -> None:
         node.text = node.text.rstrip()
 
 
-def _chapter(book: ET.Element, label: str, paragraphs: list[Tag], source: str, url: str) -> None:
+def _grove_verses(chapter: ET.Element, paragraphs: list[Tag], heading: str) -> None:
+    """Keep manuscript order and assign Dunford numbers at verified passage starts.
+
+    Raises:
+        ValueError: If a boundary moves, disappears, or becomes ambiguous.
+    """
+    if any(p.find(True) for p in paragraphs):
+        raise ValueError(f"Review new inline markup in {heading}")
+    text = normalize_whitespace(" ".join(p.get_text() for p in paragraphs))
+    starts = GROVE_STARTS[heading]
+    for index, (number, opening) in enumerate(starts):
+        if not text.startswith(opening):
+            raise ValueError(f"Unexpected start of {heading} at {opening!r}")
+        if index + 1 < len(starts):
+            marker = starts[index + 1][1]
+            if text.count(marker) != 1:
+                raise ValueError(f"Missing or ambiguous boundary in {heading}: {marker}")
+            boundary = text.index(marker)
+            passage, text = text[:boundary], text[boundary:]
+        else:
+            passage = text
+        if number is None:
+            ET.SubElement(chapter, "p").text = passage.rstrip()
+        else:
+            verse_id = f"{chapter.attrib['osisID']}.{number}"
+            ET.SubElement(chapter, "verse", osisID=verse_id).text = passage.rstrip()
+
+
+def _chapter(
+    book: ET.Element,
+    label: str,
+    paragraphs: list[Tag],
+    source: str,
+    url: str,
+    *,
+    grove_heading: str | None = None,
+) -> None:
     """Add one named account with a source caption and local chapter number.
 
     Raises:
@@ -191,8 +279,19 @@ def _chapter(book: ET.Element, label: str, paragraphs: list[Tag], source: str, u
     caption = ET.SubElement(summary, "p")
     caption.text = source + " "
     ET.SubElement(caption, "a", href=url).text = "View source"
-    for p in paragraphs:
-        _paragraph(chapter, p)
+    if grove_heading is None:
+        for p in paragraphs:
+            _paragraph(chapter, p)
+        return
+
+    caption[-1].tail = " · "
+    ET.SubElement(caption, "a", href=DUNFORD).text = "Dunford’s verse numbers"
+    caption[-1].tail = " indicate approximate parallels. Gaps reflect shorter accounts."
+    if grove_heading == "McIntire Minute Book":
+        caption[
+            -1
+        ].tail += " McIntire records verse 11 before verse 5. His closing reference to Psalm 82:1 has no direct match."
+    _grove_verses(chapter, paragraphs, grove_heading)
 
 
 def convert(april: str, june: str, times: str, expositor: str) -> str:
@@ -216,7 +315,7 @@ def convert(april: str, june: str, times: str, expositor: str) -> str:
         "BYU Religious Studies Center. Editorial footnote calls omitted. Printed compilation from "
         "Times and Seasons 5, no. 15. Appendix excerpts transcribed by Wikisource contributors."
     )
-    for url in (APRIL, JUNE, TIMES, EXPOSITOR):
+    for url in (APRIL, JUNE, TIMES, EXPOSITOR, DUNFORD):
         ET.SubElement(work, "source").text = url
     ET.SubElement(work, "refSystem").text = WORK
     group = ET.SubElement(text, "div", type="bookGroup", subType="x-parallelAccounts", osisID=WORK)
@@ -279,7 +378,7 @@ def convert(april: str, june: str, times: str, expositor: str) -> str:
         source = "June 16, 1844 · The Words of Joseph Smith · " + heading
         if heading == "Thomas Bullock Report":
             source += ". This report underlies History of the Church, 6:473–479."
-        _chapter(grove, label, reports[heading], source, JUNE)
+        _chapter(grove, label, reports[heading], source, JUNE, grove_heading=heading)
 
     ET.indent(root, space="  ")
     return ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n"
