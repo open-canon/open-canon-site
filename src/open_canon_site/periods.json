@@ -120,6 +120,7 @@
     "bom": null,
     "dc": null,
     "Elias": null,
+    "NauvooSermons": ["KFD", "Grove"],
     "LivingChrist": null,
     "LoF": ["LoF", "LoFRSE"],
     "Proclamations": ["Proc1980", "Proc1995", "Proc2020"]

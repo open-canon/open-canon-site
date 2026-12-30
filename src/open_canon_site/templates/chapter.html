@@ -45,8 +45,8 @@
              {% if div.slug == current_div.slug %}class="active"{% endif %}>
             {{ div.short_title if div.short_title else div.title }}
           </a>
-          {# Chapter list for the current division #}
-          {% if div.slug == current_div.slug and div.chapters %}
+          {# Parallel accounts share a chapter list across books. #}
+          {% if div.chapters and (div.slug == current_div.slug or current_doc.shared_contents) %}
           <ul class="nav-chapter-list">
             {% for chap in div.chapters %}
             <li>
@@ -126,12 +126,12 @@
     {# Prev / next chapter navigation #}
     <nav class="chapter-nav" aria-label="Chapter navigation">
       {% if prev_chapter_url %}
-        <a href="{{ '../../' }}{{ prev_chapter_url }}">&larr; Previous chapter</a>
+        <a href="{{ '../../' }}{{ prev_chapter_url }}">&larr; Previous{% if not current_doc.shared_contents %} chapter{% endif %}</a>
       {% else %}
         <span></span>
       {% endif %}
       {% if next_chapter_url %}
-        <a href="{{ '../../' }}{{ next_chapter_url }}">Next chapter &rarr;</a>
+        <a href="{{ '../../' }}{{ next_chapter_url }}">Next{% if not current_doc.shared_contents %} chapter{% endif %} &rarr;</a>
       {% endif %}
     </nav>
 

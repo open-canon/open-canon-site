@@ -1,0 +1,91 @@
+"""Checks for the Nauvoo sermon sources and the collection's reading order."""
+
+from pathlib import Path
+
+import pytest
+from bs4 import BeautifulSoup
+from open_canon_site.generator import generate_site
+from open_canon_site.parser import parse_osis_file
+from open_canon_site.scrapers.nauvoo_sermons import (
+    FILENAME,
+    _commentary,
+    _publication,
+    _reports,
+)
+
+DOCUMENT = Path(__file__).resolve().parents[2] / "open-canon-osis-documents" / FILENAME
+
+
+def test_report_boundaries_and_corrections():
+    """Retain the first unheaded report, excluding note calls and unrelated diaries."""
+    reports = _reports(
+        '<div class="content-body-pane">'
+        '<p><a class="a-ref" href="#_note-1">[1]</a> 3 1/<wbr>4 P. M.—Joseph</p>'
+        '<p class="p-h2">Samuel W. Richards Record <a class="a-ref">[118]</a></p>'
+        "<p>Not God from all Eternity.</p>"
+        '<p class="p-h2">George Laub Journal</p>'
+        '<p>April the 6th, 1843 <a class="a-ref">[124]</a> By Joseph Smith our Prophet</p>'
+        '<p>—7 April 1844 (2)</p><p class="p-notes">Notes</p><p>Editorial text</p></div>',
+        "Joseph Smith Diary",
+    )
+    assert reports["Joseph Smith Diary"][0].get_text(strip=True) == "3 1/4 P. M.—Joseph"
+    assert list(reports) == [
+        "Joseph Smith Diary",
+        "Samuel W. Richards Record",
+        "George Laub Journal",
+    ]
+    assert [p.get_text() for p in reports["George Laub Journal"]] == [
+        "April the 6th, 1843  By Joseph Smith our Prophet"
+    ]
+
+
+def test_publication_joins_pages_and_rejects_partial_minutes():
+    """Join the broken sentence on pages 612–613 and exclude the next article."""
+    start = (
+        "<p>Earlier minutes</p><p>The president having arrived; the choir sang a hymn.</p>"
+        "<p>King Follett, who was crushed to death</p><p>(page 612)</p><p>in a well,</p>"
+    )
+    with pytest.raises(ValueError):
+        _publication(start)
+    pages = "".join(f"<p>(page {n})</p><p>continued.</p>" for n in range(613, 617))
+    end = "<p>The choir sung a hymn at half past five o'clock and dismissed with a benediction.</p>"
+    result = _publication(start + pages + end + "<p>(To be continued.)</p>")
+    assert result[1].get_text().startswith("King Follett, who was crushed to death in a well,")
+    assert result[-1].get_text().endswith("benediction.")
+
+
+def test_commentary_excludes_column_label():
+    """Join the editorial text across a Wikisource column marker."""
+    html = (
+        "<p>Among the many items of false doctrine … innumerable Gods … and thine "
+        '<span class="wst-pagebreak">page 2, col. B</span>honor, power and glory</p>'
+        "<p>Other matter</p><p><i>Resolved 2nd</i>, Inasmuch as … plurality of Gods</p>"
+    )
+    excerpts = _commentary(html)
+    assert len(excerpts) == 2
+    assert excerpts[0].get_text().endswith("thine honor, power and glory")
+
+
+def test_sermons_share_contents_but_restart_numbering(tmp_path):
+    """Read the collection from both books, including the unnumbered appendix."""
+    kfd, grove = parse_osis_file(DOCUMENT).divisions
+    assert [c.number for c in kfd.chapters] == ["1", "2", "3", "4", "5", "6", "7", ""]
+    assert [c.number for c in grove.chapters] == ["1", "2", "3", "4"]
+    assert "Times and Seasons" in kfd.chapters[6].title
+    assert "Appendix" in kfd.chapters[-1].title
+    assert "Neibaur" in grove.chapters[-1].title
+    generate_site([DOCUMENT], tmp_path)
+    for book in (kfd, grove):
+        path = tmp_path / "nauvoosermons" / book.slug / (book.chapters[0].slug + ".html")
+        page = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        links = page.select(".nav-chapter-list a")
+        assert [a.get_text(strip=True) for a in links] == [
+            c.title for b in (kfd, grove) for c in b.chapters
+        ]
+        assert all((path.parent / a["href"]).is_file() for a in links)
+    appendix = tmp_path / "nauvoosermons" / kfd.slug / (kfd.chapters[-1].slug + ".html")
+    body = BeautifulSoup(appendix.read_text(encoding="utf-8"), "html.parser").select_one(
+        ".chapter-body"
+    )
+    assert "attendance" in body.get_text()
+    assert "innumerable Gods" in body.get_text()

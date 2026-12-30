@@ -9,6 +9,7 @@ from open_canon_site.scrapers.churchofjesuschrist.standard_works import SPEC as 
 from open_canon_site.scrapers.ebible.kjv_apocrypha import SPEC as KJV_APOCRYPHA
 from open_canon_site.scrapers.gutenberg.elias import SPEC as ELIAS
 from open_canon_site.scrapers.lecturesonfaith.lectures_on_faith import SPEC as LECTURES_ON_FAITH
+from open_canon_site.scrapers.nauvoo_sermons import SPEC as NAUVOO_SERMONS
 from open_canon_site.scrapers.sacred_texts.book_of_the_bee import SPEC as BOOK_OF_THE_BEE
 from open_canon_site.scrapers.sacred_texts.cave_of_treasures import SPEC as CAVE_OF_TREASURES
 from open_canon_site.scrapers.sacred_texts.enoch import SPEC as ENOCH
@@ -44,6 +45,7 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     LDS_PROCLAMATIONS,
     LDS_LIVING_CHRIST,
     LECTURES_ON_FAITH,
+    NAUVOO_SERMONS,
     ELIAS,
 )
 """All registered scrapers in the order ``open-canon-scrape all`` runs them."""

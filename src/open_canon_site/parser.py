@@ -98,6 +98,7 @@ class DocumentData:
     title: str  # display title
     divisions: list[DivisionData] = field(default_factory=list)
     source_path: Path | None = None
+    shared_contents: bool = False  # Show parallel accounts across books in one reading menu.
 
 
 # ---------------------------------------------------------------------------
@@ -763,6 +764,10 @@ def parse_osis_text(osis_text: OsisTextCt, source_path: Path | None = None) -> D
         title=title,
         divisions=divisions,
         source_path=source_path,
+        shared_contents=any(
+            div.type_value == OsisDivs.BOOK_GROUP and div.sub_type == "x-parallelAccounts"
+            for div in osis_text.div
+        ),
     )
 
 
