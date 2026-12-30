@@ -10,6 +10,7 @@ from open_canon_site.parser import (
     NoteData,
     _slugify,
     _text_of,
+    parse_osis_file,
     parse_osis_text,
 )
 
@@ -659,3 +660,18 @@ def test_notes_in_sub_titles_move_to_the_following_verse():
     heading = verse.heading[0]
     assert any(isinstance(i, tuple) and i[0] == "note_marker" for i in heading.content)
     assert "Chap. ii" not in _text_of([heading])
+
+
+def test_long_text_after_manuscript_correction(tmp_path):
+    """Keep the entire text between two inline tags across XML input buffers."""
+    passage = "a long passage " * 5000
+    path = tmp_path / "report.xml"
+    xml = _make_osis_xml(
+        '<div type="book" osisID="Test"><div type="chapter" osisID="Test.1">'
+        '<p><hi type="line-through">first</hi>'
+        f'{passage}<hi type="underline">last</hi></p></div></div>',
+        work_id="Test",
+    )
+    path.write_text(xml, encoding="utf-8")
+    paragraph = parse_osis_file(path).divisions[0].chapters[0].body[0]
+    assert paragraph.content[1] == passage
