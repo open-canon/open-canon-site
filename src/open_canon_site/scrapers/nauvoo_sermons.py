@@ -29,9 +29,32 @@ FILENAME = "nauvoo-sermons.xml"
 NS = "http://www.bibletechnologies.net/2003/OSIS/namespace"
 
 
-def _reports(html: str, first: str) -> dict[str, list[Tag]]:
+APRIL_SECTIONS = (
+    "Joseph Smith Diary",
+    "Wilford Woodruff Diary",
+    "Thomas Bullock Report",
+    "William Clayton Report",
+    "Samuel W. Richards Record",
+    "Joseph Fielding Diary",
+    "Willard Richards Diary",
+    "William Clayton Diary",
+    "George Laub Journal",
+)
+
+JUNE_SECTIONS = (
+    "Thomas Bullock Report",
+    "George Laub Journal",
+    "McIntire Minute Book",
+    "Alexander Neibaur Diary",
+    "Joseph Smith Diary, by Willard Richards",
+    "William Clayton Diary",
+)
+
+
+def _reports(html: str, headings: tuple[str, ...], closing_date: str) -> dict[str, list[Tag]]:
     """Group BYU paragraphs by reporter, stopping before the editorial notes.
 
+    Validate every boundary, including diaries omitted from the collection.
     The first report has no heading. The date line before Notes closes the
     edition, whereas Laub's own date at the start of his report belongs to it.
 
@@ -42,20 +65,32 @@ def _reports(html: str, first: str) -> dict[str, list[Tag]]:
         ValueError: If a section boundary is missing or repeated.
     """
     soup = BeautifulSoup(html, "html.parser")
+    first = headings[0]
     reports: dict[str, list[Tag]] = {first: []}
+    closed = False
     heading = first
     for p in soup.select(".content-body-pane > p"):
         for ref in p.select("a.a-ref"):
             ref.decompose()
         line = normalize_whitespace(p.get_text())
         if "p-notes" in p.get("class", []):
+            if not closed or tuple(reports) != headings or not all(reports.values()):
+                raise ValueError(
+                    f"Incomplete or reordered reports before {closing_date}: {list(reports)}"
+                )
             return reports
-        if "p-h2" in p.get("class", []):
+        if not line:
+            continue
+        if closed:
+            raise ValueError(f"Unexpected content after {closing_date}")
+        if line == closing_date:
+            closed = True
+        elif "p-h2" in p.get("class", []):
             if line in reports:
                 raise ValueError(f"Repeated heading: {line}")
             heading = line
             reports[heading] = []
-        elif line and not line.startswith(("—7 April 1844", "—16 June 1844")):
+        else:
             reports[heading].append(p)
     raise ValueError(f"Missing end of {first}")
 
@@ -189,7 +224,7 @@ def convert(april: str, june: str, times: str, expositor: str) -> str:
 
     kfd = ET.SubElement(group, "div", type="book", osisID="KFD")
     ET.SubElement(kfd, "title", type="main").text = "King Follett Discourse"
-    reports = _reports(april, "Joseph Smith Diary")
+    reports = _reports(april, APRIL_SECTIONS, "—7 April 1844 (2)")
     for heading, label in [
         ("Joseph Smith Diary", "Willard Richards (Joseph Smith’s journal)"),
         ("Samuel W. Richards Record", "Samuel W. Richards"),
@@ -234,7 +269,7 @@ def convert(april: str, june: str, times: str, expositor: str) -> str:
 
     grove = ET.SubElement(group, "div", type="book", osisID="Grove")
     ET.SubElement(grove, "title", type="main").text = "Sermon at the Grove"
-    reports = _reports(june, "Thomas Bullock Report")
+    reports = _reports(june, JUNE_SECTIONS, "—16 June 1844 (1)")
     for heading, label in [
         ("Thomas Bullock Report", "Thomas Bullock"),
         ("McIntire Minute Book", "William P. McIntire"),

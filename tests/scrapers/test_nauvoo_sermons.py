@@ -26,7 +26,8 @@ def test_report_boundaries_and_corrections():
         '<p class="p-h2">George Laub Journal</p>'
         '<p>April the 6th, 1843 <a class="a-ref">[124]</a> By Joseph Smith our Prophet</p>'
         '<p>—7 April 1844 (2)</p><p class="p-notes">Notes</p><p>Editorial text</p></div>',
-        "Joseph Smith Diary",
+        ("Joseph Smith Diary", "Samuel W. Richards Record", "George Laub Journal"),
+        "—7 April 1844 (2)",
     )
     assert reports["Joseph Smith Diary"][0].get_text(strip=True) == "3 1/4 P. M.—Joseph"
     assert list(reports) == [
@@ -89,3 +90,27 @@ def test_sermons_share_contents_but_restart_numbering(tmp_path):
     )
     assert "attendance" in body.get_text()
     assert "innumerable Gods" in body.get_text()
+
+
+@pytest.mark.parametrize("change", ["missing", "renamed", "reordered", "no date"])
+def test_omitted_diary_still_bounds_the_previous_report(change):
+    """A broken Fielding heading must never append his diary to Richards's account."""
+    headings = ("Samuel W. Richards Record", "Joseph Fielding Diary", "Willard Richards Diary")
+    fielding = '<p class="p-h2">Joseph Fielding Diary</p><p>I have evidence enough</p>'
+    willard = '<p class="p-h2">Willard Richards Diary</p><p>people special conference.</p>'
+    date = "—7 April 1844 (2)"
+    sections = fielding + willard
+    if change == "missing":
+        sections = sections.replace('<p class="p-h2">Joseph Fielding Diary</p>', "")
+    elif change == "renamed":
+        sections = sections.replace("Fielding", "Field")
+    elif change == "reordered":
+        sections = willard + fielding
+    html = (
+        '<div class="content-body-pane"><p>Not God from all Eternity.</p>'
+        + sections
+        + ("" if change == "no date" else f"<p>{date}</p>")
+        + '<p class="p-notes">Notes</p></div>'
+    )
+    with pytest.raises(ValueError, match="Incomplete or reordered"):
+        _reports(html, headings, date)
