@@ -16,11 +16,15 @@ URLS = (
     "https://www.tertullian.org/anf/anf04/anf04-06.htm",
     "https://www.tertullian.org/anf/anf04/anf04-07.htm",
 )
+SECTION_COUNTS = (
+    (3, 5, 3, 2, 4, 3, 2, 6, 3),
+    (4, 6, 3, 2, 5, 4, 3, 3, 8, 6, 3, 3, 7),
+)
 EDITION = "Tertullian, translated by S. Thelwall, Ante-Nicene Fathers IV. Section numbers from the Tertullian Project."
 
 
 def parse_book(html: str, index: int) -> pyosis.DivCt:
-    """Read the body after the contents list, keeping Turcan's section anchors.
+    """Read the body after the contents list, keeping the Tertullian Project's section anchors.
 
     Returns:
         The numbered OSIS division.
@@ -46,21 +50,44 @@ def parse_book(html: str, index: int) -> pyosis.DivCt:
     )
     for note in soup.select("sup"):
         note.decompose()
-    for marker in heading.find_all_next("span", class_="chapterno"):
-        label = normalize_whitespace(marker.find_parent("p").get_text())
-        chapter_id = f"{prefix}.{len(book.content)}"
+    markers = heading.find_all_next("span", class_="chapterno")
+    expected = SECTION_COUNTS[index]
+    if len(markers) != len(expected):
+        raise ValueError(
+            f"Incomplete {title}: expected {len(expected)} chapters, got {len(markers)}"
+        )
+    for number, marker in enumerate(markers, 1):
+        count = expected[number - 1]
+        chapter_id = f"{prefix}.{number}"
+        # The site prints "Chapter I. ----Introduction. …" in a single heading.
+        # Only the label belongs in the sidebar. Keep the synopsis above the text.
+        description = normalize_whitespace("".join(s.get_text() for s in marker.next_siblings))
+        description = description.lstrip("- ")
+        label = f"Chapter {number}"
+        if number == 1 and description.startswith("Introduction."):
+            label += ": Introduction"
+            description = description.removeprefix("Introduction.").strip()
         chapter = pyosis.DivCt(
             type_value=pyosis.OsisDivs.CHAPTER,
             osis_id=[chapter_id],
             canonical=True,
             content=[pyosis.TitleCt(content=[label])],
         )
+        if description:
+            chapter.content.append(
+                pyosis.DivCt(
+                    type_value=pyosis.OsisDivs.SUMMARY,
+                    canonical=False,
+                    content=[pyosis.PCt(content=[description])],
+                )
+            )
+        verses = []
         for section in marker.find_all_next("span", class_="verse"):
-            number, verse = section.a["name"].split("_")
-            if number != str(len(book.content)):
+            source_number, verse = section.a["name"].split("_")
+            if source_number != str(number):
                 break
-            if int(verse) != len(chapter.content):
-                raise ValueError(f"Unexpected section {number}_{verse}")
+            if int(verse) != len(verses) + 1:
+                raise ValueError(f"Unexpected section {source_number}_{verse}")
             parts = []
             for node in section.next_siblings:
                 if getattr(node, "name", None) == "span" and "verse" in node.get("class", []):
@@ -69,14 +96,15 @@ def parse_book(html: str, index: int) -> pyosis.DivCt:
             text = normalize_whitespace("".join(parts))
             if not text:
                 raise ValueError(f"Empty section {chapter_id}.{verse}")
-            chapter.content.append(
+            verses.append(
                 pyosis.VerseCt(osis_id=[f"{chapter_id}.{verse}"], canonical=True, content=[text])
             )
-        if len(chapter.content) == 1:
-            raise ValueError(f"Missing sections in {chapter_id}")
+        if len(verses) != count:
+            raise ValueError(
+                f"Incomplete {title}: {chapter_id} expected {count} sections, got {len(verses)}"
+            )
+        chapter.content.extend(verses)
         book.content.append(chapter)
-    if len(book.content) != (10 if index == 0 else 14):
-        raise ValueError(f"Incomplete {title}")
     return book
 
 
