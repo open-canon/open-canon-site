@@ -198,9 +198,23 @@ def _commentary(html: str) -> list[Tag]:
         for p in soup.find_all("p")
         if p.get_text().startswith(("Among the many items of false doctrine", "Resolved 2nd,"))
     ]
+    if len(excerpts) != 2:
+        raise ValueError("Expected two Nauvoo Expositor excerpts")
+
+    # The next resolution shares the same HTML paragraph. Trim the tail in place
+    # to keep inline emphasis, even when the heading spans multiple text nodes.
+    resolution = excerpts[1]
+    third = re.search(r"\bResolved,?\s+3rd\b", resolution.get_text())
+    if third:
+        remaining = third.start()
+        for node in list(resolution.strings):
+            if remaining <= 0:
+                node.extract()
+            elif len(node) > remaining:
+                node.replace_with(node[:remaining].rstrip())
+            remaining -= len(node)
     if (
-        len(excerpts) != 2
-        or "innumerable Gods" not in excerpts[0].get_text()
+        "innumerable Gods" not in excerpts[0].get_text()
         or "plurality of Gods" not in excerpts[1].get_text()
     ):
         raise ValueError("Missing Nauvoo Expositor excerpts")

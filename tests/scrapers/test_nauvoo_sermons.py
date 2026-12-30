@@ -70,6 +70,29 @@ def test_commentary_excludes_column_label():
     assert excerpts[0].get_text().endswith("thine honor, power and glory")
 
 
+@pytest.mark.parametrize(
+    "third",
+    [
+        " Resolved, 3rd, That we disapprobate and discountenance",
+        "<br><i>Resolved 3rd</i>, That we disapprobate and discountenance",
+    ],
+)
+def test_second_resolution_ends_inside_the_paragraph(third):
+    """Keep the styled second resolution intact even when the third shares its paragraph."""
+    html = (
+        "<p>Among the many items of false doctrine … innumerable Gods</p>"
+        "<p><i>Resolved 2nd</i>, Inasmuch as … <i>plurality of Gods</i> … Jesus Christ."
+        + third
+        + " every attempt to unite church and state.</p>"
+    )
+    resolution = _commentary(html)[1]
+    assert resolution.get_text().strip().endswith("Jesus Christ.")
+    assert [tag.get_text() for tag in resolution.select("i") if tag.get_text()] == [
+        "Resolved 2nd",
+        "plurality of Gods",
+    ]
+
+
 def test_sermons_share_contents_but_restart_numbering(tmp_path):
     """Read the collection from both books, including the unnumbered appendix."""
     kfd, grove = parse_osis_file(DOCUMENT).divisions
@@ -93,6 +116,8 @@ def test_sermons_share_contents_but_restart_numbering(tmp_path):
     )
     assert "attendance" in body.get_text()
     assert "innumerable Gods" in body.get_text()
+    assert "Resolved, 3rd" not in body.get_text()
+    assert "political power and influence" not in body.get_text()
 
 
 @pytest.mark.parametrize("change", ["missing", "renamed", "reordered", "no date"])
