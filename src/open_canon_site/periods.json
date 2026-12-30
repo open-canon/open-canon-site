@@ -85,6 +85,7 @@
     "CaveOfTreasures": null
   },
   "Life and Ministry of Christ": {
+    "apocalypse-of-peter": ["ApocPet"],
     "nt": ["Matthew", "Mark", "Luke", "John"],
     "pgp": ["Joseph Smith--Matthew"],
     "birth-of-mary": null,
@@ -107,6 +108,7 @@
     "Bee": null
   },
   "Post-Apostolic": {
+    "apocalypse-of-peter": ["FragPet"],
     "1Clem": null,
     "2Clem": null,
     "Pol": null,
