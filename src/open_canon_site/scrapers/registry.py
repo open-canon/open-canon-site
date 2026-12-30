@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from open_canon_site.scrapers.apocalypse_peter import SPEC as APOCALYPSE_PETER
+from open_canon_site.scrapers.apparel import SPEC as APPAREL
 from open_canon_site.scrapers.base import ScraperSpec
 from open_canon_site.scrapers.churchofjesuschrist.living_christ import SPEC as LDS_LIVING_CHRIST
 from open_canon_site.scrapers.churchofjesuschrist.proclamations import SPEC as LDS_PROCLAMATIONS
@@ -47,6 +48,7 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     LECTURES_ON_FAITH,
     ELIAS,
     APOCALYPSE_PETER,
+    APPAREL,
 )
 """All registered scrapers in the order ``open-canon-scrape all`` runs them."""
 
