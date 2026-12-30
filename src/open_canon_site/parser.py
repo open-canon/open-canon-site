@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -20,6 +21,8 @@ from pyosis.generated.osis_core_2_1_1 import (
     TitleCt,
     VerseCt,
 )
+from xsdata.formats.dataclass.parsers.handlers.native import XmlEventHandler
+from xsdata_pydantic.bindings import XmlParser
 
 # ---------------------------------------------------------------------------
 # Data classes
@@ -95,6 +98,7 @@ class DocumentData:
     title: str  # display title
     divisions: list[DivisionData] = field(default_factory=list)
     source_path: Path | None = None
+    shared_contents: bool = False  # Show parallel accounts across books in one reading menu.
 
 
 # ---------------------------------------------------------------------------
@@ -760,23 +764,28 @@ def parse_osis_text(osis_text: OsisTextCt, source_path: Path | None = None) -> D
         title=title,
         divisions=divisions,
         source_path=source_path,
+        shared_contents=any(
+            div.type_value == OsisDivs.BOOK_GROUP and div.sub_type == "x-parallelAccounts"
+            for div in osis_text.div
+        ),
     )
 
 
 def parse_osis_file(path: Path) -> DocumentData:
     """Parse an OSIS XML file and return a DocumentData."""
     _reset_note_counter()
-    xml_text = path.read_text(encoding="utf-8")
-    osis_xml = pyosis.OsisXML.from_xml(xml_text)
+    # Streaming end events may fire before the text following an inline tag has
+    # arrived. Bind a complete tree so long passages after <hi> aren't discarded.
+    osis = XmlParser(handler=XmlEventHandler).parse(ET.parse(path), pyosis.Osis)
 
     # Handle corpus (multiple osisText elements)
-    if osis_xml.osis.osis_corpus:
-        corpus = osis_xml.osis.osis_corpus
+    if osis.osis_corpus:
+        corpus = osis.osis_corpus
         # Return first text for now (corpus support can be extended)
         if corpus.osis_text:
             return parse_osis_text(corpus.osis_text[0], source_path=path)
 
-    if osis_xml.osis.osis_text:
-        return parse_osis_text(osis_xml.osis.osis_text, source_path=path)
+    if osis.osis_text:
+        return parse_osis_text(osis.osis_text, source_path=path)
 
     raise ValueError(f"No osisText found in {path}")
