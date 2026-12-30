@@ -75,7 +75,8 @@
   "Babylonian Exile": {
     "ot": ["2 Kings", "2 Chronicles", "Psalms", "Jeremiah", "Lamentations", "Ezekiel", "Daniel"],
     "kjv-apocrypha": ["1Esd", "2Esd", "Bar", "PrAzar", "Sus", "Bel"],
-    "CaveOfTreasures": null
+    "CaveOfTreasures": null,
+    "3-baruch": null
   },
   "Second Temple": {
     "ot": ["Ezra", "Nehemiah", "Esther", "Daniel", "2 Chronicles", "Haggai", "Zechariah", "Malachi"],
