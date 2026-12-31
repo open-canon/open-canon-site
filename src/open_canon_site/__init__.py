@@ -1,3 +1,3 @@
 """Open Canon static site generator."""
 
-__version__ = "1.23.0"
+__version__ = "1.24.0"

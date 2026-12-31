@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v1.24.0 (2026-12-31)
+
+### Bug Fixes
+
+- **texts**: Address remaining Bartholomew review comments
+  ([`8b2e1d3`](https://github.com/open-canon/open-canon-site/commit/8b2e1d366bd62f61288f2cbc04f2465cc4503446))
+
+### Documentation
+
+- Align note classification with OSIS manual
+  ([`e8fbd58`](https://github.com/open-canon/open-canon-site/commit/e8fbd58e1ab0c42434087e7fd4550286c5a105d9))
+
+- Document language variants and labels
+  ([`a0fb8ad`](https://github.com/open-canon/open-canon-site/commit/a0fb8ad828bf13e7d6d13ae6ac44f4bbc32608b6))
+
+### Features
+
+- **texts**: Add Questions of Bartholomew
+  ([`162063d`](https://github.com/open-canon/open-canon-site/commit/162063df467c7bc52371109f25df12af723c6699))
+
+
 ## v1.23.0 (2026-12-31)
 
 ### Features
