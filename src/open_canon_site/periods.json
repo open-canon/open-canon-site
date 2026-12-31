@@ -85,6 +85,7 @@
     "CaveOfTreasures": null
   },
   "Life and Ministry of Christ": {
+    "gospel-of-bartholomew": ["GosBarthQ", "GosBarthR"],
     "apocalypse-of-peter": ["ApocPet"],
     "nt": ["Matthew", "Mark", "Luke", "John"],
     "pgp": ["Joseph Smith--Matthew"],
