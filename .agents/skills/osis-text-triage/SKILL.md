@@ -62,6 +62,20 @@ For each file it prints:
   `[paragraph continues]`, `(See page 214)`, `Next:`), a verse number inside verse
   text (`5 6 And ...`), bare page markers, doubled words, spacing around punctuation.
 
+### Common failure patterns
+
+Use these as prompts to compare the source, OSIS, and rendered page. A strange-looking result is a flag to investigate, not proof that the source is wrong.
+
+| What can go wrong | What to compare |
+|---|---|
+| Chapter or verse labels are missing, merged, left in prose, or assigned to the wrong OSIS ID | Source numbering, OSIS `osisID` values, and rendered verse boundaries; preserve the edition's own versification. |
+| A chapter heading is absorbed into the chapter title, or a heading appears inside a verse | Source heading hierarchy, OSIS title / chapter / verse placement, and the rendered heading. |
+| Footnotes disappear, or footnote text is parsed into the main verse text | Source note markers and note content, OSIS `<note>` placement and references, and both the reading pane and notes tray. |
+| Superscript, italics, or other emphasis is lost or applied to the wrong text | Source markup and the corresponding OSIS inline elements against the rendered passage. |
+| Navigation, captions, image references, or page furniture leak into the text | Source page surroundings and scraper boundaries; confirm the material is not part of the text before removing it. |
+| Inline markup changes spacing or punctuation | Exact source text around links, emphasis, notes, and milestones compared with extracted OSIS text and rendered output. |
+| Text is dropped, duplicated, or corrupted by entities or encoding | Source passage against OSIS and rendered text, including character references and punctuation. |
+
 Plain-text dumps of every page land under `<work dir>/text/{head,base}/` so you can
 `grep` or diff them further. A large document (e.g. `old_testament.xml`) produces a
 lot of output; narrow it with file arguments and a reasonable `--diff-limit`.
@@ -84,7 +98,18 @@ checking the source, not by guessing:
 2. **Look at the source.** Scraped pages are cached under `.cache/html/` (the
    default `--cache-dir`). Find the page for the chapter in question and read the
    raw HTML around the passage. If it isn't cached, fetch the source page.
-3. **Classify:**
+3. **Check versification explicitly.** Compare the source's chapter and verse
+   labels with the generated OSIS `osisID` values and the rendered verse boundaries.
+   Verify that labels become the intended chapter/verse IDs, that each source verse
+   has the intended boundary, and that labels have not been left in verse prose.
+   Look for multiple source verses combined into one OSIS verse, missing or extra
+   boundaries, and verses assigned to the wrong chapter or number. Check more than
+   one passage, including a chapter transition or numbering restart when present.
+   The source edition's numbering is authoritative for that document: preserve
+   unusual, local, or nonstandard versification when it is faithful to the source;
+   do not normalize it to a canonical system without evidence that our scraper or
+   renderer changed it.
+4. **Classify:**
 
    | What you see in the source | Bucket | Action |
    |---|---|---|
@@ -125,7 +150,8 @@ Summarize for the user, grouped by bucket:
   with the evidence (what the source shows).
 - **Unresolved:** anything you couldn't classify, with what you checked.
 
-Reference passages by document and verse (`Letter of Aristeas 1:49`), and give
-counts when a pattern affects many verses. In commit messages, follow the
-repository's Conventional Commits style (`fix(scrapers): ...`) and say which
-documents were regenerated.
+Reference passages by document and verse (e.g. `Letter of Aristeas 1:49`), and give
+counts when a pattern affects many verses. For versification problems, include a
+short source → OSIS ID → rendered boundary example so the mapping and failure point
+are clear. In commit messages, follow the repository's Conventional Commits style
+(`fix(scrapers): ...`) and say which documents were regenerated.
