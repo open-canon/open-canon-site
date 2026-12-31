@@ -28,6 +28,7 @@ from open_canon_site.scrapers.sacred_texts.lost_books_of_the_bible import (
 )
 from open_canon_site.scrapers.sacred_texts.pseudo_philo import SPEC as PSEUDO_PHILO
 from open_canon_site.scrapers.sacred_texts.vita_adae_et_evae import SPEC as VITA_ADAE_ET_EVAE
+from open_canon_site.scrapers.two_baruch import SPEC as TWO_BARUCH
 
 # Each port layer adds one import line per scraper and appends its SPEC below, e.g.:
 #   from open_canon_site.scrapers.ebible.kjv_apocrypha import SPEC as KJV_APOCRYPHA
@@ -54,6 +55,7 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     *ANTE_NICENE,
     GOSPEL_OF_BARTHOLOMEW,
     APOCALYPSE_PETER,
+    TWO_BARUCH,
     APPAREL,
 )
 """All registered scrapers in the order ``open-canon-scrape all`` runs them."""

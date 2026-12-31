@@ -463,7 +463,11 @@ def _parse_verses_from_content(
                 headings.append(item)
             elif isinstance(item, VerseCt) and item.osis_id:
                 vid = " ".join(item.osis_id)
-                num = vid.rsplit(".", 1)[-1]
+                num = (
+                    item.n
+                    if item.n and re.fullmatch(r"\d+[–-]\d+", item.n)
+                    else vid.rsplit(".", 1)[-1]
+                )
                 # Notes inside the sub-headings that precede the verse belong to it too:
                 # they come first in its notes, matching their position on the page.
                 cleaned_headings, heading_notes = _extract_notes_from_content(

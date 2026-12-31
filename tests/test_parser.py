@@ -431,6 +431,16 @@ def test_parse_verse_contained():
     assert verses[1].verse_id == "Gen.1.2"
 
 
+def test_parse_combined_verse_keeps_printed_range():
+    """A contained verse spanning IDs displays its printed range."""
+    doc = _parse('''
+        <div type="book" osisID="Gen"><div type="chapter" osisID="Gen.1">
+        <verse osisID="Gen.1.6 Gen.1.7" n="6–7">Combined text.</verse>
+        </div></div>
+    ''')
+    assert doc.divisions[0].chapters[0].verses[0].number == "6–7"
+
+
 def test_parse_verse_multiword_book_id():
     """Verses in books with spaces in their OSIS ID should have correct verse numbers."""
     doc = _parse("""
