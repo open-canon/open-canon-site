@@ -1,6 +1,5 @@
 {
   "Primordial / Creation": {
-    "apocalypse-of-moses": null,
     "ot": ["Genesis"],
     "pgp": ["Moses", "Abraham"],
     "vita-adae-et-evae": null,
@@ -12,7 +11,6 @@
     "adam-and-eve": ["1-adam-and-eve"]
   },
   "Antediluvian": {
-    "apocalypse-of-moses": null,
     "ot": ["Genesis"],
     "pgp": ["Moses"],
     "1En": null,
@@ -68,7 +66,6 @@
     "Kebra-Nagast": null
   },
   "Divided Monarchy": {
-    "history-of-the-rechabites": null,
     "ot": ["1 Kings", "2 Kings", "2 Chronicles", "Proverbs", "Isaiah", "Jeremiah", "Hosea", "Amos", "Jonah", "Micah", "Nahum", "Habakkuk", "Zephaniah"],
     "kjv-apocrypha": ["Tob", "PrMan", "1Esd"],
     "story-of-ahikar": null,
@@ -76,7 +73,6 @@
     "Bee": null
   },
   "Babylonian Exile": {
-    "history-of-the-rechabites": null,
     "ot": ["2 Kings", "2 Chronicles", "Psalms", "Jeremiah", "Lamentations", "Ezekiel", "Daniel"],
     "kjv-apocrypha": ["1Esd", "2Esd", "Bar", "PrAzar", "Sus", "Bel"],
     "CaveOfTreasures": null
@@ -112,7 +108,6 @@
     "Bee": null
   },
   "Post-Apostolic": {
-    "history-of-the-rechabites": null,
     "apocalypse-of-peter": ["FragPet"],
     "apparel-of-women": null,
     "1Clem": null,
