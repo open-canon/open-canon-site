@@ -24,7 +24,7 @@ FILENAME = WORK + ".xml"
 EDITION = (
     "Translated by H. M. Hughes in R. H. Charles, ed., The Apocrypha and Pseudepigrapha "
     "of the Old Testament in English, vol. II (Oxford: Clarendon Press, 1913). "
-    "SermonIndex OCR transcription. Printed section numbers and ranges are retained inline. "
+    "SermonIndex OCR transcription. Printed verse numbers and ranges are used where available. "
     "Source: " + SOURCE
 )
 # Include every source row, even continuations that have no verse number.
@@ -70,7 +70,6 @@ def parse_book(html: str) -> pyosis.DivCt:
                 )
             )
         paragraphs = []
-        verse_number = 0
         row_number = 0
         for row in heading.find_next_siblings("div"):
             if "fa-chap" in row.get("class", []):
@@ -84,12 +83,51 @@ def parse_book(html: str) -> pyosis.DivCt:
             columns = row.select(".fa-col[lang=en]")
             if len(columns) != 1 or not (body := normalize_whitespace(columns[0].get_text())):
                 raise ValueError(f"Expected one English text at {row_id}")
+            if row_id == "s3-1":
+                # SermonIndex drops all the chapter 2 verse markers. Restore the
+                # line-position markers printed in Hughes (1913), p. 534.
+                for before, after in (
+                    (
+                        "And he took me and led me where the firmament",
+                        "1. And he took me and led me where the firmament",
+                    ),
+                    ("which no one can cross", "2. which no one can cross"),
+                    ("through it, and we entered", "3. through it, and we entered"),
+                    ("oxen, and the horns of stags", "4. oxen, and the horns of stags"),
+                    ("or what is its extent", "5. or what is its extent"),
+                    ("But I said, I pray thee show me", "But 6. – 7. I said, I pray thee show me"),
+                ):
+                    if body.count(before) != 1:
+                        raise ValueError(f"Chapter 2 source no longer matches: {before}")
+                    body = body.replace(before, after, 1)
+            if row_id == "s4-1":
+                for before, after in (
+                    ("And the angel of the Lord took me", "1. And the angel of the Lord took me"),
+                    ("also a door like the first", "2. also a door like the first"),
+                    (
+                        "a distance of about sixty days’ journey",
+                        "3. a distance of about sixty days’ journey",
+                    ),
+                    (
+                        "men, whose appearance was like that of dogs",
+                        "4. men, whose appearance was like that of dogs",
+                    ),
+                    ("the angel: I pray thee, Lord", "5. the angel: I pray thee, Lord"),
+                    ("continued to make bricks", "6. continued to make bricks"),
+                    ("had built the tower to the height", "7. had built the tower to the height"),
+                    ("brass, or of iron", "8. brass, or of iron"),
+                ):
+                    if body.count(before) != 1:
+                        raise ValueError(f"Chapter 3 source no longer matches: {before}")
+                    body = body.replace(before, after, 1)
             # Charles marks verses inline in the transcription. Split only on a
             # numbered marker followed by prose; ranges remain identified in n.
             # Adjacent labels such as 5. 6. identify a grouped verse range.
             body = re.sub(r"(\d{1,3})\.\s+(\d{1,3})\.\s+(?=[A-Z‘“])", r"\1. – \2. ", body)
             markers = list(
-                re.finditer(r"(?<![\w.])(\d{1,3})\.(?:\s*[–-]\s*(\d{1,3})\.)?\s+(?=[A-Z‘“])", body)
+                re.finditer(
+                    r"(?<![\w.])(\d{1,3})\.(?:\s*[–-]\s*(\d{1,3})\.)?\s+(?=[A-Za-z‘“\[])", body
+                )
             )
             if not markers:
                 paragraphs.append(pyosis.PCt(content=[body]))
@@ -98,7 +136,6 @@ def parse_book(html: str) -> pyosis.DivCt:
                 paragraphs.append(pyosis.PCt(content=[body[: markers[0].start()].strip()]))
             for index, marker in enumerate(markers):
                 end = markers[index + 1].start() if index + 1 < len(markers) else len(body)
-                verse_number += 1
                 source_number = marker.group(1)
                 source_end = marker.group(2)
                 text = body[marker.end() : end].strip()
@@ -106,7 +143,12 @@ def parse_book(html: str) -> pyosis.DivCt:
                     raise ValueError(f"Empty verse at {row_id}")
                 paragraphs.append(
                     pyosis.VerseCt(
-                        osis_id=[f"3Bar.{chapter}.{verse_number}"],
+                        osis_id=[
+                            f"3Bar.{chapter}.{number}"
+                            for number in range(
+                                int(source_number), int(source_end or source_number) + 1
+                            )
+                        ],
                         n=source_number + (f"–{source_end}" if source_end else ""),
                         canonical=True,
                         content=[text],

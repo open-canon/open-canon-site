@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from bs4 import BeautifulSoup
 from open_canon_site.parser import parse_osis_file
 from open_canon_site.scrapers.three_baruch import FILENAME, ROW_COUNTS, parse_book
 
@@ -14,12 +15,20 @@ def _html() -> str:
         A small complete page with one descriptive heading.
     """
     parts = ["<div>Download</div>"]
+    fixture = BeautifulSoup(
+        (Path(__file__).parent / "fixtures/three_baruch_chapters_2_3.html").read_text(),
+        "html.parser",
+    )
     for page, count in enumerate(ROW_COUNTS, 1):
         title = f"Chapter {page - 1}." if page > 1 else "Prologue"
         if page == 4:
             title += " The Second Heaven"
         parts.append(f'<div class="fa-chap" id="c{page}">{title}</div>')
         for n in range(1, count + 1):
+            row = fixture.select_one(f"#s{page}-{n}")
+            if row:
+                parts.append(str(row))
+                continue
             parts.append(
                 f'<div class="fa-row" id="s{page}-{n}"><div class="fa-num">{page}.{n}</div>'
                 f'<div class="fa-col" lang="en">Paragraph {n} &amp; words.</div></div>'
@@ -51,7 +60,7 @@ def test_whole_translation():
     document = Path(__file__).resolve().parents[2] / "open-canon-osis-documents" / FILENAME
     (book,) = parse_osis_file(document).divisions
     assert [c.number for c in book.chapters] == ["", *map(str, range(1, 18))]
-    assert sum(len(c.verses) for c in book.chapters) == 60
+    assert sum(len(c.verses) for c in book.chapters) == 76
     assert [(v.number, v.content[0]) for v in book.chapters[0].verses] == [
         (
             "1",
@@ -92,6 +101,17 @@ def test_numbered_verses_in_prologue_and_chapters_are_separate():
         (["3Bar.0.3"], "3"),
     ]
     assert [(v.osis_id, v.n) for v in first.content if hasattr(v, "osis_id") and v.osis_id] == [
-        (["3Bar.1.1"], "1–2"),
-        (["3Bar.1.2"], "3"),
+        (["3Bar.1.1", "3Bar.1.2"], "1–2"),
+        (["3Bar.1.3"], "3"),
     ]
+
+
+def test_printed_verse_boundaries_in_first_and_second_heavens():
+    """Restore scan-verified markers missing from the online transcription."""
+    book = parse_book(_html())
+    second = book.content[3]
+    third = book.content[4]
+    assert [v.n for v in second.content[1:]] == ["1", "2", "3", "4", "5", "6–7"]
+    assert second.content[2].content[0].startswith("which no one")
+    assert [v.n for v in third.content[2:]] == [str(n) for n in range(1, 9)]
+    assert third.content[5].content[0].startswith("men, whose appearance")

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from open_canon_site.scrapers.ante_nicene import SPECS as ANTE_NICENE
 from open_canon_site.scrapers.apocalypse_peter import SPEC as APOCALYPSE_PETER
 from open_canon_site.scrapers.apparel import SPEC as APPAREL
 from open_canon_site.scrapers.base import ScraperSpec
@@ -9,6 +10,7 @@ from open_canon_site.scrapers.churchofjesuschrist.living_christ import SPEC as L
 from open_canon_site.scrapers.churchofjesuschrist.proclamations import SPEC as LDS_PROCLAMATIONS
 from open_canon_site.scrapers.churchofjesuschrist.standard_works import SPEC as LDS_STANDARD_WORKS
 from open_canon_site.scrapers.ebible.kjv_apocrypha import SPEC as KJV_APOCRYPHA
+from open_canon_site.scrapers.gospel_of_bartholomew import SPEC as GOSPEL_OF_BARTHOLOMEW
 from open_canon_site.scrapers.gutenberg.elias import SPEC as ELIAS
 from open_canon_site.scrapers.lecturesonfaith.lectures_on_faith import SPEC as LECTURES_ON_FAITH
 from open_canon_site.scrapers.nauvoo_sermons import SPEC as NAUVOO_SERMONS
@@ -27,6 +29,7 @@ from open_canon_site.scrapers.sacred_texts.lost_books_of_the_bible import (
 from open_canon_site.scrapers.sacred_texts.pseudo_philo import SPEC as PSEUDO_PHILO
 from open_canon_site.scrapers.sacred_texts.vita_adae_et_evae import SPEC as VITA_ADAE_ET_EVAE
 from open_canon_site.scrapers.three_baruch import SPEC as THREE_BARUCH
+from open_canon_site.scrapers.two_baruch import SPEC as TWO_BARUCH
 
 # Each port layer adds one import line per scraper and appends its SPEC below, e.g.:
 #   from open_canon_site.scrapers.ebible.kjv_apocrypha import SPEC as KJV_APOCRYPHA
@@ -50,7 +53,10 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     LECTURES_ON_FAITH,
     NAUVOO_SERMONS,
     ELIAS,
+    *ANTE_NICENE,
+    GOSPEL_OF_BARTHOLOMEW,
     APOCALYPSE_PETER,
+    TWO_BARUCH,
     APPAREL,
     THREE_BARUCH,
 )

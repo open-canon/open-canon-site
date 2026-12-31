@@ -376,6 +376,12 @@ details.nav-section[open] > summary::after {
   line-height: 1.5;
 }
 
+.note-source-language {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .8em;
+  color: var(--color-muted);
+}
+
 .no-notes {
   padding: 1.25rem 1rem;
   font-size: .875rem;

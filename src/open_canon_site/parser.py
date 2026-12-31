@@ -36,6 +36,11 @@ class NoteData:
     note_id: str
     verse_id: str  # OSIS ID of the parent verse/context (e.g. "Gen.1.1")
     content: list[Any]  # raw pyosis content items
+    note_type: str | None = None
+    text_language: str | None = None
+    source_language: str | None = None
+    source_label: str | None = None
+    subtype: str | None = None
 
 
 @dataclass
@@ -64,10 +69,8 @@ class ChapterData:
     verses: list[VerseData] = field(default_factory=list)
     summary: list[Any] = field(default_factory=list)
     trailing_body_count: int = 0
-    """How many trailing body items follow the last verse (such as a colophon).
-
-    These items render after the verses instead of before them.
-    """
+    """How many items at the end of ``body`` follow the last verse (e.g. a colophon or signature block); these are
+    rendered after the verses instead of before them."""
 
 
 @dataclass
@@ -340,8 +343,22 @@ def _extract_notes_from_item(
 ) -> tuple[Any, list[NoteData]]:
     if isinstance(item, NoteCt):
         note_id = _next_note_id(doc_slug, context_id)
+        kind = getattr(item.type_value, "value", item.type_value)
+        subtype = item.sub_type
+        language = None
+        if subtype and re.fullmatch(r"x-source-lang-[a-zA-Z]{3}", subtype):
+            language = subtype.removeprefix("x-source-lang-").lower()
         return ("note_marker", note_id), [
-            NoteData(note_id=note_id, verse_id=context_id, content=item.content)
+            NoteData(
+                note_id=note_id,
+                verse_id=context_id,
+                content=item.content,
+                note_type=kind,
+                text_language=getattr(item.lang, "value", item.lang),
+                source_language=language,
+                source_label=item.n,
+                subtype=subtype,
+            )
         ]
 
     notes: list[NoteData] = []
@@ -397,9 +414,8 @@ def _parse_body_content(
 def _count_trailing_body_items(content: list[Any]) -> int:
     """Count the body items that come after the last contained verse of *content*.
 
-    Only contained-style verses are considered. Milestone verses and content without verses
-    have no trailing body items. The count applies to the end of the list returned by
-    `_parse_body_content` for the same content, preserving document order.
+    Only contained-style verses are considered; with milestone verses, or no verses, nothing is trailing. The count
+    applies to the end of the list `_parse_body_content` returns for the same content, which keeps document order.
     """
     last_verse = max(
         (
@@ -447,7 +463,11 @@ def _parse_verses_from_content(
                 headings.append(item)
             elif isinstance(item, VerseCt) and item.osis_id:
                 vid = " ".join(item.osis_id)
-                num = item.n or vid.rsplit(".", 1)[-1]
+                num = (
+                    item.n
+                    if item.n and re.fullmatch(r"\d+[–-]\d+", item.n)
+                    else vid.rsplit(".", 1)[-1]
+                )
                 # Notes inside the sub-headings that precede the verse belong to it too:
                 # they come first in its notes, matching their position on the page.
                 cleaned_headings, heading_notes = _extract_notes_from_content(
@@ -536,7 +556,6 @@ def _parse_non_chapter_div(
     title_text = _extract_title(div.content) or f"Front Matter {page_number}"
     body, notes = _parse_body_content(div.content, div_id, doc_slug)
     sections = _extract_sections_from_body(body)
-    verses = _parse_verses_from_content(div.content, div_id, doc_slug)
     return ChapterData(
         chapter_id=div_id,
         number="",
@@ -545,7 +564,7 @@ def _parse_non_chapter_div(
         body=body,
         sections=sections,
         notes=notes,
-        verses=verses,
+        verses=_parse_verses_from_content(div.content, div_id, doc_slug),
     )
 
 

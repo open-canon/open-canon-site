@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import html
+import re
 from typing import Any
 
 from pyosis.generated.osis_core_2_1_1 import (
@@ -126,6 +127,22 @@ def _render_item(item: Any, nc: list[int]) -> str:
     if isinstance(item, ForeignCt):
         return f'<em class="foreign">{render_content(item.content, nc)}</em>'
     if isinstance(item, SegCt):
+        subtype = item.sub_type or ""
+        kind = getattr(item.type_value, "value", item.type_value)
+        if kind == "x-source-reading" and re.fullmatch(r"x-source-lang-[a-zA-Z]{3}", subtype):
+            code = subtype.removeprefix("x-source-lang-").lower()
+            abbreviation = _SOURCE_LANGUAGES.get(code)
+            contents = list(item.content)
+            prefix = ""
+            if abbreviation and contents and isinstance(contents[0], str):
+                match = re.match(r"^(GR|HEB)(\s+)", contents[0])
+                if match and match.group(1) == abbreviation:
+                    prefix = (
+                        f'<span class="note-source-language">{html.escape(abbreviation)}</span>'
+                    )
+                    contents[0] = match.group(2) + contents[0][match.end():]
+            return (f'<span class="seg note-source-reading" data-source-language="{code}">'
+                    f'{prefix}{render_content(contents, nc)}</span>')
         return f'<span class="seg">{render_content(item.content, nc)}</span>'
     if isinstance(item, RdgCt):
         return render_content(item.content, nc)
@@ -218,9 +235,63 @@ def _render_hi(item: HiCt, nc: list[int]) -> str:
 # ---------------------------------------------------------------------------
 
 
-def render_note_content(items: list[Any]) -> str:
-    """Render the content of a note to HTML (no further note-markers expected)."""
-    return render_content(items, note_counter=[0])
+# Labels are display conventions, while the original source code remains in NoteData.
+_SOURCE_LANGUAGES = {
+    "grc": "GR", "lat": "LAT", "heb": "HEB", "arc": "ARAM", "tmr": "ARAM",
+    "jpa": "ARAM", "oar": "ARAM", "sam": "ARAM", "syc": "SYR", "gez": "GEZ",
+    "chu": "SLA", "cop": "COP", "kat": "GEO", "geo": "GEO", "got": "GOT",
+    "ara": "ARA", "akk": "AKK", "ang": "OLD ENG", "uga": "UGA",
+}
+# Older variant notes identify the source in n without a separate language code.
+# These map to display labels only: do not invent an underlying ISO code.
+_LEGACY_LANGUAGES = {"greek": "GR", "slavonic": "SLA", "latin": "LAT"}
+
+
+def render_note_content(
+    items: list[Any],
+    source_language: str | None = None,
+    source_label: str | None = None,
+    note_type: str | None = None,
+) -> str:
+    """Render metadata and note content for both the tray and the mobile popup."""
+    label = source_label.strip() if source_label else ""
+    # n is also routinely used for footnote numbers and page references. Only
+    # variant/alternative notes or explicit source metadata make it a candidate
+    # source label, and numeric reference forms are never witness names.
+    marker = re.fullmatch(r"[0-9ivxlcdm]+(?:[:.][0-9ivxlcdm]+)*[a-z]?", label, re.I)
+    if marker or not (source_language or note_type in {"variant", "alternative"}):
+        label = ""
+    abbreviation = _SOURCE_LANGUAGES.get(source_language.lower(), "") if source_language else ""
+    # A bare legacy language is not a manuscript name. Preserve its display even if
+    # the precise language code is unknown; Latin 2 is a distinct source label.
+    if label and not source_language:
+        match = re.fullmatch(r"(Greek|Slavonic|Latin)(?:\s+(\d+))?", label, re.I)
+        if match:
+            abbreviation = _LEGACY_LANGUAGES[match.group(1).lower()]
+            if not match.group(2):
+                label = ""
+
+    content = list(items)
+    # Existing standard-works notes retain their literal GR / HEB prefix.
+    # Strip it from the rendered body only when it matches structured metadata.
+    if abbreviation and content and isinstance(content[0], str):
+        literal = re.match(r"^\s*(GR|HEB)\s+", content[0])
+        if literal and literal.group(1) == abbreviation:
+            content[0] = content[0][literal.end():]
+
+    # Only remove a clearly delimited repeated source prefix in a plain text node.
+    if label and content and isinstance(content[0], str):
+        pattern = r"^\s*" + re.escape(label) + r"\s*[:.]\s+"
+        stripped = re.sub(pattern, "", content[0], count=1, flags=re.I)
+        if stripped.strip():
+            content[0] = stripped
+
+    prefix = ""
+    if abbreviation:
+        prefix += f'<span class="note-source-language">{html.escape(abbreviation)}</span> '
+    if label:
+        prefix += f'{html.escape(label)}: '
+    return prefix + render_content(content, note_counter=[0])
 
 
 # ---------------------------------------------------------------------------

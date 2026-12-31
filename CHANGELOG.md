@@ -2,6 +2,122 @@
 
 <!-- version list -->
 
+## v1.25.0 (2026-12-31)
+
+### Bug Fixes
+
+- **scrapers**: Restore 2 Baruch verse boundaries
+  ([`cb1436a`](https://github.com/open-canon/open-canon-site/commit/cb1436a25e83b5e0ac3ad5113c120aa23af9371e))
+
+### Documentation
+
+- **scrapers**: Group 2 Baruch source listing
+  ([`5636c79`](https://github.com/open-canon/open-canon-site/commit/5636c790e0866e290c6fe8c841098bdf1f008762))
+
+- **scrapers**: List 2 Baruch importer
+  ([`fde6c6a`](https://github.com/open-canon/open-canon-site/commit/fde6c6a8c94b4b22053868d0832dd0e466d40334))
+
+### Features
+
+- **texts**: Add Apocalypse of Baruch
+  ([`073962f`](https://github.com/open-canon/open-canon-site/commit/073962feaf3b7b7aee9dbecd987ad1bce4d03474))
+
+
+## v1.24.0 (2026-12-31)
+
+### Bug Fixes
+
+- **texts**: Address remaining Bartholomew review comments
+  ([`8b2e1d3`](https://github.com/open-canon/open-canon-site/commit/8b2e1d366bd62f61288f2cbc04f2465cc4503446))
+
+### Documentation
+
+- Align note classification with OSIS manual
+  ([`e8fbd58`](https://github.com/open-canon/open-canon-site/commit/e8fbd58e1ab0c42434087e7fd4550286c5a105d9))
+
+- Document language variants and labels
+  ([`a0fb8ad`](https://github.com/open-canon/open-canon-site/commit/a0fb8ad828bf13e7d6d13ae6ac44f4bbc32608b6))
+
+### Features
+
+- **texts**: Add Questions of Bartholomew
+  ([`162063d`](https://github.com/open-canon/open-canon-site/commit/162063df467c7bc52371109f25df12af723c6699))
+
+
+## v1.23.0 (2026-12-31)
+
+### Features
+
+- **texts**: Add the Apocalypse of Moses and History of the Rechabites
+  ([`2cc5ec8`](https://github.com/open-canon/open-canon-site/commit/2cc5ec8d7e82809af30dbc76016feb69435b8554))
+
+
+## v1.22.0 (2026-12-31)
+
+### Bug Fixes
+
+- Classify reviewed translation notes
+  ([`4806743`](https://github.com/open-canon/open-canon-site/commit/4806743d396e388b36e6aa61e10f5739291a8b68))
+
+### Features
+
+- Classify reviewed notes and mark mixed languages
+  ([`7ce7a5d`](https://github.com/open-canon/open-canon-site/commit/7ce7a5dfd3adc2e3ee18297504e891e3f13ff273))
+
+- Migrate standard works note source metadata
+  ([`844c429`](https://github.com/open-canon/open-canon-site/commit/844c42936ab99bf3984140ed49860bd8eb8b71d6))
+
+- Preserve and render note source metadata
+  ([`096c0e0`](https://github.com/open-canon/open-canon-site/commit/096c0e01cb0b8767d45160bdc7038db466dfd360))
+
+
+## v1.21.0 (2026-12-31)
+
+### Bug Fixes
+
+- **parser**: Preserve long passages after inline OSIS markup
+  ([`4e315cb`](https://github.com/open-canon/open-canon-site/commit/4e315cb70b04c2ec65957aaf813449ac3a283871))
+
+- **scrapers**: End the Expositor appendix at the second resolution
+  ([`a26a663`](https://github.com/open-canon/open-canon-site/commit/a26a663ec7212c9d29b276eaafceb1c87bf3354a))
+
+- **scrapers**: Reject incomplete Nauvoo report boundaries before publication
+  ([`d386f8a`](https://github.com/open-canon/open-canon-site/commit/d386f8a973c3bfa5b3413d8f958a55eaabb787d3))
+
+- **scrapers**: Validate all Apparel sections and separate chapter summaries
+  ([`e0d6bba`](https://github.com/open-canon/open-canon-site/commit/e0d6bbaab01af1b0e7946e44f1cf844782b4f816))
+
+### Documentation
+
+- Add versification checks to text triage
+  ([`4d22ac1`](https://github.com/open-canon/open-canon-site/commit/4d22ac1000110728d49a4a13fe2aacd21edd6b2e))
+
+- List common OSIS triage failure patterns
+  ([`09d82af`](https://github.com/open-canon/open-canon-site/commit/09d82afa156f1e4d37fb129377162eed043228a9))
+
+### Features
+
+- **collections**: Group Ethiopic canon texts
+  ([`312d642`](https://github.com/open-canon/open-canon-site/commit/312d642eb172301c842a4166f1779afa47351836))
+
+- **texts**: Add On the Apparel of Women and its OSIS scraper
+  ([`916e220`](https://github.com/open-canon/open-canon-site/commit/916e220a102b872a9e208ade554d7f1e1f762b67))
+
+- **texts**: Add The Apocalypse of Peter and its OSIS scraper
+  ([`2b7cb61`](https://github.com/open-canon/open-canon-site/commit/2b7cb6142d6b2a0076c022384c7407f84f0f9dd2))
+
+- **texts**: Align the Grove accounts with Dunford’s verse numbers
+  ([`782136e`](https://github.com/open-canon/open-canon-site/commit/782136ecd659d07279936c0e3b59321aa3a269c4))
+
+- **texts**: Group the King Follett Discourse and Sermon at the Grove
+  ([`531318b`](https://github.com/open-canon/open-canon-site/commit/531318b1be1688eff7f38457e30e5b53da88454c))
+
+### Testing
+
+- **scrapers**: Cover both Apparel books and two-page OSIS generation
+  ([`3e509c6`](https://github.com/open-canon/open-canon-site/commit/3e509c6e664cf1e91b240b7dd2326b680c982e22))
+
+
 ## v1.20.0 (2026-12-28)
 
 ### Bug Fixes

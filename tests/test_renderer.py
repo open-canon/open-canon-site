@@ -190,3 +190,59 @@ def test_render_figure_caption():
 
     figure = pyosis.FigureCt(src="a.jpg", caption=[pyosis.CaptionCt(content=["Plate I"])])
     assert "<figcaption>Plate I</figcaption>" in render_content([figure])
+
+
+def test_note_source_metadata_and_deduplication():
+    from open_canon_site.renderer import render_note_content
+
+    assert render_note_content(["Latin 2: A reading."], "lat", "Latin 2", "variant") == (
+        '<span class="note-source-language">LAT</span> Latin 2: A reading.'
+    )
+    assert render_note_content(["Another reading."], None, "Slavonic", "variant") == (
+        '<span class="note-source-language">SLA</span> Another reading.'
+    )
+    assert render_note_content(["Another reading."], None, "Latin 2", "variant") == (
+        '<span class="note-source-language">LAT</span> Latin 2: Another reading.'
+    )
+    assert render_note_content(["Latin 2 continues."], "lat", "Latin 2", "variant").endswith(
+        "Latin 2: Latin 2 continues."
+    )
+    assert render_note_content(["Text"], "tmr", "Vienna MS", "variant") == (
+        '<span class="note-source-language">ARAM</span> Vienna MS: Text'
+    )
+    assert render_note_content(["Ordinary."], None, "1", None) == "Ordinary."
+    assert render_note_content(["Ordinary."], None, "150:10", "explanation") == "Ordinary."
+    assert render_note_content(["Ordinary."], None, "Budge", "explanation") == "Ordinary."
+    assert render_note_content(["Text."], "lat", "150:10", "alternative") == (
+        '<span class="note-source-language">LAT</span> Text.'
+    )
+    assert render_note_content(["Text"], "zzz", "<MS>", "alternative") == "&lt;MS&gt;: Text"
+
+
+def test_note_literal_language_prefix_is_rendered_once():
+    assert render_note_content(["GR\u00a0sandal strap."], "grc", None, "alternative") == (
+        '<span class="note-source-language">GR</span> sandal strap.'
+    )
+    assert render_note_content(["HEB\u00a0expanse."], "heb", None, "alternative") == (
+        '<span class="note-source-language">HEB</span> expanse.'
+    )
+    assert render_note_content(["GR\u00a0sandal strap."]) == "GR\u00a0sandal strap."
+
+
+def test_scoped_source_readings_keep_labels_in_place():
+    from pyosis.generated import SegCt
+
+    items = [
+        SegCt(
+            type_value="x-source-reading", sub_type="x-source-lang-heb", content=["HEB\u00a0gods;"]
+        ),
+        " ",
+        SegCt(
+            type_value="x-source-reading", sub_type="x-source-lang-grc", content=["GR\u00a0angels."]
+        ),
+    ]
+    rendered = render_note_content(items)
+    assert 'data-source-language="heb"' in rendered
+    assert 'data-source-language="grc"' in rendered
+    assert '<span class="note-source-language">HEB</span>\u00a0gods;' in rendered
+    assert '<span class="note-source-language">GR</span>\u00a0angels.' in rendered
