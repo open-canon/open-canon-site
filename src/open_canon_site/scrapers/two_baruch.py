@@ -21,7 +21,7 @@ FILENAME = WORK + ".xml"
 EDITION = (
     "R. H. Charles, The Apocalypse of Baruch (London: Adam and Charles Black, 1896). "
     "SermonIndex transcription; chapter headings and paragraph breaks follow the source. "
-    "Damaged text and verse boundaries in chapters 5, 6, 27 and 53 are checked against Charles (1896): "
+    "Damaged text and verse boundaries are checked against Charles (1896): "
     + PRINTED_EDITION
     + " Source: "
     + SOURCE
@@ -88,6 +88,144 @@ def parse_book(html: str) -> pyosis.DivCt:
                     ("And another angel began to descend", "5. And another angel began to descend"),
                     ("For I am first sent to speak", "6. For I am first sent to speak"),
                 ],
+                "s13-1": [
+                    ("1. 2. And it", "1. And it"),
+                    ("‘Stand upon thy feet", "2. ‘Stand upon thy feet"),
+                    ("So that, if ever those prosperous", "4. So that, if ever those prosperous"),
+                    ("Say thou to them, thou and those", "5. Say thou to them, thou and those"),
+                    ("6. 7. And then", "6. And then"),
+                    ("And if they say at that time:", "7. And if they say at that time:"),
+                    (
+                        "8. For how long? Thou wilt say to them:",
+                        "For how long? 8. Thou wilt say to them:",
+                    ),
+                ],
+                "s13-3": [("Fragment.11.", "Fragment. 11.")],
+                "s21-1": [
+                    ("1. – 10. And I went", "1. And I went"),
+                    (
+                        "And afterwards I came to that place",
+                        "2. And afterwards I came to that place",
+                    ),
+                    ("And it came to pass at sunset", "3. And it came to pass at sunset"),
+                    ("‘O Thou that hast made the earth", "4. ‘O Thou that hast made the earth"),
+                    ("Thou that hast commanded the air", "5. Thou that hast commanded the air"),
+                    (
+                        "Thou that rulest with great thought",
+                        "6. Thou that rulest with great thought",
+                    ),
+                    ("To Thee only does this belong", "7. To Thee only does this belong"),
+                    ("Who causest the drops of rain", "8. Who causest the drops of rain"),
+                    ("For Thou alone art able to sustain", "9. For Thou alone art able to sustain"),
+                    ("For Thou alone dost live immortal", "10. For Thou alone dost live immortal"),
+                ],
+                "s21-3": [
+                    ("Life.12. 13. Thou", "Life. 12. Thou"),
+                    ("For if there were this life only", "13. For if there were this life only"),
+                    ("15. – 18. For the nature", "15. For the nature"),
+                    ("For what we were formerly", "16. For what we were formerly"),
+                    ("For if a consummation had not", "17. For if a consummation had not"),
+                    (
+                        "But regarding everything that comes from Thee",
+                        "18. But regarding everything that comes from Thee",
+                    ),
+                ],
+                "s21-4": [
+                    ("Promise.19. 20. How", "Promise. 19. How"),
+                    ("Command therefore in mercy", "20. Command therefore in mercy"),
+                ],
+                "s29-1": [
+                    (
+                        "2. therefore all who live will experience (them). For at that time",
+                        "therefore all who live will experience (them). 2. For at that time",
+                    ),
+                    (
+                        "And those who have hungered shall rejoice",
+                        "6. And those who have hungered shall rejoice",
+                    ),
+                    (
+                        "For winds shall go forth from before Me",
+                        "7. For winds shall go forth from before Me",
+                    ),
+                    (
+                        "And it shall come to pass at that self-same time",
+                        "8. And it shall come to pass at that self-same time",
+                    ),
+                ],
+                "s31-1": [
+                    (
+                        "And they all assembled in the valley",
+                        "2. And they all assembled in the valley",
+                    ),
+                    ("And I answered and said unto them:", "3. And I answered and said unto them:"),
+                ],
+                "s44-1": [("‘Behold, I go unto my fathers", "2. ‘Behold, I go unto my fathers")],
+                "s45-1": [
+                    ("2. ‘Do ye therefore", "1. ‘Do ye therefore"),
+                    ("For if ye teach them", "2. For if ye teach them"),
+                ],
+                "s48-9": [("People.48.", "People. 48.")],
+                "s54-1": [
+                    ("1. – 3. And I besought", "1. And I besought"),
+                    (
+                        "(Thou) for whom nothing is too hard",
+                        "2. (Thou) for whom nothing is too hard",
+                    ),
+                    ("(Thou) to whom the depths", "3. (Thou) to whom the depths"),
+                ],
+                "s56-1": [
+                    ("And the Mighty One hath assuredly", "2. And the Mighty One hath assuredly"),
+                    (
+                        "For as thou didst see a great cloud",
+                        "3. For as thou didst see a great cloud",
+                    ),
+                    ("And it came to pass when the word", "4. And it came to pass when the word"),
+                    ("And as thou didst previously see", "5. And as thou didst previously see"),
+                ],
+                "s62-1": [
+                    ("And all the iniquities which kings", "2. And all the iniquities which kings"),
+                    ("And the curse of Jezebel", "3. And the curse of Jezebel"),
+                    ("And the withholding of rain", "4. And the withholding of rain"),
+                    ("And the time of their captivity", "5. And the time of their captivity"),
+                    ("And Salmanasar king of Assyria", "6. And Salmanasar king of Assyria"),
+                ],
+                "s68-1": [
+                    ("1. 2. ‘And the bright twelfth", "1. ‘And the bright twelfth"),
+                    (
+                        "For after these things a time will come",
+                        "2. For after these things a time will come",
+                    ),
+                    ("Nevertheless, they will be saved", "3. Nevertheless, they will be saved"),
+                    ("4. 5. And they will have", "4. And they will have"),
+                    (
+                        "And at that time after a little interval",
+                        "5. And at that time after a little interval",
+                    ),
+                    ("6. 7. Nevertheless", "6. Nevertheless"),
+                    (
+                        "But it will come to pass after these things",
+                        "7. But it will come to pass after these things",
+                    ),
+                ],
+                "s77-1": [
+                    ("But behold! 5. ye are here with me.", "5. But behold! ye are here with me.")
+                ],
+                "s77-4": [
+                    ("20. and the other I sent", "and the other I sent"),
+                    ("And I called the eagle and spake", "20. And I called the eagle and spake"),
+                ],
+                "s84-1": [
+                    ("3. ‘If ye transgress the law", "‘If ye transgress the law"),
+                    (
+                        "And other things also he used to say",
+                        "3. And other things also he used to say",
+                    ),
+                    (
+                        "and lo! they have befallen you:",
+                        "and lo! they have befallen you: for ye have forsaken the law.",
+                    ),
+                ],
+                "s84-2": [("6. for ye have forsaken the law. Lo!", "6. Lo!")],
                 "s53-1": [
                     ("And when I had said these things", "1. And when I had said these things"),
                     ("a cloud was lili-l ascending", "a cloud was ascending"),
@@ -189,7 +327,7 @@ def _parse_row(text: str, chapter: int) -> list[pyosis.PCt | pyosis.VerseCt]:
     """
     text = re.sub(r"(\d{1,3})\.\s+(\d{1,3})\.\s+(?=[A-Z‘“])", r"\1. – \2. ", text)
     markers = list(
-        re.finditer(r"(?<![\w.])(\d{1,3})\.(?:\s*[–-]\s*(\d{1,3})\.)?\s+(?=[A-Z‘“\[])", text)
+        re.finditer(r"(?<![\w.])(\d{1,3})\.(?:\s*[–-]\s*(\d{1,3})\.)?\s+(?=[A-Z‘“\[(])", text)
     )
     if not markers:
         return [pyosis.PCt(content=[text])]

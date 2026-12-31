@@ -4,7 +4,7 @@
     <header TEIform="teiHeader" canonical="false">
       <work osisWork="2-baruch" xml:lang="en">
         <title canonical="true" TEIform="title">Apocalypse of Baruch (2 Baruch)</title>
-        <description>R. H. Charles, The Apocalypse of Baruch (London: Adam and Charles Black, 1896). SermonIndex transcription; chapter headings and paragraph breaks follow the source. Damaged text and verse boundaries in chapters 5, 6, 27 and 53 are checked against Charles (1896): https://tile.loc.gov/storage-services/public/gdcmassbookdig/apocalypseofbaru00cha/apocalypseofbaru00cha.pdf Source: https://sermonindex.net/fathers/2-baruch-syriac-apocalypse-charles/</description>
+        <description>R. H. Charles, The Apocalypse of Baruch (London: Adam and Charles Black, 1896). SermonIndex transcription; chapter headings and paragraph breaks follow the source. Damaged text and verse boundaries are checked against Charles (1896): https://tile.loc.gov/storage-services/public/gdcmassbookdig/apocalypseofbaru00cha/apocalypseofbaru00cha.pdf Source: https://sermonindex.net/fathers/2-baruch-syriac-apocalypse-charles/</description>
         <type type="OSIS"/>
       </work>
     </header>
@@ -120,13 +120,18 @@
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.13" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 13</title>
-        <verse canonical="true" osisID="2Bar.13.1 2Bar.13.2" n="1–2">And it came to pass after these things, that I, Baruch, was standing upon Mount Zion, and lo! a voice came from the height and said unto me: ‘Stand upon thy feet, Baruch, and hear the word of the mighty God.’</verse>
-        <verse canonical="true" osisID="2Bar.13.3" n="3">Because thou hast been astonied at what has befallen Zion, thou shalt therefore be assuredly preserved to the consummation of the times, that thou mayst be for a testimony. So that, if ever those prosperous cities say: ‘Why hath the mighty God brought upon us this retribution?’ Say thou to them, thou and those like thee who shall have seen this evil: ‘ (This is the evil) and retribution which is coming upon you and upon your people in its (destined) time that the nations may be thoroughly smitten.</verse>
-        <verse canonical="true" osisID="2Bar.13.6 2Bar.13.7" n="6–7">And then they shall be in anguish. And if they say at that time:</verse>
-        <verse canonical="true" osisID="2Bar.13.8" n="8">For how long? Thou wilt say to them: ‘Ye who have drunk the strained wine, Drink ye also of its dregs, The judgement of the Lofty One Who has no respect of persons.’</verse>
+        <verse canonical="true" osisID="2Bar.13.1" n="1">And it came to pass after these things, that I, Baruch, was standing upon Mount Zion, and lo! a voice came from the height and said unto me:</verse>
+        <verse canonical="true" osisID="2Bar.13.2" n="2">‘Stand upon thy feet, Baruch, and hear the word of the mighty God.’</verse>
+        <verse canonical="true" osisID="2Bar.13.3" n="3">Because thou hast been astonied at what has befallen Zion, thou shalt therefore be assuredly preserved to the consummation of the times, that thou mayst be for a testimony.</verse>
+        <verse canonical="true" osisID="2Bar.13.4" n="4">So that, if ever those prosperous cities say: ‘Why hath the mighty God brought upon us this retribution?’</verse>
+        <verse canonical="true" osisID="2Bar.13.5" n="5">Say thou to them, thou and those like thee who shall have seen this evil: ‘ (This is the evil) and retribution which is coming upon you and upon your people in its (destined) time that the nations may be thoroughly smitten.</verse>
+        <verse canonical="true" osisID="2Bar.13.6" n="6">And then they shall be in anguish.</verse>
+        <verse canonical="true" osisID="2Bar.13.7" n="7">And if they say at that time: For how long?</verse>
+        <verse canonical="true" osisID="2Bar.13.8" n="8">Thou wilt say to them: ‘Ye who have drunk the strained wine, Drink ye also of its dregs, The judgement of the Lofty One Who has no respect of persons.’</verse>
         <verse canonical="true" osisID="2Bar.13.9" n="9">On this account he had aforetime no mercy on His own sons, But afflicted them as His enemies, because they sinned,</verse>
         <verse canonical="true" osisID="2Bar.13.10" n="10">Then therefore were they chastened That they might be sanctified.</verse>
-        <p TEIform="p">Oxyrhynchus Greek Fragment.11. But now, ye peoples and nations, ye are guilty Because ye have always trodden down the earth, And used the creation unrighteously.</p>
+        <p TEIform="p">Oxyrhynchus Greek Fragment.</p>
+        <verse canonical="true" osisID="2Bar.13.11" n="11">But now, ye peoples and nations, ye are guilty Because ye have always trodden down the earth, And used the creation unrighteously.</verse>
         <verse canonical="true" osisID="2Bar.13.12" n="12">For I have always benefited you. And ye have always been ungrateful for the beneficence. (Ye) have trodden down the earth And misused the created things in it. But ye were always ungrateful.</verse>
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.14" TEIform="div">
@@ -188,14 +193,28 @@
         <div canonical="false" type="summary" TEIform="div">
           <p TEIform="p">Fast of seven Days: Baruch’s Prayer: God’s Answer</p>
         </div>
-        <verse canonical="true" osisID="2Bar.21.1 2Bar.21.2 2Bar.21.3 2Bar.21.4 2Bar.21.5 2Bar.21.6 2Bar.21.7 2Bar.21.8 2Bar.21.9 2Bar.21.10" n="1–10">And I went thence and sat in the valley of Cedron in a cave of the earth, and I sanctified my soul there, and I eat no bread, yet I was not hungry, and I drank no water, yet I thirsted not, and I was there till the seventh day, as He had commanded me. And afterwards I came to that place where He had spoken with me. And it came to pass at sunset that my soul took much thought, and I began to speak in the presence of the Mighty One, and said: ‘O Thou that hast made the earth, hear me, that hast fixed the firmament by the word, and hast made firm the height of the heaven by the spirit, that hast called from the beginning of the world that which did not yet exist, and they obey Thee. Thou that hast commanded the air by Thy nod, and hast seen those things which are to be as those things which Thou art doing. Thou that rulest with great thought the hosts that stand before Thee: also the countless holy beings, which Thou didst make from the beginning, of flame and fire, which stand around Thy throne Thou rulest with ‘indignation’. To Thee only does this belong that Thou shouldst do forthwith whatsoever Thou dost wish. Who causest the drops of rain to rain by number upon the earth, and alone knowest the consummation of the times before they come; have respect unto my prayer. For Thou alone art able to sustain all who are, and those who have passed away, and those who are to be, those who sin, and those who are righteous [as living (and) being past finding out]. For Thou alone dost live immortal and past finding out, and knowest the number of mankind.</verse>
+        <verse canonical="true" osisID="2Bar.21.1" n="1">And I went thence and sat in the valley of Cedron in a cave of the earth, and I sanctified my soul there, and I eat no bread, yet I was not hungry, and I drank no water, yet I thirsted not, and I was there till the seventh day, as He had commanded me.</verse>
+        <verse canonical="true" osisID="2Bar.21.2" n="2">And afterwards I came to that place where He had spoken with me.</verse>
+        <verse canonical="true" osisID="2Bar.21.3" n="3">And it came to pass at sunset that my soul took much thought, and I began to speak in the presence of the Mighty One, and said:</verse>
+        <verse canonical="true" osisID="2Bar.21.4" n="4">‘O Thou that hast made the earth, hear me, that hast fixed the firmament by the word, and hast made firm the height of the heaven by the spirit, that hast called from the beginning of the world that which did not yet exist, and they obey Thee.</verse>
+        <verse canonical="true" osisID="2Bar.21.5" n="5">Thou that hast commanded the air by Thy nod, and hast seen those things which are to be as those things which Thou art doing.</verse>
+        <verse canonical="true" osisID="2Bar.21.6" n="6">Thou that rulest with great thought the hosts that stand before Thee: also the countless holy beings, which Thou didst make from the beginning, of flame and fire, which stand around Thy throne Thou rulest with ‘indignation’.</verse>
+        <verse canonical="true" osisID="2Bar.21.7" n="7">To Thee only does this belong that Thou shouldst do forthwith whatsoever Thou dost wish.</verse>
+        <verse canonical="true" osisID="2Bar.21.8" n="8">Who causest the drops of rain to rain by number upon the earth, and alone knowest the consummation of the times before they come; have respect unto my prayer.</verse>
+        <verse canonical="true" osisID="2Bar.21.9" n="9">For Thou alone art able to sustain all who are, and those who have passed away, and those who are to be, those who sin, and those who are righteous [as living (and) being past finding out].</verse>
+        <verse canonical="true" osisID="2Bar.21.10" n="10">For Thou alone dost live immortal and past finding out, and knowest the number of mankind.</verse>
         <verse canonical="true" osisID="2Bar.21.11" n="11">And if in time many have sinned, yet others not a few have been righteous.</verse>
-        <p TEIform="p">Baruch’s Depreciation of this Life.12. –</p>
-        <verse canonical="true" osisID="2Bar.21.13" n="13">Thou knowest where Thou preservest the end of those who have sinned, or the consummation of those who have been righteous. For if there were this life only, which belongs to all men, nothing could be more bitter than this.</verse>
+        <p TEIform="p">Baruch’s Depreciation of this Life.</p>
+        <verse canonical="true" osisID="2Bar.21.12" n="12">Thou knowest where Thou preservest the end of those who have sinned, or the consummation of those who have been righteous.</verse>
+        <verse canonical="true" osisID="2Bar.21.13" n="13">For if there were this life only, which belongs to all men, nothing could be more bitter than this.</verse>
         <verse canonical="true" osisID="2Bar.21.14" n="14">For of what profit is strength that turns to sickness, Or fullness of food that turns to famine, Or beauty that turns to ugliness.</verse>
-        <verse canonical="true" osisID="2Bar.21.15 2Bar.21.16 2Bar.21.17 2Bar.21.18" n="15–18">For the nature of man is always changeable. For what we were formerly now we no longer are, and what we now are we shall not afterwards remain. For if a consummation had not been prepared for all, in vain would have been their beginning. But regarding everything that comes from Thee, do Thou inform me, and regarding everything about which I ask Thee, do Thou enlighten me.</verse>
-        <p TEIform="p">Baruch prays to God to hasten the Judgement and fulfil His Promise.19. –</p>
-        <verse canonical="true" osisID="2Bar.21.20" n="20">How long will that which is corruptible remain, and how long will the time of mortals be prospered, and until what time will those who transgress in the world be polluted with much wickedness? Command therefore in mercy and accomplish all that Thou saidst Thou wouldst bring, that Thy might may be made known to those who think that Thy long-suffering is weakness.</verse>
+        <verse canonical="true" osisID="2Bar.21.15" n="15">For the nature of man is always changeable.</verse>
+        <verse canonical="true" osisID="2Bar.21.16" n="16">For what we were formerly now we no longer are, and what we now are we shall not afterwards remain.</verse>
+        <verse canonical="true" osisID="2Bar.21.17" n="17">For if a consummation had not been prepared for all, in vain would have been their beginning.</verse>
+        <verse canonical="true" osisID="2Bar.21.18" n="18">But regarding everything that comes from Thee, do Thou inform me, and regarding everything about which I ask Thee, do Thou enlighten me.</verse>
+        <p TEIform="p">Baruch prays to God to hasten the Judgement and fulfil His Promise.</p>
+        <verse canonical="true" osisID="2Bar.21.19" n="19">How long will that which is corruptible remain, and how long will the time of mortals be prospered, and until what time will those who transgress in the world be polluted with much wickedness?</verse>
+        <verse canonical="true" osisID="2Bar.21.20" n="20">Command therefore in mercy and accomplish all that Thou saidst Thou wouldst bring, that Thy might may be made known to those who think that Thy long-suffering is weakness.</verse>
         <verse canonical="true" osisID="2Bar.21.21" n="21">And show to those who know not, that everything that has befallen us and our city until now has been according to the long-suffering of Thy power, because on account of Thy name Thou hast called us a beloved people.</verse>
         <verse canonical="true" osisID="2Bar.21.22 2Bar.21.23" n="22–23">Bring to an end therefore henceforth mortality. And reprove accordingly the angel of death, and let Thy glory appear, and let the might of Thy beauty be known, and let Sheol be sealed so that from this time forward it may not receive the dead, and let the treasuries of souls restore those which are enclosed in them.</verse>
         <verse canonical="true" osisID="2Bar.21.24" n="24">For there have been many years like those that are desolate from the days of Abraham and Isaac and Jacob, and of all those who are like them, who sleep in the earth, on whose account Thou didst say that Thou hadst created the world.</verse>
@@ -274,10 +293,14 @@
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.29" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 29</title>
-        <verse canonical="true" osisID="2Bar.29.1" n="1">And He answered and said unto me: ‘Whatever will then befall (will befall) the whole earth; 2. therefore all who live will experience (them). For at that time I will protect only those who are found in those self-same days in this land.</verse>
+        <verse canonical="true" osisID="2Bar.29.1" n="1">And He answered and said unto me: ‘Whatever will then befall (will befall) the whole earth; therefore all who live will experience (them).</verse>
+        <verse canonical="true" osisID="2Bar.29.2" n="2">For at that time I will protect only those who are found in those self-same days in this land.</verse>
         <verse canonical="true" osisID="2Bar.29.3" n="3">And it shall come to pass when all is accomplished that was to come to pass in those parts, that the Messiah shall then begin to be revealed.</verse>
         <verse canonical="true" osisID="2Bar.29.4" n="4">And Behemoth shall be revealed from his place and Leviathan shall ascend from the sea, those two great monsters which I created on the fifth day of creation, and shall have kept until that time; and then they shall be for food for all that are left.</verse>
-        <verse canonical="true" osisID="2Bar.29.5" n="5">The earth also shall yield its fruit ten thousandfold and on each (?) vine there shall be a thousand branches, and each branch shall produce a thousand clusters, and each cluster produce a thousand grapes, and each grape produce a cor of wine. And those who have hungered shall rejoice: moreover, also, they shall behold marvels every day. For winds shall go forth from before Me to bring every morning the fragrance of aromatic fruits, and at the close of the day clouds distilling the dew of health. And it shall come to pass at that self-same time that the treasury of manna shall again descend from on high, and they will eat of it in those years, because these are they who have come to the consummation of time.</verse>
+        <verse canonical="true" osisID="2Bar.29.5" n="5">The earth also shall yield its fruit ten thousandfold and on each (?) vine there shall be a thousand branches, and each branch shall produce a thousand clusters, and each cluster produce a thousand grapes, and each grape produce a cor of wine.</verse>
+        <verse canonical="true" osisID="2Bar.29.6" n="6">And those who have hungered shall rejoice: moreover, also, they shall behold marvels every day.</verse>
+        <verse canonical="true" osisID="2Bar.29.7" n="7">For winds shall go forth from before Me to bring every morning the fragrance of aromatic fruits, and at the close of the day clouds distilling the dew of health.</verse>
+        <verse canonical="true" osisID="2Bar.29.8" n="8">And it shall come to pass at that self-same time that the treasury of manna shall again descend from on high, and they will eat of it in those years, because these are they who have come to the consummation of time.</verse>
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.30" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 30</title>
@@ -289,7 +312,9 @@
         <div canonical="false" type="summary" TEIform="div">
           <p TEIform="p">Baruch exhorts the People to prepare themselves for worse Evils</p>
         </div>
-        <verse canonical="true" osisID="2Bar.31.1" n="1">And it came to pass after these things that I went to the people and said unto them: ‘Assemble unto me all your elders and I will speak words unto them.’ And they all assembled in the valley of the Cedron. And I answered and said unto them: ‘Hear, O Israel, and I will speak to thee, And give ear, O seed of Jacob, and I will instruct thee.</verse>
+        <verse canonical="true" osisID="2Bar.31.1" n="1">And it came to pass after these things that I went to the people and said unto them: ‘Assemble unto me all your elders and I will speak words unto them.’</verse>
+        <verse canonical="true" osisID="2Bar.31.2" n="2">And they all assembled in the valley of the Cedron.</verse>
+        <verse canonical="true" osisID="2Bar.31.3" n="3">And I answered and said unto them: ‘Hear, O Israel, and I will speak to thee, And give ear, O seed of Jacob, and I will instruct thee.</verse>
         <verse canonical="true" osisID="2Bar.31.4" n="4">Forget not Zion, But hold in remembrance the anguish of Jerusalem.</verse>
         <verse canonical="true" osisID="2Bar.31.5" n="5">For lo! the days come, When everything that is shall become the prey of corruption And be as though it had not been.</verse>
       </div>
@@ -403,7 +428,8 @@
         <div canonical="false" type="summary" TEIform="div">
           <p TEIform="p">Baruch tells the Elders of his impending Death, but encourages them to expect the Consolation of Zion</p>
         </div>
-        <verse canonical="true" osisID="2Bar.44.1" n="1">And I, Baruch, went from thence, and came to my people, and I called my first-born son and [the Gedaliahs] my friends, and seven of the elders of the people, and I said unto them: ‘Behold, I go unto my fathers According to the way of all the earth.</verse>
+        <verse canonical="true" osisID="2Bar.44.1" n="1">And I, Baruch, went from thence, and came to my people, and I called my first-born son and [the Gedaliahs] my friends, and seven of the elders of the people, and I said unto them:</verse>
+        <verse canonical="true" osisID="2Bar.44.2" n="2">‘Behold, I go unto my fathers According to the way of all the earth.</verse>
         <verse canonical="true" osisID="2Bar.44.3" n="3">But withdraw ye not from the way of the law, But guard and admonish the people which remain, Lest they withdraw from the commandments of the Mighty One.</verse>
         <verse canonical="true" osisID="2Bar.44.4" n="4">For ye see that He whom we serve is just, And our Creator is no respecter of persons.</verse>
         <verse canonical="true" osisID="2Bar.44.5" n="5">And see ye what hath befallen Zion, And what hath happened to Jerusalem.</verse>
@@ -419,7 +445,8 @@
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.45" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 45</title>
-        <verse canonical="true" osisID="2Bar.45.2" n="2">‘Do ye therefore so far as ye are able instruct the people, for that labour is ours. For if ye teach them, ye will quicken them.’</verse>
+        <verse canonical="true" osisID="2Bar.45.1" n="1">‘Do ye therefore so far as ye are able instruct the people, for that labour is ours.</verse>
+        <verse canonical="true" osisID="2Bar.45.2" n="2">For if ye teach them, ye will quicken them.’</verse>
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.46" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 46</title>
@@ -481,7 +508,8 @@
         <verse canonical="true" osisID="2Bar.48.44 2Bar.48.45" n="44–45">But again I will speak in Thy presence. Thou, O LORD, my Lord, knowest what is in Thy creature.</verse>
         <verse canonical="true" osisID="2Bar.48.46" n="46">For Thou didst of old command the dust to produce Adam, and Thou knowest the number of those who are born from him, and how far they have sinned before Thee, who have existed and not confessed Thee as their Creator.</verse>
         <verse canonical="true" osisID="2Bar.48.47" n="47">And as regards all these their end shall convict them, and Thy law which they have transgressed shall requite them on Thy day.’</verse>
-        <p TEIform="p">Fragment of an Address of Baruch to the People.48. [‘ But now let us dismiss the wicked and inquire about the righteous.</p>
+        <p TEIform="p">Fragment of an Address of Baruch to the People.</p>
+        <verse canonical="true" osisID="2Bar.48.48" n="48">[‘ But now let us dismiss the wicked and inquire about the righteous.</verse>
         <verse canonical="true" osisID="2Bar.48.49" n="49">And I will recount their blessedness And not be silent in celebrating their glory, which is reserved for them.</verse>
         <verse canonical="true" osisID="2Bar.48.50" n="50">For assuredly as in a little time in this transitory world in which ye live, ye have endured much labour, So in that world to which there is no end, ye shall receive great light.’]</verse>
       </div>
@@ -552,7 +580,10 @@
         <div canonical="false" type="summary" TEIform="div">
           <p TEIform="p">Baruch’s Prayer for an Interpretation of the Vision: Rauiel’s advent for</p>
         </div>
-        <verse canonical="true" osisID="2Bar.54.1 2Bar.54.2 2Bar.54.3" n="1–3">And I besought the Mighty One, and said: ‘Thou alone, O Lord, knowest of aforetime the deep things of the world, And the things which befall in their times Thou bringest about by Thy word, And against the works of the inhabitants of the earth Thou dost hasten the beginnings of the times, And the end of the seasons Thou alone knowest. (Thou) for whom nothing is too hard, But who dost everything easily by a nod: (Thou) to whom the depths ſcome as the heights, And whose word the beginnings of the ages serve: 4. (Thou) who revealest to those who fear Thee what is prepared for them, That thenceforth they may be comforted.</verse>
+        <verse canonical="true" osisID="2Bar.54.1" n="1">And I besought the Mighty One, and said: ‘Thou alone, O Lord, knowest of aforetime the deep things of the world, And the things which befall in their times Thou bringest about by Thy word, And against the works of the inhabitants of the earth Thou dost hasten the beginnings of the times, And the end of the seasons Thou alone knowest.</verse>
+        <verse canonical="true" osisID="2Bar.54.2" n="2">(Thou) for whom nothing is too hard, But who dost everything easily by a nod:</verse>
+        <verse canonical="true" osisID="2Bar.54.3" n="3">(Thou) to whom the depths ſcome as the heights, And whose word the beginnings of the ages serve:</verse>
+        <verse canonical="true" osisID="2Bar.54.4" n="4">(Thou) who revealest to those who fear Thee what is prepared for them, That thenceforth they may be comforted.</verse>
         <verse canonical="true" osisID="2Bar.54.5" n="5">Thou showest great acts to those who know not ; Thou breakest up the enclosure of those who are ignorant, And lightest up what is dark, And revealest what is hidden to the pure, [Who in faith have submitted themselves to Thee and Thy law.]</verse>
         <verse canonical="true" osisID="2Bar.54.6" n="6">Thou hast shown to Thy servant this vision ; Reveal to me also its interpretation.</verse>
         <verse canonical="true" osisID="2Bar.54.7" n="7">For I know that as regards those things wherein I besought Thee, I have received a response, And as regards what I besought, Thou didst reveal to me with what voice I should praise Thee, And from what members I should cause praises and hallelujahs to ascend to Thee.</verse>
@@ -586,7 +617,11 @@
         <div canonical="false" type="summary" TEIform="div">
           <p TEIform="p">Interpretation of the Vision. The black and bright Waters symbolize the World’s</p>
         </div>
-        <verse canonical="true" osisID="2Bar.56.1" n="1">‘Nevertheless, because thou hast besought the Most High to reveal to thee the interpretation of the vision which thou hast seen, I have been sent to tell thee. And the Mighty One hath assuredly made known to thee the methods of the times that have passed, and of those that are destined to pass in His world from the beginning of its creation even unto its consummation, of those things which (are) deceit and of those which (are) in truth. For as thou didst see a great cloud which ascended from the sea, and went and covered the earth, this is the duration of the world (= aiōr) which the Mighty One made when he took counsel to make the world. And it came to pass when the word had gone forth from His presence, that the duration of the world had come into being in a small degree, and was established according to the multitude of the intelligence of Him who sent it. And as thou didst previously see on the summit of the cloud black waters which descended previously on the earth, this is the transgression wherewith Adam the first man transgressed.</verse>
+        <verse canonical="true" osisID="2Bar.56.1" n="1">‘Nevertheless, because thou hast besought the Most High to reveal to thee the interpretation of the vision which thou hast seen, I have been sent to tell thee.</verse>
+        <verse canonical="true" osisID="2Bar.56.2" n="2">And the Mighty One hath assuredly made known to thee the methods of the times that have passed, and of those that are destined to pass in His world from the beginning of its creation even unto its consummation, of those things which (are) deceit and of those which (are) in truth.</verse>
+        <verse canonical="true" osisID="2Bar.56.3" n="3">For as thou didst see a great cloud which ascended from the sea, and went and covered the earth, this is the duration of the world (= aiōr) which the Mighty One made when he took counsel to make the world.</verse>
+        <verse canonical="true" osisID="2Bar.56.4" n="4">And it came to pass when the word had gone forth from His presence, that the duration of the world had come into being in a small degree, and was established according to the multitude of the intelligence of Him who sent it.</verse>
+        <verse canonical="true" osisID="2Bar.56.5" n="5">And as thou didst previously see on the summit of the cloud black waters which descended previously on the earth, this is the transgression wherewith Adam the first man transgressed.</verse>
         <verse canonical="true" osisID="2Bar.56.6" n="6">For [since] when he transgressed Untimely death came into being, Grief was named And anguish was prepared, And pain was created, And trouble consummated, And disease began to be established, And Sheol kept demanding that it should be renewed in blood, And the begetting of children was brought about, And the passion of parents produced, And the greatness of humanity was humiliated, And goodness languished.</verse>
         <verse canonical="true" osisID="2Bar.56.7 2Bar.56.8" n="7–8">What therefore can be blacker or darker than these things? This is the beginning of the black waters which thou hast seen.</verse>
         <verse canonical="true" osisID="2Bar.56.9" n="9">And from these black (waters) again were black derived, and the darkness of darkness was produced.</verse>
@@ -635,7 +670,12 @@
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.62" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 62</title>
-        <verse canonical="true" osisID="2Bar.62.1" n="1">‘And the black seventh waters which thou hast seen, this is the perversion (brought about) by the counsel of Jeroboam, who took counsel to make two calves of gold: And all the iniquities which kings who were after him iniquitously wrought. And the curse of Jezebel and the worship of idols which Israel practised at that time. And the withholding of rain, and the famines which occurred until women eat the fruit of their wombs. And the time of their captivity which came upon the nine tribes and a half, because they were in many sins. And Salmanasar king of Assyria came and led them away captive.</verse>
+        <verse canonical="true" osisID="2Bar.62.1" n="1">‘And the black seventh waters which thou hast seen, this is the perversion (brought about) by the counsel of Jeroboam, who took counsel to make two calves of gold:</verse>
+        <verse canonical="true" osisID="2Bar.62.2" n="2">And all the iniquities which kings who were after him iniquitously wrought.</verse>
+        <verse canonical="true" osisID="2Bar.62.3" n="3">And the curse of Jezebel and the worship of idols which Israel practised at that time.</verse>
+        <verse canonical="true" osisID="2Bar.62.4" n="4">And the withholding of rain, and the famines which occurred until women eat the fruit of their wombs.</verse>
+        <verse canonical="true" osisID="2Bar.62.5" n="5">And the time of their captivity which came upon the nine tribes and a half, because they were in many sins.</verse>
+        <verse canonical="true" osisID="2Bar.62.6" n="6">And Salmanasar king of Assyria came and led them away captive.</verse>
         <verse canonical="true" osisID="2Bar.62.7" n="7">But regarding the Gentiles it were tedious to tell how they always wrought impiety and wickedness, and never wrought righteousness.</verse>
         <verse canonical="true" osisID="2Bar.62.8" n="8">These are the black seventh waters which thou hast seen.</verse>
       </div>
@@ -687,9 +727,13 @@
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.68" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 68</title>
-        <verse canonical="true" osisID="2Bar.68.1 2Bar.68.2" n="1–2">‘And the bright twelfth waters which thou hast seen: this is the word. For after these things a time will come when thy people shall fall into distress, so that they shall all run the risk of perishing together. Nevertheless, they will be saved, and their enemies will fall in their presence.</verse>
-        <verse canonical="true" osisID="2Bar.68.4 2Bar.68.5" n="4–5">And they will have in (due) time much joy. And at that time after a little interval Zion will again be builded, and its offerings will again be restored, and the priests will return to their ministry, and also the Gentiles will come to glorify it.</verse>
-        <verse canonical="true" osisID="2Bar.68.6 2Bar.68.7" n="6–7">Nevertheless, not fully as in the beginning. But it will come to pass after these things that there will be the fall of many nations.</verse>
+        <verse canonical="true" osisID="2Bar.68.1" n="1">‘And the bright twelfth waters which thou hast seen: this is the word.</verse>
+        <verse canonical="true" osisID="2Bar.68.2" n="2">For after these things a time will come when thy people shall fall into distress, so that they shall all run the risk of perishing together.</verse>
+        <verse canonical="true" osisID="2Bar.68.3" n="3">Nevertheless, they will be saved, and their enemies will fall in their presence.</verse>
+        <verse canonical="true" osisID="2Bar.68.4" n="4">And they will have in (due) time much joy.</verse>
+        <verse canonical="true" osisID="2Bar.68.5" n="5">And at that time after a little interval Zion will again be builded, and its offerings will again be restored, and the priests will return to their ministry, and also the Gentiles will come to glorify it.</verse>
+        <verse canonical="true" osisID="2Bar.68.6" n="6">Nevertheless, not fully as in the beginning.</verse>
+        <verse canonical="true" osisID="2Bar.68.7" n="7">But it will come to pass after these things that there will be the fall of many nations.</verse>
         <verse canonical="true" osisID="2Bar.68.8" n="8">These are the bright waters which thou hast seen.</verse>
       </div>
       <div canonical="true" type="chapter" osisID="2Bar.69" TEIform="div">
@@ -768,7 +812,8 @@
         <verse canonical="true" osisID="2Bar.77.1" n="1">And I. Baruch, went thence and came to the people, and assembled them together from the lxxviigreatest to the least, and said unto them:</verse>
         <verse canonical="true" osisID="2Bar.77.2" n="2">‘Hear, ye children of Israel, behold how many ye are who lxxxiiremain of the twelve tribes of Israel.</verse>
         <verse canonical="true" osisID="2Bar.77.3" n="3">For to you and to your fathers the Lord gave a law more B excellent than to all peoples.</verse>
-        <verse canonical="true" osisID="2Bar.77.4" n="4">And because your brethren transgressed the commandments of the Most High, He brought vengeance upon you and upon them, And He spared not the former, And the latter also He gave into captivity: And He left not a residue of them, But behold! 5. ye are here with me.</verse>
+        <verse canonical="true" osisID="2Bar.77.4" n="4">And because your brethren transgressed the commandments of the Most High, He brought vengeance upon you and upon them, And He spared not the former, And the latter also He gave into captivity: And He left not a residue of them,</verse>
+        <verse canonical="true" osisID="2Bar.77.5" n="5">But behold! ye are here with me.</verse>
         <verse canonical="true" osisID="2Bar.77.6" n="6">If, therefore, ye direct your ways aright, Ye also shall not depart as your brethren departed, But they shall come to you.</verse>
         <verse canonical="true" osisID="2Bar.77.7" n="7">For He is merciful whom ye worship, And He is gracious in whom ye hope, And He is true, so that He shall do good and not evil.</verse>
         <verse canonical="true" osisID="2Bar.77.8" n="8">Have ye not seen here what has befallen Zion?</verse>
@@ -782,7 +827,8 @@
         <verse canonical="true" osisID="2Bar.77.16" n="16">If therefore ye have respect to the law, And are intent upon wisdom, A lamp will not be wanting, And a shepherd will not fail, And a fountain will not dry up.</verse>
         <verse canonical="true" osisID="2Bar.77.17" n="17">Nevertheless, as ye said unto me, I will write also unto your brethren in Babylon, and I will send by means of men, and I will write in like manner to the nine tribes and a half, and send by means of a bird.’</verse>
         <verse canonical="true" osisID="2Bar.77.18" n="18">And it came to pass on the one and twentieth day in the eighth month that I, Baruch, came and sat down under the oak under the shadow of the branches, and no man was with me, but I was alone.</verse>
-        <verse canonical="true" osisID="2Bar.77.19" n="19">And I wrote these two epistles: one I sent by an eagle to the nine and a half tribes; 20. and the other I sent to those that were at Babylon by means of three men. And I called the eagle and spake these words unto it:</verse>
+        <verse canonical="true" osisID="2Bar.77.19" n="19">And I wrote these two epistles: one I sent by an eagle to the nine and a half tribes; and the other I sent to those that were at Babylon by means of three men.</verse>
+        <verse canonical="true" osisID="2Bar.77.20" n="20">And I called the eagle and spake these words unto it:</verse>
         <verse canonical="true" osisID="2Bar.77.21" n="21">‘The Most High hath made thee that thou shouldst be higher than all birds.</verse>
         <verse canonical="true" osisID="2Bar.77.22" n="22">And now go and tarry not in (any) place, nor enter a nest, nor settle upon any tree, till thou hast passed over the breadth of the many waters of the river Euphrates, and hast gone to the people that dwell there, and cast down to them this epistle.</verse>
         <verse canonical="true" osisID="2Bar.77.23" n="23">Remember, moreover, that, at the time of the deluge, Noah received from a dove the fruit of the olive, when he sent it forth from the ark.</verse>
@@ -858,11 +904,11 @@
       <div canonical="true" type="chapter" osisID="2Bar.84" TEIform="div">
         <title canonical="false" type="main" TEIform="title">Chapter 84</title>
         <verse canonical="true" osisID="2Bar.84.1" n="1">Behold! I have therefore made known unto you (these things) whilst I live: for I have said (it) lxxxiv that ye should learn the things that are excellent; for the Mighty One hath commanded me to B instruct you: and I will set before you some of the commandments of His judgement before I die.</verse>
-        <verse canonical="true" osisID="2Bar.84.2" n="2">Remember that formerly Moses assuredly called heaven and earth to witness against you and said:</verse>
-        <verse canonical="true" osisID="2Bar.84.3" n="3">‘If ye transgress the law ye shall be dispersed, but if ye keep it ye shall be kept.’ And other things also he used to say unto you when ye the twelve tribes were together in the desert.</verse>
+        <verse canonical="true" osisID="2Bar.84.2" n="2">Remember that formerly Moses assuredly called heaven and earth to witness against you and said: ‘If ye transgress the law ye shall be dispersed, but if ye keep it ye shall be kept.’</verse>
+        <verse canonical="true" osisID="2Bar.84.3" n="3">And other things also he used to say unto you when ye the twelve tribes were together in the desert.</verse>
         <verse canonical="true" osisID="2Bar.84.4" n="4">And after his death ye cast them away from you: on this account there came upon you what had been predicted.</verse>
-        <verse canonical="true" osisID="2Bar.84.5" n="5">And now Moses used to tell you before they befell you, and lo! they have befallen you:</verse>
-        <p TEIform="p">6. for ye have forsaken the law. Lo! I also say unto you after ye have suffered, that if ye obey those things which have been said unto you, ye will receive from the Mighty One whatever has been laid up and reserved for you.</p>
+        <verse canonical="true" osisID="2Bar.84.5" n="5">And now Moses used to tell you before they befell you, and lo! they have befallen you: for ye have forsaken the law.</verse>
+        <verse canonical="true" osisID="2Bar.84.6" n="6">Lo! I also say unto you after ye have suffered, that if ye obey those things which have been said unto you, ye will receive from the Mighty One whatever has been laid up and reserved for you.</verse>
         <verse canonical="true" osisID="2Bar.84.7" n="7">Moreover, let this epistle be for a testimony between me and you, that ye may remember the commandments of the Mighty One, and that also there may be to me a defence in the presence of Him who sent me.</verse>
         <verse canonical="true" osisID="2Bar.84.8" n="8">And remember ye the law and Zion, and the holy land and your brethren, and the covenant of your fathers, and forget not the festivals and the sabbaths.</verse>
         <verse canonical="true" osisID="2Bar.84.9" n="9">And deliver ye this epistle and the traditions of the law to your sons after you, as also your fathers delivered (them) to you.</verse>
