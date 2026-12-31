@@ -84,7 +84,18 @@ checking the source, not by guessing:
 2. **Look at the source.** Scraped pages are cached under `.cache/html/` (the
    default `--cache-dir`). Find the page for the chapter in question and read the
    raw HTML around the passage. If it isn't cached, fetch the source page.
-3. **Classify:**
+3. **Check versification explicitly.** Compare the source's chapter and verse
+   labels with the generated OSIS `osisID` values and the rendered verse boundaries.
+   Verify that labels become the intended chapter/verse IDs, that each source verse
+   has the intended boundary, and that labels have not been left in verse prose.
+   Look for multiple source verses combined into one OSIS verse, missing or extra
+   boundaries, and verses assigned to the wrong chapter or number. Check more than
+   one passage, including a chapter transition or numbering restart when present.
+   The source edition's numbering is authoritative for that document: preserve
+   unusual, local, or nonstandard versification when it is faithful to the source;
+   do not normalize it to a canonical system without evidence that our scraper or
+   renderer changed it.
+4. **Classify:**
 
    | What you see in the source | Bucket | Action |
    |---|---|---|
@@ -125,7 +136,8 @@ Summarize for the user, grouped by bucket:
   with the evidence (what the source shows).
 - **Unresolved:** anything you couldn't classify, with what you checked.
 
-Reference passages by document and verse (`Letter of Aristeas 1:49`), and give
-counts when a pattern affects many verses. In commit messages, follow the
-repository's Conventional Commits style (`fix(scrapers): ...`) and say which
-documents were regenerated.
+Reference passages by document and verse (e.g. `Letter of Aristeas 1:49`), and give
+counts when a pattern affects many verses. For versification problems, include a
+short source → OSIS ID → rendered boundary example so the mapping and failure point
+are clear. In commit messages, follow the repository's Conventional Commits style
+(`fix(scrapers): ...`) and say which documents were regenerated.
