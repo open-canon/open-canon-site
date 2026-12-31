@@ -381,6 +381,7 @@ def _balanced_groups(text: str) -> list[tuple[int, int]]:
 
 
 def _is_variant(text: str) -> bool:
+    """Return whether a reading contains an apparatus or witness marker."""
     return bool(
         re.search(
             r"Latin|Lat\.|Slav|Greek|Vienna|Jerusalem|\bal\.(?:\s|$)|\bor\b|canales|reading",
@@ -417,6 +418,11 @@ def _variant_notes(text: str) -> list[tuple[str, str]]:
 
 
 def _verse_ids(chapter: int, number: str) -> list[str]:
+    """Build OSIS IDs for a printed verse number or combined range.
+
+    Returns:
+        The OSIS IDs represented by the printed number.
+    """
     if "–" not in number:
         return [f"GosBarthQ.{chapter}.{number}"]
     first, last = map(int, number.split("–"))
@@ -424,6 +430,7 @@ def _verse_ids(chapter: int, number: str) -> list[str]:
 
 
 def _append_text(verse: pyosis.VerseCt, text: str) -> None:
+    """Append text to a verse, joining adjacent prose fragments cleanly."""
     if not text:
         return
     if verse.content and isinstance(verse.content[-1], str):
@@ -458,6 +465,7 @@ def _add_main(
     number: str,
     text: str,
 ) -> None:
+    """Add or append the base reading for a printed verse."""
     verse = _find_verse(verse_map, number)
     if verse is None:
         verse = pyosis.VerseCt(
@@ -477,6 +485,7 @@ def _add_variant(
     language: str,
     text: str,
 ) -> None:
+    """Add a witness reading to the matching verse's variant apparatus."""
     verse = _find_verse(verse_map, number)
     if verse is None:
         verse = pyosis.VerseCt(
