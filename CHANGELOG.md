@@ -2,6 +2,25 @@
 
 <!-- version list -->
 
+## v1.22.0 (2026-12-31)
+
+### Bug Fixes
+
+- Classify reviewed translation notes
+  ([`4806743`](https://github.com/open-canon/open-canon-site/commit/4806743d396e388b36e6aa61e10f5739291a8b68))
+
+### Features
+
+- Classify reviewed notes and mark mixed languages
+  ([`7ce7a5d`](https://github.com/open-canon/open-canon-site/commit/7ce7a5dfd3adc2e3ee18297504e891e3f13ff273))
+
+- Migrate standard works note source metadata
+  ([`844c429`](https://github.com/open-canon/open-canon-site/commit/844c42936ab99bf3984140ed49860bd8eb8b71d6))
+
+- Preserve and render note source metadata
+  ([`096c0e0`](https://github.com/open-canon/open-canon-site/commit/096c0e01cb0b8767d45160bdc7038db466dfd360))
+
+
 ## v1.21.0 (2026-12-31)
 
 ### Bug Fixes
