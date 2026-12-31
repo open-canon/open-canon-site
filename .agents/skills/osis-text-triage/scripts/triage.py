@@ -208,18 +208,20 @@ def structural_checks(xml: Path) -> list[str]:
         prev = 0
         for verse in verses:
             vid = verse.get("osisID") or verse.get("sID") or "?"
-            ids[vid] += 1
+            verse_ids = re.split(rf"\s+(?={re.escape(cid)}\.\d)", vid)
+            ids.update(verse_ids)
             text = "".join(verse.itertext()).strip()
             if not text and not _is_milestone(verse):
                 findings.append(f"empty verse {vid}")
-            m = re.match(r"(\d+)", vid.rsplit(".", 1)[-1])
-            if m:
-                num = int(m.group(1))
-                if num > prev + 1:
-                    findings.append(f"verse gap in {cid}: {prev} -> {num}")
-                elif num < prev:
-                    findings.append(f"verse order goes backwards in {cid}: {prev} -> {num}")
-                prev = max(prev, num)
+            for verse_id in verse_ids:
+                m = re.match(r"(\d+)", verse_id.rsplit(".", 1)[-1])
+                if m:
+                    num = int(m.group(1))
+                    if num > prev + 1:
+                        findings.append(f"verse gap in {cid}: {prev} -> {num}")
+                    elif num < prev:
+                        findings.append(f"verse order goes backwards in {cid}: {prev} -> {num}")
+                    prev = max(prev, num)
     findings += [f"duplicate osisID {vid} (x{n})" for vid, n in ids.items() if n > 1 and vid != "?"]
     return findings
 

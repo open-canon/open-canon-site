@@ -12,11 +12,15 @@
   const trayInner = document.querySelector(".notes-tray-inner");
   if (!trayInner) return;
 
-  /** Map of verse-id → note element in the tray */
-  const noteMap = /** @type {Map<string, HTMLElement>} */ (new Map());
+  /** Map of verse-id → note elements in the tray */
+  const noteMap = /** @type {Map<string, HTMLElement[]>} */ (new Map());
   trayInner.querySelectorAll(".note-item[data-verse]").forEach((el) => {
     const vid = /** @type {HTMLElement} */ (el).dataset.verse;
-    if (vid) noteMap.set(vid, /** @type {HTMLElement} */ (el));
+    if (vid) {
+      const notes = noteMap.get(vid) || [];
+      notes.push(/** @type {HTMLElement} */ (el));
+      noteMap.set(vid, notes);
+    }
   });
 
   if (noteMap.size === 0) return;
@@ -82,13 +86,12 @@
       el.classList.remove("active");
     });
 
-    // Highlight the matching note
-    const noteEl = noteMap.get(vid);
-    if (noteEl) {
-      noteEl.classList.add("active");
-      // Scroll the tray so the note is near the top
+    // Highlight every note on the verse and scroll to the first one.
+    const noteEls = noteMap.get(vid);
+    if (noteEls && noteEls.length) {
+      noteEls.forEach((noteEl) => noteEl.classList.add("active"));
       trayInner.scrollTo({
-        top: noteEl.offsetTop - 12,
+        top: noteEls[0].offsetTop - 12,
         behavior: "smooth",
       });
     }

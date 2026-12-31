@@ -331,7 +331,13 @@ def _all_notes_html(notes: list[NoteData]) -> list[dict]:
             {
                 "id": note.note_id,
                 "verse_id": note.verse_id,
-                "html": render_note_content(note.content),
+                "html": render_note_content(
+                    note.content, note.source_language, note.source_label, note.note_type
+                ),
+                "source_language": note.source_language,
+                "note_type": note.note_type,
+                "text_language": note.text_language,
+                "source_label": note.source_label,
             }
         )
     return result

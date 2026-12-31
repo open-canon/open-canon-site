@@ -36,6 +36,11 @@ class NoteData:
     note_id: str
     verse_id: str  # OSIS ID of the parent verse/context (e.g. "Gen.1.1")
     content: list[Any]  # raw pyosis content items
+    note_type: str | None = None
+    text_language: str | None = None
+    source_language: str | None = None
+    source_label: str | None = None
+    subtype: str | None = None
 
 
 @dataclass
@@ -338,8 +343,22 @@ def _extract_notes_from_item(
 ) -> tuple[Any, list[NoteData]]:
     if isinstance(item, NoteCt):
         note_id = _next_note_id(doc_slug, context_id)
+        kind = getattr(item.type_value, "value", item.type_value)
+        subtype = item.sub_type
+        language = None
+        if subtype and re.fullmatch(r"x-source-lang-[a-zA-Z]{3}", subtype):
+            language = subtype.removeprefix("x-source-lang-").lower()
         return ("note_marker", note_id), [
-            NoteData(note_id=note_id, verse_id=context_id, content=item.content)
+            NoteData(
+                note_id=note_id,
+                verse_id=context_id,
+                content=item.content,
+                note_type=kind,
+                text_language=getattr(item.lang, "value", item.lang),
+                source_language=language,
+                source_label=item.n,
+                subtype=subtype,
+            )
         ]
 
     notes: list[NoteData] = []
@@ -444,7 +463,11 @@ def _parse_verses_from_content(
                 headings.append(item)
             elif isinstance(item, VerseCt) and item.osis_id:
                 vid = " ".join(item.osis_id)
-                num = vid.rsplit(".", 1)[-1]
+                num = (
+                    item.n
+                    if item.n and re.fullmatch(r"\d+[–-]\d+", item.n)
+                    else vid.rsplit(".", 1)[-1]
+                )
                 # Notes inside the sub-headings that precede the verse belong to it too:
                 # they come first in its notes, matching their position on the page.
                 cleaned_headings, heading_notes = _extract_notes_from_content(

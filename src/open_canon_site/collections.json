@@ -8,6 +8,10 @@
     "osis_ids": ["1Esd", "2Esd", "Tob", "Jdt", "AddEsth", "Wis", "Sir", "Bar", "PrAzar", "Sus", "Bel", "PrMan", "1Macc", "2Macc"]
   },
   {
+    "name": "Ethiopic Orthodox (Ge'ez) Canon",
+    "osis_ids": ["1En", "Jub", "4Bar", "1Meq", "2Meq", "3Meq", "Rep", "AddJer", "PsJos"]
+  },
+  {
     "name": "Enochian Literature",
     "work_ids": ["1En", "Enoch", "2En"]
   },

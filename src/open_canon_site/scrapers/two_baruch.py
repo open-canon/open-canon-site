@@ -21,7 +21,7 @@ FILENAME = WORK + ".xml"
 EDITION = (
     "R. H. Charles, The Apocalypse of Baruch (London: Adam and Charles Black, 1896). "
     "SermonIndex transcription; chapter headings and paragraph breaks follow the source. "
-    "The damaged line at chapter 27:2–5 is restored from Charles (1896), p. 52: "
+    "Damaged text and verse boundaries in chapters 5, 6, 27 and 53 are checked against Charles (1896): "
     + PRINTED_EDITION
     + " Source: "
     + SOURCE
@@ -76,6 +76,69 @@ def parse_book(html: str) -> pyosis.DivCt:
             text = normalize_whitespace(columns[0].get_text())
             if not text:
                 raise ValueError(f"Empty text at {row_id}")
+            repairs = {
+                "s5-2": [
+                    ("6. 7. And they", "6. And they"),
+                    ("And we sat there and fasted", "7. And we sat there and fasted"),
+                ],
+                "s6-1": [
+                    ("And I was grieving over Zion", "2. And I was grieving over Zion"),
+                    ("And lo! suddenly a strong spirit", "3. And lo! suddenly a strong spirit"),
+                    ("And I beheld, and lo! four angels", "4. And I beheld, and lo! four angels"),
+                    ("And another angel began to descend", "5. And another angel began to descend"),
+                    ("For I am first sent to speak", "6. For I am first sent to speak"),
+                ],
+                "s53-1": [
+                    ("And when I had said these things", "1. And when I had said these things"),
+                    ("a cloud was lili-l ascending", "a cloud was ascending"),
+                    ("And I saw the cloud passing", "2. And I saw the cloud passing"),
+                    (
+                        "And it came to pass after these things that that cloud",
+                        "3. And it came to pass after these things that that cloud",
+                    ),
+                    (
+                        "And I saw that there was not one and the same likeness",
+                        "4. And I saw that there was not one and the same likeness",
+                    ),
+                    (
+                        "For in the first beginning they were black",
+                        "5. For in the first beginning they were black",
+                    ),
+                    ("Now this was done twelve times", "6. Now this was done twelve times"),
+                    (
+                        "And it came to pass at the end of the cloud",
+                        "7. And it came to pass at the end of the cloud",
+                    ),
+                ],
+                "s53-2": [
+                    (
+                        "And after these things I saw how that lightning",
+                        "8. And after these things I saw how that lightning",
+                    ),
+                    (
+                        "Now that lightning shone exceedingly",
+                        "9. Now that lightning shone exceedingly",
+                    ),
+                    (
+                        "And it took hold of the whole earth",
+                        "10. And it took hold of the whole earth",
+                    ),
+                    (
+                        "And I saw after these things, and lo! twelve rivers",
+                        "11. And I saw after these things, and lo! twelve rivers",
+                    ),
+                    (
+                        "And by reason of my fear I awoke. this Purpose.",
+                        "12. And by reason of my fear I awoke.",
+                    ),
+                ],
+            }
+            for before, after in repairs.get(row_id, []):
+                if text.count(before) != 1:
+                    raise ValueError(
+                        f"Printed-edition correction no longer matches {row_id}: {before}"
+                    )
+                text = text.replace(before, after, 1)
             if row_id == "s27-1":
                 damaged = "1. – 4. And He answered and said unto me:"
                 restored = (
@@ -140,10 +203,13 @@ def _parse_row(text: str, chapter: int) -> list[pyosis.PCt | pyosis.VerseCt]:
         if not verse:
             raise ValueError(f"Empty verse {marker.group(1)} in chapter {chapter}")
         current = marker.group(1) + (f"–{source_end}" if source_end else "")
-        # Numeric IDs follow the OSIS chapter sequence; source n retains printed ranges.
+        first = int(marker.group(1))
+        last = int(source_end) if source_end else first
+        if last < first:
+            raise ValueError(f"Invalid verse range {current} in chapter {chapter}")
         content.append(
             pyosis.VerseCt(
-                osis_id=[f"2Bar.{chapter}.{index + 1}"],
+                osis_id=[f"2Bar.{chapter}.{n}" for n in range(first, last + 1)],
                 n=current,
                 canonical=True,
                 content=[verse],

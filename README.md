@@ -112,6 +112,7 @@ Common options (accepted by every scraper and by `all`):
 | `2-baruch` | SermonIndex, Syriac Apocalypse of Baruch (R. H. Charles) | `2-baruch.xml` |
 | `forgotten-books-of-eden` (`--start-page`, `--end-page`) | sacred-texts.com, Forgotten Books of Eden | `adam-and-eve.xml`, `2-enoch.xml`, `psalms-of-solomon.xml`, `odes-of-solomon.xml`, `letter-of-aristeas.xml`, `4-maccabees.xml`, `story-of-ahikar.xml`, `testaments-twelve-patriarchs.xml` |
 | `lost-books-of-the-bible` (`--start-page`, `--end-page`) | sacred-texts.com, The Lost Books of the Bible | `birth-of-mary.xml`, `protevangelion.xml`, `first-infancy-gospel.xml`, `thomas-infancy-gospel.xml`, `abgarus-correspondence.xml`, `gospel-of-nicodemus.xml`, `apostles-creed.xml`, `laodiceans.xml`, `paul-and-seneca.xml`, `acts-of-paul-and-thecla.xml`, `1-clement.xml`, `2-clement.xml`, `barnabas.xml`, `ignatius-epistles.xml`, `polycarp.xml`, `shepherd-of-hermas.xml`, `herod-and-pilate.xml`, `gospel-of-peter.xml` |
+| `gospel-of-bartholomew` | gnosis.org, Questions of Bartholomew (M. R. James) | `gospel-of-bartholomew.xml` |
 | `jasher` | sacred-texts.com, Book of Jasher | `jasher.xml` |
 | `jubilees` | sacred-texts.com, Book of Jubilees | `jubilees.xml` |
 | `kebra-nagast` | sacred-texts.com, Kebra Nagast (Budge) | `kebra-nagast.xml` |
@@ -121,6 +122,8 @@ Common options (accepted by every scraper and by `all`):
 | `lds-proclamations` | [churchofjesuschrist.org](https://www.churchofjesuschrist.org/study/scriptures/the-family-a-proclamation-to-the-world) | `lds_proclamations.xml` (1980, 1995 and 2020 official proclamations; option: `--lang eng`) |
 | `lds-living-christ` | [churchofjesuschrist.org](https://www.churchofjesuschrist.org/study/manual/the-living-christ-the-testimony-of-the-apostles/the-living-christ-the-testimony-of-the-apostles) | `the_living_christ.xml` (option: `--lang eng`) |
 | `lectures-on-faith` | [lecturesonfaith.com](https://lecturesonfaith.com/) | `lectures_on_faith.xml` (book group: the canonical 1835 edition as `LoF`, and the site's Revised Standard Edition as non-canonical `LoFRSE`) |
+| `apocalypse-of-moses` | [Apocalypse of Moses (Greek Life of Adam and Eve)](https://en.wikisource.org/wiki/Ante-Nicene_Fathers/Volume_VIII/Apocrypha_of_the_New_Testament/Revelation_of_Moses), Ante-Nicene Fathers | `apocalypse-of-moses.xml` |
+| `history-of-the-rechabites` | [History of the Rechabites (Narrative of Zosimus)](https://en.wikisource.org/wiki/Ante-Nicene_Fathers/Volume_IX/The_Narrative_of_Zosimus/The_Narrative_of_Zosimus_Concerning_the_Life_of_the_Blessed), Ante-Nicene Fathers | `history-of-the-rechabites.xml` |
 | `nauvoo-sermons` | [The Words of Joseph Smith](https://rsc.byu.edu/words-joseph-smith), [Times and Seasons](https://centerplace.org/history/ts/v5n15.htm), and [Nauvoo Expositor](https://en.wikisource.org/wiki/Page%3ANauvoo_Expositor_1844_%28IA_NauvooExpositor1844%29.pdf/3) | `nauvoo-sermons.xml` (King Follett Discourse and Sermon at the Grove, one chapter per account) |
 | `elias` | [Project Gutenberg](https://www.gutenberg.org/ebooks/37718), Whitney's 1914 revised edition | `elias.xml` |
 
