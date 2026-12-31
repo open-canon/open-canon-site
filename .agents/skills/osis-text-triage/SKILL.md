@@ -133,6 +133,21 @@ or `Jerusalem MS`). If several fragments from one witness occur in the same vers
 combine them in that one note. Keep the note's `xml:lang` set to the language of the
 transcribed note text; a translation of a Latin witness is still English text.
 
+Classify alternative renderings or explanations from a language as variants too,
+including notes such as `GR sandal strap`. Preserve the source language and any
+manuscript or witness identifier separately from the language in which the note is
+written. Prefer ISO language codes for source languages where the data model supports
+them; do not set `xml:lang` to the source language when the note itself is in
+English. Preserve existing labels until the site supports structured source-language
+metadata (see issue #170), and do not infer a specific language without evidence.
+
+When checking rendered language labels, use the standard works conventions: `grc` →
+GR, `lat` → LAT, `heb` → HEB, Aramaic codes such as `arc`, `tmr`, `jpa`, `oar`,
+and `sam` → ARAM, `syc` → SYR, `gez` → GEZ, `chu` → SLA, `cop` → COP,
+`kat` or `geo` → GEO, `got` → GOT, and `ara` → ARA. Labels should be small,
+uppercase, slightly grey serif text. Retain the underlying language code and any
+distinct witness designation even when labels share the same display abbreviation.
+
 Use the edition's printed verse numbers in both `osisID` and `n`; never renumber verses
 by counting scraper output blocks. Split a source paragraph when it contains multiple
 printed verse numbers. Keep a combined printed range as a range, and represent an
