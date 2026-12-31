@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.26.0 (2026-12-31)
+
+### Bug Fixes
+
+- **scrapers**: Restore 3 Baruch verse divisions
+  ([`b062fe2`](https://github.com/open-canon/open-canon-site/commit/b062fe2a770361d35b3fa83171721a066442df18))
+
+
 ## v1.25.0 (2026-12-31)
 
 ### Bug Fixes
