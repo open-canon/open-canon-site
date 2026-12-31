@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from open_canon_site.scrapers.ante_nicene import SPECS as ANTE_NICENE
 from open_canon_site.scrapers.apocalypse_peter import SPEC as APOCALYPSE_PETER
 from open_canon_site.scrapers.apparel import SPEC as APPAREL
 from open_canon_site.scrapers.base import ScraperSpec
@@ -49,6 +50,7 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     LECTURES_ON_FAITH,
     NAUVOO_SERMONS,
     ELIAS,
+    *ANTE_NICENE,
     APOCALYPSE_PETER,
     APPAREL,
 )
