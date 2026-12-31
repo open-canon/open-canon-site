@@ -2,6 +2,27 @@
 
 <!-- version list -->
 
+## v1.25.0 (2026-12-31)
+
+### Bug Fixes
+
+- **scrapers**: Restore 2 Baruch verse boundaries
+  ([`cb1436a`](https://github.com/open-canon/open-canon-site/commit/cb1436a25e83b5e0ac3ad5113c120aa23af9371e))
+
+### Documentation
+
+- **scrapers**: Group 2 Baruch source listing
+  ([`5636c79`](https://github.com/open-canon/open-canon-site/commit/5636c790e0866e290c6fe8c841098bdf1f008762))
+
+- **scrapers**: List 2 Baruch importer
+  ([`fde6c6a`](https://github.com/open-canon/open-canon-site/commit/fde6c6a8c94b4b22053868d0832dd0e466d40334))
+
+### Features
+
+- **texts**: Add Apocalypse of Baruch
+  ([`073962f`](https://github.com/open-canon/open-canon-site/commit/073962feaf3b7b7aee9dbecd987ad1bce4d03474))
+
+
 ## v1.24.0 (2026-12-31)
 
 ### Bug Fixes
