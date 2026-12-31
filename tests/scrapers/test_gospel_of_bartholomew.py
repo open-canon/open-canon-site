@@ -1,58 +1,107 @@
-"""Tests for the Questions of Bartholomew scraper."""
+"""Tests for the Questions of Bartholomew scraper and its variant apparatus."""
 
 from open_canon_site.scrapers.gospel_of_bartholomew import parse_book
 
 
 def _source() -> str:
-    """Build the relevant part of the source page."""
-    return """<p>Greek. 1 After the resurrection from the dead of our Lord Jesus Christ, Main Greek opening.</p>
+    """Build source-shaped sections with the apparatus patterns from James's edition."""
+    return """<p>Greek. 1 After the resurrection from the dead of our Lord Jesus Christ, Main opening.</p>
 <p>2 Greek continuation.</p>
 <p>3 Om.</p>
-<p>Slavonic . 1 Alternate opening.</p>
-<p>2 Alternate continuation.</p>
-<p>Latin 2. Alternate Latin reading.</p>
-<p>Greek . 4 Main Greek continuation.</p>
+<p>Slavonic . 1 Slavonic opening.</p><p>2 Slavonic second verse.</p><p>3 Slavonic third verse.</p>
+<p>Latin 2. At that time, Latin opening.</p><p>2 Latin second verse.</p><p>3 Latin third verse.</p>
+<p>Greek . 4 Greek fourth verse.</p>
 <p>II</p><p>1 Mary section.</p>
-<p>III</p><p>1 Abyss section.</p><p>2 Main reading (Lat. 2, alternate phrase) continues.</p>
-<p>IV</p><p>1 Satan section.</p>
+<p>III</p><p>1 Abyss section.</p>
+<p>IV</p><p>37 Greek thirty seven. 38 Greek thirty eight.</p>
+<p>(38 Lat. 2: Latin thirty eight. 39 Latin thirty nine.) 39 Greek thirty nine.</p>
+<p>28 Greek base (al. called) first angel [Vienna MS. alternate order] and [Jerusalem MS, Lat. 1 reading one, Lat. 2 reading two]. The (twelve, lat. 2) angels.</p>
+<p>42 Greek base (Lat. 2: Latin variant with pipes (canales) and an enumeration</p>
 <p>VI</p><p>1 Sin section.</p>
-<p>THE BOOK OF THE RESURRECTION OF CHRIST BY BARTHOLOMEW THE APOSTLE</p>"""
+<p>THE BOOK OF THE RESURRECTION OF CHRIST BY BARTHOLOMEW THE APOSTLE</p>
+<p>This is an editorial introduction.</p><p>The manuscript is broken.</p>
+<p>Scanned and Edited by the transcription team.</p>"""
 
 
-def test_questions_sections_and_opening_variants_are_preserved():
-    """Keep the Greek opening in the text and the Slavonic/Latin readings in one note."""
-    book = parse_book(_source())
-    assert [chapter.osis_id for chapter in book.content[1:]] == [
-        ["GosBarth.1"],
-        ["GosBarth.2"],
-        ["GosBarth.3"],
-        ["GosBarth.4"],
-        ["GosBarth.6"],
-    ]
-    opening = book.content[1].content[1].content
-    assert (
-        opening[0]
-        == "1 After the resurrection from the dead of our Lord Jesus Christ, Main Greek opening."
+def _chapter(book, number: str):
+    questions = next(item for item in book.content if item.osis_id == ["GosBarthQ"])
+    return next(
+        chapter for chapter in questions.content[1:] if chapter.osis_id == [f"GosBarthQ.{number}"]
     )
-    variants = [item for item in opening if getattr(item, "type_value", None) == "variant"]
-    assert len(variants) == 1
-    assert "Alternate opening" in variants[0].content[0]
-    assert "Alternate Latin reading" in variants[0].content[0]
-    assert "Greek continuation" in book.content[1].content[2].content[0]
-    inline = book.content[3].content[2].content
-    assert "Main reading " in inline[0]
-    assert inline[1].type_value == "variant"
-    assert inline[1].n == "Latin 2"
-    assert "continues." in inline[2]
+
+
+def _notes(verse):
+    return [item for item in verse.content if getattr(item, "type_value", None) == "variant"]
+
+
+def test_opening_uses_versification_and_one_note_per_source_per_verse():
+    """Record the Greek omission and keep each Slavonic/Latin reading on its own verse."""
+    chapter = _chapter(parse_book(_source()), "1")
+    verses = {verse.n: verse for verse in chapter.content[1:]}
+    assert [verse.n for verse in chapter.content[1:4]] == ["1", "2", "3"]
+    assert [note.n for note in _notes(verses["1"])] == ["Slavonic", "Latin 2"]
+    assert [note.n for note in _notes(verses["2"])] == ["Slavonic", "Latin 2"]
+    assert [(note.n, note.content[0]) for note in _notes(verses["3"])] == [
+        ("Greek", "Verse 3 is omitted in the Greek text."),
+        ("Slavonic", "Slavonic third verse."),
+        ("Latin 2", "Latin third verse."),
+    ]
+    assert all(note.lang == "en" for verse in verses.values() for note in _notes(verse))
+
+
+def test_latin_2_verses_38_and_39_are_separate_notes():
+    """A variant spanning source paragraphs remains attached to its printed verses."""
+    chapter = _chapter(parse_book(_source()), "4")
+    verses = {verse.n: verse for verse in chapter.content[1:]}
+    assert "Greek thirty eight." in verses["38"].content[0]
+    assert [note.n for note in _notes(verses["38"])] == ["Latin 2"]
+    assert _notes(verses["38"])[0].content == ["Latin thirty eight."]
+    assert any(
+        "Greek thirty nine." in item for item in verses["39"].content if isinstance(item, str)
+    )
+    assert _notes(verses["39"])[0].content == ["Latin thirty nine."]
+
+
+def test_manuscript_and_inline_variants_leave_the_main_reading():
+    """Keep witness readings as individual notes and remove them from the Greek text."""
+    chapter = _chapter(parse_book(_source()), "4")
+    verses = {verse.n: verse for verse in chapter.content[1:]}
+    verse = verses["28"]
+    notes = _notes(verse)
+    assert [note.n for note in notes] == [
+        "Greek",
+        "Vienna MS",
+        "Jerusalem MS",
+        "Latin 1",
+        "Latin 2",
+    ]
+    assert "al. called" not in str(verse.content[0])
+    assert "alternate order" in next(note.content[0] for note in notes if note.n == "Vienna MS")
+    assert "reading two" in next(note.content[0] for note in notes if note.n == "Latin 2")
+    assert "twelve" in next(note.content[0] for note in notes if note.n == "Latin 2")
+    verse42 = verses["42"]
+    assert "canales" not in str(verse42.content[0])
+    assert any(note.n == "Latin 2" and "canales" in note.content[0] for note in _notes(verse42))
 
 
 def test_questions_text_stops_before_the_coptic_resurrection_book():
-    """Do not include the separate Coptic Book of the Resurrection in this work."""
+    """Keep the Questions and Coptic Resurrection as distinct books in one group."""
     book = parse_book(_source())
-    rendered = " ".join(
-        item.content[0]
-        for chapter in book.content[1:]
-        for item in chapter.content[1:]
-        if getattr(item, "content", None) and isinstance(item.content[0], str)
+    assert [item.osis_id[0] for item in book.content if getattr(item, "osis_id", [])] == [
+        "GosBarthQ",
+        "GosBarthR",
+    ]
+
+
+def test_resurrection_book_is_included_as_unversified_prose():
+    """Include the separate book and its broken manuscript commentary without verse IDs."""
+    group = parse_book(_source())
+    resurrection = next(item for item in group.content if item.osis_id == ["GosBarthR"])
+    introduction = next(
+        item
+        for item in resurrection.content
+        if getattr(getattr(item, "type_value", None), "value", None) == "introduction"
     )
-    assert "THE BOOK OF THE RESURRECTION" not in rendered
+    assert introduction.content[1].content == ["This is an editorial introduction."]
+    assert introduction.content[2].content == ["The manuscript is broken."]
+    assert all(getattr(item, "osis_id", None) == [] for item in introduction.content[1:])

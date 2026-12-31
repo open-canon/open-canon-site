@@ -19,8 +19,22 @@ SOURCE = "https://www.gnosis.org/library/gosbart.htm"
 FILENAME = WORK + ".xml"
 EDITION = (
     "Questions of Bartholomew, translated and edited by M. R. James in The Apocryphal New "
-    "Testament (Oxford: Clarendon Press, 1924). The Greek text is the main reading; the "
-    "opening Slavonic and Latin 2 readings are retained in a variant note. Source: " + SOURCE
+    "Testament (Oxford: Clarendon Press, 1924). The Greek is the main reading; Slavonic, "
+    "Latin, and manuscript variants are attached to their verses as notes. Source: " + SOURCE
+)
+
+_TRADITIONS = (
+    (r"^\s*\[?\s*Latin\s*2\.?\s*", "Latin 2"),
+    (r"^\s*\[?\s*Lat\.?\s*2[:.]?\s*", "Latin 2"),
+    (r"^\s*\[?\s*Latin\s*1\.?\s*", "Latin 1"),
+    (r"^\s*\[?\s*Lat\.?\s*1[:.]?\s*", "Latin 1"),
+    (r"^\s*\[?\s*Slavonic\s*\.?\s*", "Slavonic"),
+    (r"^\s*\[?\s*Slav\.?\s*\.?\s*", "Slavonic"),
+    (r"^\s*Greek\s*\.?\s*", "Greek"),
+)
+_WITNESS = re.compile(
+    r"Vienna MS|Jerusalem MS|Latin\s*[12]|Lat\.?\s*[12]|Slavonic|Slav\.?|Greek|Gr\.",
+    re.IGNORECASE,
 )
 
 
@@ -38,13 +52,13 @@ def _paragraphs(html: str) -> list[str]:
 
 
 def parse_book(html: str) -> pyosis.DivCt:
-    """Build six chapter divisions from James's Questions text.
+    """Build the five extant Questions sections with verse-aligned apparatus.
 
     Returns:
-        The OSIS book with the opening source traditions attached as a variant note.
+        The OSIS book; verse IDs follow the printed versification.
 
     Raises:
-        ValueError: If the expected text boundaries or six sections are missing.
+        ValueError: If the expected text boundaries or sections are missing.
     """
     paragraphs = _paragraphs(html)
     start = next(
@@ -59,91 +73,430 @@ def parse_book(html: str) -> pyosis.DivCt:
         (i for i, text in enumerate(paragraphs) if text.startswith("THE BOOK OF THE RESURRECTION")),
         None,
     )
-    if start is None or end is None or end <= start:
-        raise ValueError("Could not find the Questions of Bartholomew text boundaries")
+    resurrection_end = (
+        next(
+            (
+                i
+                for i, text in enumerate(paragraphs[end + 1 :], start=end + 1)
+                if text.startswith("Scanned and Edited by")
+            ),
+            len(paragraphs),
+        )
+        if end is not None
+        else None
+    )
+    if start is None or end is None or end <= start or resurrection_end is None:
+        raise ValueError("Could not find both Bartholomew book boundaries")
+    resurrection_text = [text for text in paragraphs[end + 1 : resurrection_end] if text]
 
     section_names = {"II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
     chapters: list[pyosis.DivCt] = []
     number = 1
-    content: list[pyosis.PCt] = []
-    opening_variants: list[str] = []
-    in_opening_variants = False
-    for text in paragraphs[start:end]:
-        if text in section_names:
-            if not content:
+    verses: list[pyosis.VerseCt] = []
+    verse_map: dict[str, pyosis.VerseCt] = {}
+    current_verse: str | None = None
+    variant_language: str | None = None
+    variant_continuation: tuple[str, str] | None = None
+
+    for original in paragraphs[start:end]:
+        if original in section_names:
+            if not verses:
                 raise ValueError(f"Empty chapter {number}")
-            chapters.append(_chapter(number, content))
-            number = section_names[text]
-            content = []
+            chapters.append(_chapter(number, verses))
+            number = section_names[original]
+            verses, verse_map = [], {}
+            current_verse = variant_language = None
+            variant_continuation = None
             continue
-        if number == 1 and text.startswith(("3 Om.", "Slavonic", "Latin 2.")):
-            in_opening_variants = True
-        elif number == 1 and in_opening_variants and not text.startswith("Greek"):
-            opening_variants.append(text)
+
+        if number == 1 and original == "3 Om.":
+            _add_variant(
+                verses,
+                verse_map,
+                chapter=number,
+                number="3",
+                language="Greek",
+                text="Verse 3 is omitted in the Greek text.",
+            )
+            current_verse = "3"
             continue
-        elif number == 1 and text.startswith("Greek"):
-            in_opening_variants = False
-        if number == 1 and text.startswith(("3 Om.", "Slavonic", "Latin 2.")):
-            opening_variants.append(text)
-            continue
-        # Labels identify the edition's base tradition and are not part of the reading.
-        text = re.sub(r"^(?:Greek\s*\.\s*)", "", text)
+
+        if variant_continuation:
+            close = original.find(")")
+            if close < 0:
+                language, verse_number = variant_continuation
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=verse_number,
+                    language=language,
+                    text=original,
+                )
+                continue
+            language, verse_number = variant_continuation
+            for source_number, body in _verse_segments(original[:close]):
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=source_number,
+                    language=language,
+                    text=body,
+                )
+            original = original[close + 1 :].strip()
+            variant_continuation = None
+            if not original:
+                continue
+
+        continued = re.match(
+            r"^\((\d{1,2})\s+(?:Lat(?:in)?\.?\s*2)\s*:\s*(.*)$",
+            original,
+            flags=re.IGNORECASE,
+        )
+        if continued:
+            verse_number = continued.group(1)
+            body = continued.group(2)
+            close = body.find(")")
+            if close < 0:
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=verse_number,
+                    language="Latin 2",
+                    text=body,
+                )
+                variant_continuation = ("Latin 2", verse_number)
+                current_verse = verse_number
+                continue
+            for source_number, reading in _verse_segments(f"{verse_number} {body[:close]}"):
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=source_number,
+                    language="Latin 2",
+                    text=reading,
+                )
+            original = body[close + 1 :].strip()
+
+        language, text = _tradition_prefix(original)
+        if language == "Greek":
+            variant_language = None
+            language = None
+        elif language:
+            variant_language = language
+        elif variant_language:
+            language = variant_language
+
         if not text:
             continue
-        if number == 1 and opening_variants and content:
-            variants = "\n".join(opening_variants)
-            content[0].content.append(
-                pyosis.NoteCt(type_value="variant", n="Slavonic and Latin 2", content=[variants])
-            )
-            opening_variants.clear()
-        content.append(pyosis.PCt(content=_paragraph_content(text)))
-    if number != 6 or not content:
+
+        if language == "Latin 2" and number == 1 and text.startswith("At that time"):
+            text = "1 " + text
+        segments = _verse_segments(text)
+        if language:
+            if not segments:
+                if current_verse:
+                    _add_variant(
+                        verses,
+                        verse_map,
+                        chapter=number,
+                        number=current_verse,
+                        language=language,
+                        text=text,
+                    )
+                continue
+            for verse_number, body in segments:
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=verse_number,
+                    language=language,
+                    text=body,
+                )
+                current_verse = verse_number
+            continue
+
+        if segments:
+            for verse_number, body in segments:
+                main, variants = _inline_variants(body)
+                _add_main(verses, verse_map, number, verse_number, main)
+                current_verse = verse_number
+                for witness, reading in variants:
+                    _add_variant(
+                        verses,
+                        verse_map,
+                        chapter=number,
+                        number=verse_number,
+                        language=witness,
+                        text=reading,
+                    )
+        elif current_verse:
+            main, variants = _inline_variants(text)
+            current = _find_verse(verse_map, current_verse)
+            if current is None:
+                raise ValueError(f"Continuation has no verse {current_verse} in section {number}")
+            _append_text(current, main)
+            for witness, reading in variants:
+                _add_variant(
+                    verses,
+                    verse_map,
+                    chapter=number,
+                    number=current_verse,
+                    language=witness,
+                    text=reading,
+                )
+
+    if number != 6 or not verses:
         raise ValueError("Expected the final Questions section")
-    if opening_variants:
-        content[0].content.append(
-            pyosis.NoteCt(
-                type_value="variant",
-                n="Slavonic and Latin 2",
-                content=["\n".join(opening_variants)],
-            )
-        )
-    chapters.append(_chapter(number, content))
+    chapters.append(_chapter(number, verses))
     if len(chapters) != 5:
-        raise ValueError(f"Expected five source sections, found {len(chapters)}")
-    return pyosis.DivCt(
+        raise ValueError(f"Expected five extant source sections, found {len(chapters)}")
+
+    questions_book = pyosis.DivCt(
         type_value=pyosis.OsisDivs.BOOK,
+        osis_id=["GosBarthQ"],
+        canonical=True,
+        content=[
+            pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=["Questions of Bartholomew"]),
+            *chapters,
+        ],
+    )
+    resurrection_title = "The Book of the Resurrection of Christ by Bartholomew the Apostle"
+    resurrection_book = pyosis.DivCt(
+        type_value=pyosis.OsisDivs.BOOK,
+        osis_id=["GosBarthR"],
+        canonical=True,
+        content=[
+            pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=[resurrection_title]),
+            pyosis.DivCt(
+                type_value=pyosis.OsisDivs.INTRODUCTION,
+                osis_id=["GosBarthR.Text"],
+                canonical=False,
+                content=[
+                    pyosis.TitleCt(
+                        type_value=pyosis.OsisTitles.MAIN,
+                        content=["Source Text and Editorial Commentary"],
+                    ),
+                    *[pyosis.PCt(content=[text]) for text in resurrection_text],
+                ],
+            ),
+        ],
+    )
+    return pyosis.DivCt(
+        type_value=pyosis.OsisDivs.BOOK_GROUP,
         osis_id=["GosBarth"],
         canonical=True,
-        content=[pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=[TITLE]), *chapters],
+        content=[
+            pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=[TITLE]),
+            questions_book,
+            resurrection_book,
+        ],
     )
 
 
-def _paragraph_content(text: str) -> list[object]:
-    """Turn inline Slavonic and Latin 2 readings into OSIS variant notes.
+def _tradition_prefix(text: str) -> tuple[str | None, str]:
+    """Return an explicit tradition label and the paragraph remainder.
 
     Returns:
-        Mixed paragraph text and notes in source order.
+        A normalized label, or None, and the remaining paragraph.
     """
-    parts = re.split(r"(\((?:Lat(?:in)?\.?\s*2|Slavonic)[^()]*\))", text, flags=re.IGNORECASE)
-    result: list[object] = []
-    for part in parts:
-        if not part:
-            continue
-        if re.match(r"^\((?:Lat(?:in)?\.?\s*2|Slavonic)", part, flags=re.IGNORECASE):
-            label = "Latin 2" if re.match(r"^\(Lat", part, flags=re.IGNORECASE) else "Slavonic"
-            result.append(
-                pyosis.NoteCt(
-                    type_value="variant",
-                    n=label,
-                    content=[part[1:-1].strip()],
-                )
-            )
-        else:
-            result.append(part)
+    for pattern, language in _TRADITIONS:
+        match = re.match(pattern, text, flags=re.IGNORECASE)
+        if match:
+            return language, text[match.end() :].strip().rstrip("]")
+    return None, text
+
+
+def _verse_segments(text: str) -> list[tuple[str, str]]:
+    """Split top-level printed verse numbers, retaining ranges and gaps.
+
+    Returns:
+        Verse labels and their text in source order.
+    """
+    marker = re.compile(r"(\d{1,2}(?:[–-]\d{1,2})?)\.?\s+(?=[A-Z‘“])")
+    matches = []
+    stack: list[str] = []
+    pairs = {"(": ")", "[": "]"}
+    index = 0
+    while index < len(text):
+        char = text[index]
+        if char in pairs:
+            stack.append(pairs[char])
+        elif stack and char == stack[-1]:
+            stack.pop()
+        if not stack:
+            match = marker.match(text, index)
+            if match and (index == 0 or not (text[index - 1].isalnum() or text[index - 1] == ".")):
+                matches.append(match)
+                index = match.end()
+                continue
+        index += 1
+    result = []
+    for position, match in enumerate(matches):
+        end = matches[position + 1].start() if position + 1 < len(matches) else len(text)
+        result.append((match.group(1).replace("-", "–"), text[match.end() : end].strip()))
     return result
 
 
-def _chapter(number: int, content: list[pyosis.PCt]) -> pyosis.DivCt:
+def _inline_variants(text: str) -> tuple[str, list[tuple[str, str]]]:
+    """Move balanced bracketed and parenthetical alternatives into verse notes.
+
+    Returns:
+        Base text and source-labelled alternative readings.
+    """
+    spans = _balanced_groups(text)
+    main = []
+    variants = []
+    cursor = 0
+    for start, end in spans:
+        group = text[start:end]
+        is_square = group.startswith("[")
+        if is_square or _is_variant(group):
+            main.append(text[cursor:start])
+            variants.extend(_variant_notes(group[1:-1].strip()))
+            cursor = end
+    main.append(text[cursor:])
+    return normalize_whitespace("".join(main)), variants
+
+
+def _balanced_groups(text: str) -> list[tuple[int, int]]:
+    """Return non-overlapping balanced parenthetical and square-bracket spans."""
+    pairs = {"(": ")", "[": "]"}
+    stack: list[tuple[str, int]] = []
+    spans = []
+    for index, char in enumerate(text):
+        if char in pairs:
+            stack.append((char, index))
+        elif char in {")", "]"} and stack and pairs[stack[-1][0]] == char:
+            opener, start = stack.pop()
+            if not stack:
+                spans.append((start, index + 1))
+    if stack:
+        spans.append((stack[0][1], len(text)))
+    return spans
+
+
+def _is_variant(text: str) -> bool:
+    return bool(
+        re.search(
+            r"Latin|Lat\.|Slav|Greek|Vienna|Jerusalem|\bal\.(?:\s|$)|\bor\b|canales|reading",
+            text,
+            flags=re.IGNORECASE,
+        )
+    )
+
+
+def _variant_notes(text: str) -> list[tuple[str, str]]:
+    """Separate a multi-witness apparatus into one note per source.
+
+    Returns:
+        A list of witness labels and the corresponding reading.
+    """
+    labels = list(_WITNESS.finditer(text))
+    if not labels:
+        return [("Greek", text)]
+    notes = []
+    for index, match in enumerate(labels):
+        end = labels[index + 1].start() if index + 1 < len(labels) else len(text)
+        label = re.sub(r"\.$", "", match.group(0)).strip()
+        if re.match(r"Lat|Latin", label, re.IGNORECASE):
+            label = f"Latin {label[-1]}"
+        elif re.match(r"Slav", label, re.IGNORECASE):
+            label = "Slavonic"
+        elif re.match(r"Gr", label, re.IGNORECASE):
+            label = "Greek"
+        reading = text[match.start() : end].strip(" ,;:")
+        if index == 0 and match.start():
+            reading = text[:end].strip(" ,;:")
+        notes.append((label, reading))
+    return notes
+
+
+def _verse_ids(chapter: int, number: str) -> list[str]:
+    if "–" not in number:
+        return [f"GosBarthQ.{chapter}.{number}"]
+    first, last = map(int, number.split("–"))
+    return [f"GosBarthQ.{chapter}.{n}" for n in range(first, last + 1)]
+
+
+def _append_text(verse: pyosis.VerseCt, text: str) -> None:
+    if not text:
+        return
+    if verse.content and isinstance(verse.content[-1], str):
+        verse.content[-1] = normalize_whitespace(verse.content[-1] + " " + text)
+    else:
+        verse.content.append(text)
+
+
+def _find_verse(verse_map: dict[str, pyosis.VerseCt], number: str) -> pyosis.VerseCt | None:
+    """Find an exact verse or a printed combined range that contains it.
+
+    Returns:
+        The matching verse, or None when the number is not present yet.
+    """
+    verse = verse_map.get(number)
+    if verse is not None or "–" in number:
+        return verse
+    numeric = int(number)
+    for label, candidate in verse_map.items():
+        if "–" not in label:
+            continue
+        first, last = map(int, label.split("–"))
+        if first <= numeric <= last:
+            return candidate
+    return None
+
+
+def _add_main(
+    verses: list[pyosis.VerseCt],
+    verse_map: dict[str, pyosis.VerseCt],
+    chapter: int,
+    number: str,
+    text: str,
+) -> None:
+    verse = _find_verse(verse_map, number)
+    if verse is None:
+        verse = pyosis.VerseCt(
+            osis_id=_verse_ids(chapter, number), n=number, canonical=True, content=[]
+        )
+        verse_map[number] = verse
+        verses.append(verse)
+    _append_text(verse, text)
+
+
+def _add_variant(
+    verses: list[pyosis.VerseCt],
+    verse_map: dict[str, pyosis.VerseCt],
+    *,
+    chapter: int,
+    number: str,
+    language: str,
+    text: str,
+) -> None:
+    verse = _find_verse(verse_map, number)
+    if verse is None:
+        verse = pyosis.VerseCt(
+            osis_id=_verse_ids(chapter, number), n=number, canonical=True, content=[]
+        )
+        verse_map[number] = verse
+        verses.append(verse)
+    existing = next(
+        (item for item in verse.content if isinstance(item, pyosis.NoteCt) and item.n == language),
+        None,
+    )
+    if existing is None:
+        verse.content.append(
+            pyosis.NoteCt(type_value="variant", n=language, lang="en", content=[text])
+        )
+    elif text and text not in existing.content:
+        existing.content[0] = normalize_whitespace(existing.content[0] + " " + text)
+
+
+def _chapter(number: int, verses: list[pyosis.VerseCt]) -> pyosis.DivCt:
     """Wrap one Questions section in an OSIS chapter.
 
     Returns:
@@ -151,11 +504,11 @@ def _chapter(number: int, content: list[pyosis.PCt]) -> pyosis.DivCt:
     """
     return pyosis.DivCt(
         type_value=pyosis.OsisDivs.CHAPTER,
-        osis_id=[f"GosBarth.{number}"],
+        osis_id=[f"GosBarthQ.{number}"],
         canonical=True,
         content=[
             pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=[f"Chapter {number}"]),
-            *content,
+            *verses,
         ],
     )
 

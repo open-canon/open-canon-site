@@ -123,6 +123,25 @@ checking the source, not by guessing:
 Triage at the level of the pattern, not the instance: if `( Acts 3:21)` has a stray
 space because a link was stripped, every stripped link probably does too.
 
+### Variant apparatus and versification
+
+For editions that print parallel readings or manuscript witnesses, keep the selected
+base reading in its verse and put each alternative in an OSIS `<note type="variant">`
+attached to that same verse. Use one note per source language or named witness per
+verse, with `n` identifying the source (for example `Latin 2`, `Slavonic`, `Vienna MS`,
+or `Jerusalem MS`). If several fragments from one witness occur in the same verse,
+combine them in that one note. Keep the note's `xml:lang` set to the language of the
+transcribed note text; a translation of a Latin witness is still English text.
+
+Use the edition's printed verse numbers in both `osisID` and `n`; never renumber verses
+by counting scraper output blocks. Split a source paragraph when it contains multiple
+printed verse numbers. Keep a combined printed range as a range, and represent an
+explicit omission as a note on that verse rather than silently dropping the number.
+When variant punctuation spans source paragraphs, keep following it until its closing
+mark so the alternative remains attached to the right verse. Move witness labels and
+readings out of the base text together, including parenthetical and bracketed readings.
+
+
 ### 3. Fix in the scraper, never in the XML
 
 - **Never hand-edit files in `open-canon-osis-documents/`.** They are build outputs;
