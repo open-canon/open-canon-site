@@ -33,7 +33,7 @@ _TRADITIONS = (
     (r"^\s*Greek\s*\.?\s*", "Greek"),
 )
 _WITNESS = re.compile(
-    r"Vienna MS|Jerusalem MS|Latin\s*[12]|Lat\.?\s*[12]|Slavonic|Slav\.?|Greek|Gr\.",
+    r"Vienna MS|Jerusalem MS|Latin\s+[12I]\b|Lat\.?\s+[12I]\b|Slavonic|Slav\.?|Greek|Gr\.",
     re.IGNORECASE,
 )
 
@@ -44,6 +44,8 @@ def _paragraphs(html: str) -> list[str]:
     Returns:
         The cleaned paragraphs in source order.
     """
+    for supplied in ("cometh", "the end", "And Beliar said unto Hades"):
+        html = html.replace(f"<{supplied}>", f"&lt;{supplied}&gt;")
     chunks = re.split(r"<p\b[^>]*>", html, flags=re.IGNORECASE)[1:]
     return [
         normalize_whitespace(BeautifulSoup(chunk.split("</p>", 1)[0], "html.parser").get_text(" "))
@@ -88,6 +90,15 @@ def parse_book(html: str) -> pyosis.DivCt:
     if start is None or end is None or end <= start or resurrection_end is None:
         raise ValueError("Could not find both Bartholomew book boundaries")
     resurrection_text = [text for text in paragraphs[end + 1 : resurrection_end] if text]
+    intro_start = next(
+        (i for i, t in enumerate(paragraphs) if t.startswith("Jerome, in the prologue")), None
+    )
+    intro_end = next(
+        (i for i, t in enumerate(paragraphs) if t.startswith("GOSPEL (QUESTIONS)")), None
+    )
+    introduction = (
+        paragraphs[intro_start:intro_end] if intro_start is not None and intro_end else []
+    )
 
     section_names = {"II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
     chapters: list[pyosis.DivCt] = []
@@ -226,6 +237,19 @@ def parse_book(html: str) -> pyosis.DivCt:
                 _add_main(verses, verse_map, number, verse_number, main)
                 current_verse = verse_number
                 for witness, reading in variants:
+                    if witness == "Latin 2" and re.match(r"Lat\.\s*2:40\b", reading, re.I):
+                        for variant_number, variant_text in _verse_segments(
+                            re.sub(r"^Lat\.\s*2:\s*", "", reading, flags=re.I)
+                        ):
+                            _add_variant(
+                                verses,
+                                verse_map,
+                                chapter=number,
+                                number=variant_number,
+                                language=witness,
+                                text=variant_text,
+                            )
+                        continue
                     _add_variant(
                         verses,
                         verse_map,
@@ -262,6 +286,24 @@ def parse_book(html: str) -> pyosis.DivCt:
         canonical=True,
         content=[
             pyosis.TitleCt(type_value=pyosis.OsisTitles.MAIN, content=["Questions of Bartholomew"]),
+            *(
+                [
+                    pyosis.DivCt(
+                        type_value=pyosis.OsisDivs.INTRODUCTION,
+                        osis_id=["GosBarthQ.Introduction"],
+                        canonical=False,
+                        content=[
+                            pyosis.TitleCt(
+                                type_value=pyosis.OsisTitles.MAIN,
+                                content=["Introduction by M. R. James"],
+                            ),
+                            *[pyosis.PCt(content=[text]) for text in introduction if text],
+                        ],
+                    )
+                ]
+                if introduction
+                else []
+            ),
             *chapters,
         ],
     )
@@ -317,7 +359,7 @@ def _verse_segments(text: str) -> list[tuple[str, str]]:
     Returns:
         Verse labels and their text in source order.
     """
-    marker = re.compile(r"(\d{1,2}(?:[–-]\d{1,2})?)\.?\s+(?=[A-Z‘“])")
+    marker = re.compile(r"(\d{1,2}(?:[–-]\d{1,2})?)\.?\s+(?=[A-Z‘“:<])")
     matches = []
     stack: list[str] = []
     pairs = {"(": ")", "[": "]"}
@@ -357,7 +399,8 @@ def _inline_variants(text: str) -> tuple[str, list[tuple[str, str]]]:
         is_square = group.startswith("[")
         if is_square or _is_variant(group):
             main.append(text[cursor:start])
-            variants.extend(_variant_notes(group[1:-1].strip()))
+            closed = group.endswith("]" if is_square else ")")
+            variants.extend(_variant_notes(group[1 : -1 if closed else None].strip()))
             cursor = end
     main.append(text[cursor:])
     return normalize_whitespace("".join(main)), variants
@@ -397,6 +440,8 @@ def _variant_notes(text: str) -> list[tuple[str, str]]:
     Returns:
         A list of witness labels and the corresponding reading.
     """
+    if re.fullmatch(r"Cherukt Slav\., Chairoudee Gr\., Lat\. 2 omits", text):
+        return [("Slavonic", "Cherukt"), ("Greek", "Chairoudee"), ("Latin 2", "omits")]
     labels = list(_WITNESS.finditer(text))
     if not labels:
         return [("Greek", text)]
@@ -405,7 +450,7 @@ def _variant_notes(text: str) -> list[tuple[str, str]]:
         end = labels[index + 1].start() if index + 1 < len(labels) else len(text)
         label = re.sub(r"\.$", "", match.group(0)).strip()
         if re.match(r"Lat|Latin", label, re.IGNORECASE):
-            label = f"Latin {label[-1]}"
+            label = f"Latin {'1' if label[-1].upper() == 'I' else label[-1]}"
         elif re.match(r"Slav", label, re.IGNORECASE):
             label = "Slavonic"
         elif re.match(r"Gr", label, re.IGNORECASE):
@@ -466,6 +511,19 @@ def _add_main(
     text: str,
 ) -> None:
     """Add or append the base reading for a printed verse."""
+    if "–" in number:
+        first, last = map(int, number.split("–"))
+        for index in range(first, last + 1):
+            _add_main(verses, verse_map, chapter, str(index), text if index == first else "")
+        _add_variant(
+            verses,
+            verse_map,
+            chapter=chapter,
+            number=str(last),
+            language="Greek",
+            text=f"The Greek text prints verses {first}–{last} together; see verse {first}.",
+        )
+        return
     verse = _find_verse(verse_map, number)
     if verse is None:
         verse = pyosis.VerseCt(
@@ -536,7 +594,14 @@ def run(args: argparse.Namespace) -> list[Path]:
     work = pyosis.WorkCt(
         osis_work=WORK,
         lang="en",
-        title=[pyosis.TitleCt(canonical=True, content=[TITLE])],
+        title=[
+            pyosis.TitleCt(canonical=True, content=[TITLE]),
+            pyosis.TitleCt(
+                canonical=True,
+                type_value=pyosis.OsisTitles.PARALLEL,
+                content=["Questions of Bartholomew"],
+            ),
+        ],
         description=[pyosis.DescriptionCt(value=EDITION)],
         type_value=[pyosis.TypeCt(type_value="OSIS", content=["Bible"])],
     )
