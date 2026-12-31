@@ -211,4 +211,19 @@ def test_note_source_metadata_and_deduplication():
         '<span class="note-source-language">ARAM</span> Vienna MS: Text'
     )
     assert render_note_content(["Ordinary."], None, "1", None) == "Ordinary."
+    assert render_note_content(["Ordinary."], None, "150:10", "explanation") == "Ordinary."
+    assert render_note_content(["Ordinary."], None, "Budge", "explanation") == "Ordinary."
+    assert render_note_content(["Text."], "lat", "150:10", "alternative") == (
+        '<span class="note-source-language">LAT</span> Text.'
+    )
     assert render_note_content(["Text"], "zzz", "<MS>", "alternative") == "&lt;MS&gt;: Text"
+
+
+def test_note_literal_language_prefix_is_rendered_once():
+    assert render_note_content(["GR\u00a0sandal strap."], "grc", None, "alternative") == (
+        '<span class="note-source-language">GR</span> sandal strap.'
+    )
+    assert render_note_content(["HEB\u00a0expanse."], "heb", None, "alternative") == (
+        '<span class="note-source-language">HEB</span> expanse.'
+    )
+    assert render_note_content(["GR\u00a0sandal strap."]) == "GR\u00a0sandal strap."

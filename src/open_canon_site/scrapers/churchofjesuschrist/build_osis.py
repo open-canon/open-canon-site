@@ -20,6 +20,7 @@ import httpx
 import pyosis.generated
 
 from open_canon_site.scrapers.churchofjesuschrist import models as church_website_models
+from open_canon_site.scrapers.churchofjesuschrist.note_metadata import source_metadata
 
 OneElement = bs4._typing._OneElement  # pyright: ignore[reportPrivateUsage]
 """BeautifulSoup's type for a single node of the parse tree (a ``Tag`` or a ``NavigableString``)."""
@@ -76,7 +77,16 @@ def extract_footnote(
         footnote_obj_text = footnote_obj.text
     footnote_text = bs4.BeautifulSoup(footnote_obj_text, "html.parser").get_text()
 
-    return [pyosis.generated.NoteCt(canonical=False, content=[footnote_text]), *note_content]
+    # Only these explicit Church-edition prefixes have source-backed meaning.
+    # Keep the original body intact; the renderer handles the label once.
+    language, purpose = source_metadata(footnote_text)
+    note = pyosis.generated.NoteCt(
+        canonical=False,
+        type_value=purpose,
+        sub_type=f"x-source-lang-{language}" if language else None,
+        content=[footnote_text],
+    )
+    return [note, *note_content]
 
 
 def extract_markup(

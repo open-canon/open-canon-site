@@ -710,3 +710,14 @@ async def test_build_book_single_chapter_via_redirect(site: FakeSite, make_clien
 def test_one_element_alias_is_bs4_node_type() -> None:
     """OneElement is BeautifulSoup's private node type alias, accepting both Tag and NavigableString."""
     assert build_osis.OneElement is not None
+
+
+def test_gr_note_retains_source_text_and_sets_separate_metadata() -> None:
+    """Record the source label's meaning without changing the note body."""
+    note = extract_footnote(
+        _tag(_NOTE_LINK),
+        {"note1a": lds_models.Footnote(id="note1a", text="<p>GR\u00a0sandal strap.</p>")},
+    )[0]
+    assert note.content == ["GR\u00a0sandal strap."]
+    assert note.sub_type == "x-source-lang-grc"
+    assert getattr(note.type_value, "value", note.type_value) == "alternative"

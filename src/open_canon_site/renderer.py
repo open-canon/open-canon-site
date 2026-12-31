@@ -229,7 +229,6 @@ _SOURCE_LANGUAGES = {
 # Older variant notes identify the source in n without a separate language code.
 # These map to display labels only: do not invent an underlying ISO code.
 _LEGACY_LANGUAGES = {"greek": "GR", "slavonic": "SLA", "latin": "LAT"}
-_SOURCE_NOTE_TYPES = {"variant", "alternative", "translation", "explanation"}
 
 
 def render_note_content(
@@ -240,7 +239,11 @@ def render_note_content(
 ) -> str:
     """Render metadata and note content for both the tray and the mobile popup."""
     label = source_label.strip() if source_label else ""
-    if label.isdigit() or not (source_language or note_type in _SOURCE_NOTE_TYPES):
+    # n is also routinely used for footnote numbers and page references. Only
+    # variant/alternative notes or explicit source metadata make it a candidate
+    # source label, and numeric reference forms are never witness names.
+    marker = re.fullmatch(r"[0-9ivxlcdm]+(?:[:.][0-9ivxlcdm]+)*[a-z]?", label, re.I)
+    if marker or not (source_language or note_type in {"variant", "alternative"}):
         label = ""
     abbreviation = _SOURCE_LANGUAGES.get(source_language.lower(), "") if source_language else ""
     # A bare legacy language is not a manuscript name. Preserve its display even if
@@ -253,6 +256,13 @@ def render_note_content(
                 label = ""
 
     content = list(items)
+    # Existing standard-works notes retain their literal GR / HEB prefix.
+    # Strip it from the rendered body only when it matches structured metadata.
+    if abbreviation and content and isinstance(content[0], str):
+        literal = re.match(r"^\s*(GR|HEB)\s+", content[0])
+        if literal and literal.group(1) == abbreviation:
+            content[0] = content[0][literal.end():]
+
     # Only remove a clearly delimited repeated source prefix in a plain text node.
     if label and content and isinstance(content[0], str):
         pattern = r"^\s*" + re.escape(label) + r"\s*[:.]\s+"
