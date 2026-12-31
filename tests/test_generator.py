@@ -836,3 +836,22 @@ def test_generate_site_without_changelog_creates_no_changelog_file(output_dir):
     """Without a changelog path, no changelog.html is written."""
     generate_site([SAMPLE_OSIS], output_dir)
     assert not (output_dir / "changelog.html").exists()
+
+
+def test_generated_note_includes_source_and_separate_language_metadata(tmp_path):
+    xml_path = tmp_path / "source.xml"
+    xml_path.write_text('''<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+      <osisText osisIDWork="T" xml:lang="en"><header><work osisWork="T"><title>T</title>
+      </work></header><div type="book" osisID="B"><title>B</title>
+      <div type="chapter" osisID="B.1"><verse osisID="B.1.1">Text
+      <note type="variant" xml:lang="en" n="Latin 2" subType="x-source-lang-lat">A reading.</note>
+      <note type="variant" n="Slavonic">Another reading.</note>
+      </verse></div></div></osisText></osis>''')
+    output = tmp_path / "output"
+    generate_site([xml_path], output)
+    html = (output / "t" / "b" / "b-1.html").read_text()
+    assert 'data-source-language="lat"' in html
+    assert 'data-note-language="en"' in html
+    assert '<span class="note-source-language">LAT</span> Latin 2: A reading.' in html
+    assert '<span class="note-source-language">SLA</span> Another reading.' in html
+    assert html.count('class="note-item"') == 2
