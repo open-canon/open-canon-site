@@ -16,7 +16,7 @@ _ANOTHER_LANGUAGE = re.compile(r"\b(?:GR|HEB)\s+")
 # These notes can contain translation discussion, explanation, or a variant as
 # well as an alternative; preserve their language but leave the type unassigned.
 _UNCERTAIN_PURPOSE = re.compile(
-    r"\b(?:meaning|means|probably|related words|from the|from verb|literally|"
+    r"\b(?:meaning|means|probably|related words|from verb|literally|"
     r"manuscript|scribal|variant)\b", re.IGNORECASE
 )
 _LANGUAGE = {"GR": "grc", "HEB": "heb"}

@@ -5852,7 +5852,7 @@
             <hiCT type="small-caps" TEIform="hi">Lord</hiCT>
           </divineName>
           <transChange type="added">am</transChange>
-          <note canonical="false" TEIform="note">TG Holiness.</note>holy, and have <note canonical="false" TEIform="note" subType="x-source-lang-heb">HEB distinguished you from the nations. TG Separation.</note>severed you from <transChange type="added">other</transChange> people, that ye should be <note canonical="false" TEIform="note">3 Ne. 24:17.</note>mine.</verse>
+          <note canonical="false" TEIform="note">TG Holiness.</note>holy, and have <note canonical="false" TEIform="note" type="alternative" subType="x-source-lang-heb">HEB distinguished you from the nations. TG Separation.</note>severed you from <transChange type="added">other</transChange> people, that ye should be <note canonical="false" TEIform="note">3 Ne. 24:17.</note>mine.</verse>
         <verse sID="Leviticus.20.27" eID="Leviticus.20.27" canonical="true" osisID="Leviticus.20.27">¶ A man also or woman that hath a <note canonical="false" TEIform="note">This is in Hebrew ov, a skin bottle used as an instrument of necromancy. TG Spirits, Evil or Unclean.</note>familiar spirit, or that is a wizard, shall surely be put to death: they shall stone them with stones: their <note canonical="false" TEIform="note">Jacob 1:19.</note>blood <transChange type="added">shall be</transChange> upon them.</verse>
       </chapter>
       <chapter canonical="false" osisID="Leviticus.21" TEIform="div">
@@ -8884,7 +8884,7 @@
             <hiCT type="small-caps" TEIform="hi">Lord</hiCT>
           </divineName> gave unto them.</verse>
         <verse sID="Deuteronomy.2.13" eID="Deuteronomy.2.13" canonical="true" osisID="Deuteronomy.2.13">Now rise up, <transChange type="added">said I,</transChange> and get you over the brook Zered. And we went over the brook Zered.</verse>
-        <verse sID="Deuteronomy.2.14" eID="Deuteronomy.2.14" canonical="true" osisID="Deuteronomy.2.14">And the <note canonical="false" TEIform="note" type="alternative" subType="x-source-lang-heb">HEB time.</note>space in which we came from Kadesh-barnea, until we were come over the brook Zered, <transChange type="added">was</transChange> thirty and eight years; until all the generation of the <note canonical="false" TEIform="note">Num. 14:35 (33–35); Ps. 95:10 (10–11).</note>men of war <note canonical="false" TEIform="note" subType="x-source-lang-heb">HEB had perished from the camp.</note>were wasted out from among the host, as the <divineName>
+        <verse sID="Deuteronomy.2.14" eID="Deuteronomy.2.14" canonical="true" osisID="Deuteronomy.2.14">And the <note canonical="false" TEIform="note" type="alternative" subType="x-source-lang-heb">HEB time.</note>space in which we came from Kadesh-barnea, until we were come over the brook Zered, <transChange type="added">was</transChange> thirty and eight years; until all the generation of the <note canonical="false" TEIform="note">Num. 14:35 (33–35); Ps. 95:10 (10–11).</note>men of war <note canonical="false" TEIform="note" type="alternative" subType="x-source-lang-heb">HEB had perished from the camp.</note>were wasted out from among the host, as the <divineName>
             <hiCT type="small-caps" TEIform="hi">Lord</hiCT>
           </divineName> sware unto them.</verse>
         <verse sID="Deuteronomy.2.15" eID="Deuteronomy.2.15" canonical="true" osisID="Deuteronomy.2.15">For indeed the hand of the <divineName>

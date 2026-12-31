@@ -15,13 +15,13 @@ not flagged as a possible broader discussion. In 2,396 single-language notes:
 | Document | Source language recorded | Alternative | Purpose left open |
 | --- | ---: | ---: | ---: |
 | Book of Mormon | 5 | 3 | 2 |
-| New Testament | 1,132 | 1,124 | 8 |
-| Old Testament | 1,259 | 1,243 | 16 |
+| New Testament | 1,132 | 1,127 | 5 |
+| Old Testament | 1,259 | 1,245 | 14 |
 
-The purpose check is deliberately conservative; for example, Matthew 5:37 is
-left open because its wording contains “from the”. A note left open retains
-its source-language metadata and full original content, and may be reviewed
-individually without changing the source text. No source or witness is invented.
+The purpose check is deliberately conservative; for example, Matthew 6:2
+combines an alternate rendering with a discussion of the Greek word. A note left
+open retains its source-language metadata and full original content, and may be
+reviewed individually without changing the source text. No source or witness is invented.
 
 Two mixed-language notes are unchanged because the single-language subtype
 cannot express both of their sources: Hebrews 2:7 (`HEB …; GR …`) and 1 Kings
