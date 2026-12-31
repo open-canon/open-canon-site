@@ -190,3 +190,25 @@ def test_render_figure_caption():
 
     figure = pyosis.FigureCt(src="a.jpg", caption=[pyosis.CaptionCt(content=["Plate I"])])
     assert "<figcaption>Plate I</figcaption>" in render_content([figure])
+
+
+def test_note_source_metadata_and_deduplication():
+    from open_canon_site.renderer import render_note_content
+
+    assert render_note_content(["Latin 2: A reading."], "lat", "Latin 2", "variant") == (
+        '<span class="note-source-language">LAT</span> Latin 2: A reading.'
+    )
+    assert render_note_content(["Another reading."], None, "Slavonic", "variant") == (
+        '<span class="note-source-language">SLA</span> Another reading.'
+    )
+    assert render_note_content(["Another reading."], None, "Latin 2", "variant") == (
+        '<span class="note-source-language">LAT</span> Latin 2: Another reading.'
+    )
+    assert render_note_content(["Latin 2 continues."], "lat", "Latin 2", "variant").endswith(
+        "Latin 2: Latin 2 continues."
+    )
+    assert render_note_content(["Text"], "tmr", "Vienna MS", "variant") == (
+        '<span class="note-source-language">ARAM</span> Vienna MS: Text'
+    )
+    assert render_note_content(["Ordinary."], None, "1", None) == "Ordinary."
+    assert render_note_content(["Text"], "zzz", "<MS>", "alternative") == "&lt;MS&gt;: Text"

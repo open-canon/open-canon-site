@@ -675,3 +675,44 @@ def test_long_text_after_manuscript_correction(tmp_path):
     path.write_text(xml, encoding="utf-8")
     paragraph = parse_osis_file(path).divisions[0].chapters[0].body[0]
     assert paragraph.content[1] == passage
+
+
+def test_note_metadata_preserved_for_each_note():
+    doc = _parse('''<div type="book" osisID="B"><div type="chapter" osisID="B.1">
+              <verse osisID="B.1.1">Text
+                <note type="variant" n="Latin 2" subType="x-source-lang-lat"
+                      xml:lang="en">Reading.</note>
+                <note type="alternative" subType="x-source-lang-tmr" xml:lang="en">Another.</note>
+              </verse></div></div>''')
+    notes = doc.divisions[0].chapters[0].verses[0].notes
+    assert len(notes) == 2
+    assert (notes[0].note_type, notes[0].source_label, notes[0].source_language) == (
+        "variant", "Latin 2", "lat"
+    )
+    assert notes[0].text_language == "en"
+    assert notes[1].source_language == "tmr"
+    assert notes[1].note_type == "alternative"
+
+
+def test_unrelated_subtype_and_normal_note_label_are_preserved():
+    doc = _parse('''<div type="book" osisID="B"><div type="chapter" osisID="B.1">
+              <verse osisID="B.1.1">Text<note n="1" subType="x-existing">Note.</note></verse>
+              </div></div>''')
+    note = doc.divisions[0].chapters[0].verses[0].notes[0]
+    assert note.subtype == "x-existing"
+    assert note.source_language is None
+    assert note.source_label == "1"
+
+
+def test_source_metadata_survives_pyosis_serialization():
+    body = (
+        '<div type="book" osisID="B"><div type="chapter" osisID="B.1">'
+        '<verse osisID="B.1.1">Text<note type="variant" n="Latin 2" '
+        'subType="x-source-lang-lat" xml:lang="en">Reading</note></verse></div></div>'
+    )
+    xml = pyosis.OsisXML.from_xml(_make_osis_xml(body))
+    parsed = pyosis.OsisXML.from_xml(xml.to_xml())
+    note = parse_osis_text(parsed.osis.osis_text).divisions[0].chapters[0].verses[0].notes[0]
+    assert (note.source_language, note.source_label, note.text_language, note.note_type) == (
+        "lat", "Latin 2", "en", "variant"
+    )
