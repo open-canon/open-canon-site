@@ -441,6 +441,21 @@ def test_parse_combined_verse_keeps_printed_range():
     assert doc.divisions[0].chapters[0].verses[0].number == "6–7"
 
 
+def test_versified_introduction_is_renderable():
+    """Retain a front-matter page made entirely of verses."""
+    doc = _parse('''
+        <div type="book" osisID="B">
+          <div type="introduction" osisID="B.Prologue">
+            <title>Prologue</title><verse osisID="B.0.1">Opening.</verse>
+          </div>
+          <div type="chapter" osisID="B.1"><verse osisID="B.1.1">Text.</verse></div>
+        </div>
+    ''')
+    prologue = doc.divisions[0].chapters[0]
+    assert prologue.title == "Prologue"
+    assert prologue.verses[0].content == ["Opening."]
+
+
 def test_parse_verse_multiword_book_id():
     """Verses in books with spaces in their OSIS ID should have correct verse numbers."""
     doc = _parse("""

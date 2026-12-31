@@ -564,6 +564,7 @@ def _parse_non_chapter_div(
         body=body,
         sections=sections,
         notes=notes,
+        verses=_parse_verses_from_content(div.content, div_id, doc_slug),
     )
 
 
@@ -652,7 +653,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
 
             page_number += 1
             page = _parse_non_chapter_div(item, doc_slug, did, page_number)
-            if page.body or page.notes:
+            if page.body or page.notes or page.verses:
                 chapters.append(page)
 
     elif has_chapter_milestones:
@@ -671,7 +672,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
                     continue
                 page_number += 1
                 page = _parse_non_chapter_div(item, doc_slug, did, page_number)
-                if page.body or page.notes:
+                if page.body or page.notes or page.verses:
                     chapters.append(page)
             return DivisionData(
                 div_id=did,
