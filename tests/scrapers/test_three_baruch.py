@@ -51,7 +51,47 @@ def test_whole_translation():
     document = Path(__file__).resolve().parents[2] / "open-canon-osis-documents" / FILENAME
     (book,) = parse_osis_file(document).divisions
     assert [c.number for c in book.chapters] == ["", *map(str, range(1, 18))]
-    assert sum(len(c.body) for c in book.chapters) == 28
-    assert book.chapters[4].body[0].content[0].startswith("1. – 8.")
-    assert "Noah" in book.chapters[4].body[-1].content[0]
-    assert book.chapters[-1].body[-1].content[-1].strip().endswith("Amen.")
+    assert sum(len(c.verses) for c in book.chapters) == 60
+    assert [(v.number, v.content[0]) for v in book.chapters[0].verses] == [
+        (
+            "1",
+            "A narrative and revelation of Baruch, concerning those ineffable things which he saw by command of God. Bless Thou, O Lord.",
+        ),
+        (
+            "2",
+            "A revelation of Baruch, who stood upon the river Gel weeping over the captivity of Jerusalem, when also Abimelech was preserved by the hand of God, at the farm of Agrippa.",
+        ),
+        ("3", "And he was sitting thus at the beautiful gates, where the Holy of holies lay."),
+    ]
+    assert book.chapters[4].verses[0].number == "1–8"
+    assert any(
+        "Noah" in str(c.body) or "Noah" in str([v.content for v in c.verses]) for c in book.chapters
+    )
+    assert any(v.content[-1].strip().endswith("Amen.") for v in book.chapters[-1].verses)
+
+
+def test_numbered_verses_in_prologue_and_chapters_are_separate():
+    """Split printed inline verse markers while keeping unnumbered prose paragraphs."""
+    source = (
+        _html()
+        .replace(
+            'lang="en">Paragraph 1 &amp; words.',
+            'lang="en">1. First verse. 2. Second verse. 3. Third verse.',
+            1,
+        )
+        .replace(
+            'lang="en">Paragraph 2 &amp; words.',
+            'lang="en">1. – 2. Grouped opening. 3. Third verse.',
+            1,
+        )
+    )
+    prologue, first = parse_book(source).content[1:3]
+    assert [(v.osis_id, v.n) for v in prologue.content[1:]] == [
+        (["3Bar.0.1"], "1"),
+        (["3Bar.0.2"], "2"),
+        (["3Bar.0.3"], "3"),
+    ]
+    assert [(v.osis_id, v.n) for v in first.content if hasattr(v, "osis_id") and v.osis_id] == [
+        (["3Bar.1.1"], "1–2"),
+        (["3Bar.1.2"], "3"),
+    ]

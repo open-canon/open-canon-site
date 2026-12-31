@@ -7,6 +7,7 @@ are paragraph addresses, not the verse numbers printed in the translation.
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import pyosis
@@ -69,21 +70,51 @@ def parse_book(html: str) -> pyosis.DivCt:
                 )
             )
         paragraphs = []
+        verse_number = 0
+        row_number = 0
         for row in heading.find_next_siblings("div"):
             if "fa-chap" in row.get("class", []):
                 break
             if "fa-row" not in row.get("class", []):
                 continue
-            row_id = f"s{page}-{len(paragraphs) + 1}"
+            row_number += 1
+            row_id = f"s{page}-{row_number}"
             if row.get("id") != row_id:
                 raise ValueError(f"Expected {row_id} in {title}")
             columns = row.select(".fa-col[lang=en]")
             if len(columns) != 1 or not (body := normalize_whitespace(columns[0].get_text())):
                 raise ValueError(f"Expected one English text at {row_id}")
-            paragraphs.append(pyosis.PCt(content=[body]))
-        if len(paragraphs) != ROW_COUNTS[chapter]:
+            # Charles marks verses inline in the transcription. Split only on a
+            # numbered marker followed by prose; ranges remain identified in n.
+            # Adjacent labels such as 5. 6. identify a grouped verse range.
+            body = re.sub(r"(\d{1,3})\.\s+(\d{1,3})\.\s+(?=[A-Z‘“])", r"\1. – \2. ", body)
+            markers = list(
+                re.finditer(r"(?<![\w.])(\d{1,3})\.(?:\s*[–-]\s*(\d{1,3})\.)?\s+(?=[A-Z‘“])", body)
+            )
+            if not markers:
+                paragraphs.append(pyosis.PCt(content=[body]))
+                continue
+            if body[: markers[0].start()].strip():
+                paragraphs.append(pyosis.PCt(content=[body[: markers[0].start()].strip()]))
+            for index, marker in enumerate(markers):
+                end = markers[index + 1].start() if index + 1 < len(markers) else len(body)
+                verse_number += 1
+                source_number = marker.group(1)
+                source_end = marker.group(2)
+                text = body[marker.end() : end].strip()
+                if not text:
+                    raise ValueError(f"Empty verse at {row_id}")
+                paragraphs.append(
+                    pyosis.VerseCt(
+                        osis_id=[f"3Bar.{chapter}.{verse_number}"],
+                        n=source_number + (f"–{source_end}" if source_end else ""),
+                        canonical=True,
+                        content=[text],
+                    )
+                )
+        if row_number != ROW_COUNTS[chapter]:
             raise ValueError(
-                f"Incomplete {title}: expected {ROW_COUNTS[chapter]} paragraphs, got {len(paragraphs)}"
+                f"Incomplete {title}: expected {ROW_COUNTS[chapter]} source rows, got {row_number}"
             )
         book.content.append(
             pyosis.DivCt(

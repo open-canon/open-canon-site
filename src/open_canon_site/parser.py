@@ -64,8 +64,10 @@ class ChapterData:
     verses: list[VerseData] = field(default_factory=list)
     summary: list[Any] = field(default_factory=list)
     trailing_body_count: int = 0
-    """How many items at the end of ``body`` follow the last verse (e.g. a colophon or signature block); these are
-    rendered after the verses instead of before them."""
+    """How many trailing body items follow the last verse (such as a colophon).
+
+    These items render after the verses instead of before them.
+    """
 
 
 @dataclass
@@ -395,8 +397,9 @@ def _parse_body_content(
 def _count_trailing_body_items(content: list[Any]) -> int:
     """Count the body items that come after the last contained verse of *content*.
 
-    Only contained-style verses are considered; with milestone verses, or no verses, nothing is trailing. The count
-    applies to the end of the list `_parse_body_content` returns for the same content, which keeps document order.
+    Only contained-style verses are considered. Milestone verses and content without verses
+    have no trailing body items. The count applies to the end of the list returned by
+    `_parse_body_content` for the same content, preserving document order.
     """
     last_verse = max(
         (
@@ -444,7 +447,7 @@ def _parse_verses_from_content(
                 headings.append(item)
             elif isinstance(item, VerseCt) and item.osis_id:
                 vid = " ".join(item.osis_id)
-                num = vid.rsplit(".", 1)[-1]
+                num = item.n or vid.rsplit(".", 1)[-1]
                 # Notes inside the sub-headings that precede the verse belong to it too:
                 # they come first in its notes, matching their position on the page.
                 cleaned_headings, heading_notes = _extract_notes_from_content(
@@ -533,6 +536,7 @@ def _parse_non_chapter_div(
     title_text = _extract_title(div.content) or f"Front Matter {page_number}"
     body, notes = _parse_body_content(div.content, div_id, doc_slug)
     sections = _extract_sections_from_body(body)
+    verses = _parse_verses_from_content(div.content, div_id, doc_slug)
     return ChapterData(
         chapter_id=div_id,
         number="",
@@ -541,6 +545,7 @@ def _parse_non_chapter_div(
         body=body,
         sections=sections,
         notes=notes,
+        verses=verses,
     )
 
 
@@ -629,7 +634,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
 
             page_number += 1
             page = _parse_non_chapter_div(item, doc_slug, did, page_number)
-            if page.body or page.notes:
+            if page.body or page.notes or page.verses:
                 chapters.append(page)
 
     elif has_chapter_milestones:
@@ -648,7 +653,7 @@ def _parse_book_div(div: DivCt, doc_slug: str) -> DivisionData:
                     continue
                 page_number += 1
                 page = _parse_non_chapter_div(item, doc_slug, did, page_number)
-                if page.body or page.notes:
+                if page.body or page.notes or page.verses:
                     chapters.append(page)
             return DivisionData(
                 div_id=did,
