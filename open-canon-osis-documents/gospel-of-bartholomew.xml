@@ -30,16 +30,16 @@
           <title canonical="false" type="main" TEIform="title">Chapter 1</title>
           <verse canonical="true" osisID="GosBarthQ.1.1" n="1">After the resurrection from the dead of our Lord Jesus Christ, Bartholomew came unto the Lord and questioned him, saying: Lord, reveal unto me the mysteries of the heavens.
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Before the resurrection of our Lord Jesus Christ from the dead, the apostles said: Let us question the Lord: Lord, reveal unto us the wonders.</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">At that time, before the Lord Jesus Christ suffered, all the disciples were gathered together, questioning him and saying: Lord, show us the mystery in the heavens.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">At that time, before the Lord Jesus Christ suffered, all the disciples were gathered together, questioning him and saying: Lord, show us the mystery in the heavens.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.2" n="2">Jesus answered and said unto him: If I put off the body of the flesh, I shall not be able to tell them unto thee.
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">And Jesus said unto them: If I put off the body of the flesh, I cannot tell them unto you.</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">But Jesus answered and said unto them: If I put not off the body of flesh I cannot tell you.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">But Jesus answered and said unto them: If I put not off the body of flesh I cannot tell you.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.3" n="3">
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">Verse 3 is omitted in the Greek text.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">Verse 3 is omitted in the Greek text.</note>
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">But when he was buried and risen again, they all durst not question him, because it was not to look upon him, but the fullness of his Godhead was seen.</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">But after that he had suffered and risen again, all the apostles, looking upon him, durst not question him, because his countenance was not as it had been aforetime, but showed forth the fullness of power.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">But after that he had suffered and risen again, all the apostles, looking upon him, durst not question him, because his countenance was not as it had been aforetime, but showed forth the fullness of power.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.4" n="4">
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">But Bartholomew, &amp;c.</note>Bartholomew therefore drew near unto the Lord and said: I have a word to speak unto thee, Lord.
@@ -52,11 +52,11 @@
           <verse canonical="true" osisID="GosBarthQ.1.10" n="10">Then said Bartholomew: Lord, what was the voice which was heard?</verse>
           <verse canonical="true" osisID="GosBarthQ.1.11" n="11">Jesus saith unto him: Hades said unto Beliar: As I perceive, a God cometh hither. And the angels cried unto the powers, saying: Remove your gates, ye princes, remove the everlasting doors, for behold the King of glory cometh down.
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Slavonic and</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Latin 2 continue</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Latin 2 continue</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.12" n="12">Hades said: Who is the King of glory, that cometh down from heaven unto us?</verse>
           <verse canonical="true" osisID="GosBarthQ.1.13" n="13">And when I had descended five hundred steps, Hades was troubled, saying: I hear the breathing of the Most High, and I cannot endure it.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">latin 2. He cometh with great fragrance and I cannot bear it.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">latin 2. He cometh with great fragrance and I cannot bear it.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.14" n="14">But the devil answered and said: Submit not thyself, O Hades, but be strong: for God himself hath not descended upon the earth.</verse>
           <verse canonical="true" osisID="GosBarthQ.1.15" n="15">But when I had descended yet five hundred steps, the angels and the powers cried out: Take hold, remove the doors, for behold the King of glory cometh down. And Hades said: O, woe unto me, for I hear the breath of God.]</verse>
@@ -64,16 +64,16 @@
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">And the devil said unto Hades: Why affrightest thou me, Hades? it is a prophet, and he hath made himself like unto God: this prophet will we take and bring him hither unto those that think to ascend into heaven.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.17" n="17">
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">The Greek text prints verses 16–17 together; see verse 16.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">The Greek text prints verses 16–17 together; see verse 16.</note>
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">And Hades said: Which of the prophets is it? Show me: Is it Enoch the scribe of righteousness? But God hath not suffered him to come down upon the earth before the end of the six thousand years. Sayest thou that it is Elias, the avenger? But before &lt;the end&gt; he cometh not down. What shall I do, whereas the destruction is of God: for surely our end is at hand? For I have the number (of the years) in mine hands.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.18" n="18">&lt;And Beliar said unto Hades&gt;: Be not troubled, make safe thy gates and strengthen thy bars: consider, God cometh not down upon the earth.</verse>
           <verse canonical="true" osisID="GosBarthQ.1.19" n="19">Hades saith unto him: These be no good words that I hear from thee: my belly is rent, and mine inward parts are pained: it cannot be but that God cometh hither. Alas, whither shall I flee before the face of the power of the great king? Suffer me to enter into myself : for before thee was I formed.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">thyself, Latin of, latin</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">thyself, Latin of, latin</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.20" n="20">Then did I enter in and scourged him and bound him with chains that cannot be loosed, and brought forth thence all the patriarchs and came again unto the cross.</verse>
           <verse canonical="true" osisID="GosBarthQ.1.21" n="21">Bartholomew saith unto him: Tell me, Lord, who was he whom the angels bare up in their hands, even that man that was very great of stature?
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">latin 2, I saw thee again, hanging upon the cross, and all the dead arising and worshipping thee, and going up again into their sepulchres.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">latin 2, I saw thee again, hanging upon the cross, and all the dead arising and worshipping thee, and going up again into their sepulchres.</note>
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Slav., Latin. 2, And what spakest thou unto him that he sighed so sore?</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.22" n="22">Jesus answered and said unto him: It was Adam the first-formed, for whose sake I came down from heaven upon earth. And I said unto him: I was hung upon the cross for thee and for thy children's sake. And he, when he heard it, groaned and said: So was thy good pleasure, O Lord.</verse>
@@ -93,40 +93,40 @@
           <verse canonical="true" osisID="GosBarthQ.1.30" n="30">And Bartholomew said: Lord, how many souls depart out of the world daily? Jesus saith unto him: Thirty thousand.</verse>
           <verse canonical="true" osisID="GosBarthQ.1.31" n="31">Bartholomew saith unto him: Lord, when thou wast with us teaching the word, didst thou receive the sacrifices in paradise? Jesus answered and said unto him: Verily I say unto thee, my beloved, that I both taught the word with you and continually sat with my Father, and received the sacrifices in paradise everyday.</verse>
           <verse canonical="true" osisID="GosBarthQ.1.32" n="32">Bartholomew answered and said unto him: Lord, if thirty thousand souls depart out of the world every day, how many souls out of them are found righteous? Jesus saith unto him: Hardly fifty my beloved.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">three</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">three</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.33" n="33">Again Bartholomew saith: And how do three only enter into paradise? Jesus saith unto him: The three enter into paradise or are laid up in Abraham's bosom: but the others go into the place of the resurrection, for the three are not like unto the fifty.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">fifty</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">fifty</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.34" n="34">Bartholomew saith unto him: Lord, how many souls above the number are born into the world daily? Jesus saith unto him: One soul only is born above the number of them that depart.
-            <note canonical="false" type="variant" n="Latin 1" xml:lang="en" TEIform="note">30, &amp;c., Latin 1. Bartholomew said: How many are the souls which depart out of the body every day? Jesus said: Verily I say unto thee, twelve (thousand) eight hundred, four score and three souls depart out of the body every day.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 1" xml:lang="en" TEIform="note">30, &amp;c., Latin 1. Bartholomew said: How many are the souls which depart out of the body every day? Jesus said: Verily I say unto thee, twelve (thousand) eight hundred, four score and three souls depart out of the body every day.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.1.35" n="35">And when he had said this he gave them the peace, and vanished away from them.</verse>
         </div>
         <div canonical="true" type="chapter" osisID="GosBarthQ.2" TEIform="div">
           <title canonical="false" type="main" TEIform="title">Chapter 2</title>
           <verse canonical="true" osisID="GosBarthQ.2.1" n="1">Now the apostles were in the place with Mary.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">Cherubim, Cheltoura, Chritir</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">Cherubim, Cheltoura, Chritir</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.2" n="2">And Bartholomew came and said unto Peter and Andrew and John: Let us ask her that is highly favoured how she conceived the incomprehensible, or how she bare him that cannot be carried, or how she brought forth so much greatness. But they doubted to ask her.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.3" n="3">Bartholomew therefore said unto Peter: Thou that art the chief, and my teacher, draw near and ask her. But Peter said to John: Thou art a virgin and undefiled (and beloved) and thou must ask her.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.4" n="4">And as they all doubted and disputed, Bartholomew came near unto her with a cheerful countenance and said to her: Thou that art highly favoured, the tabernacle of the Most High, unblemished we, even all the apostles, ask thee to tell us how thou didst conceive the incomprehensible, or how thou didst bear him that cannot be
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">or All the apostles have sent me to ask thee</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">or All the apostles have sent me to ask thee</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.5" n="5">But Mary said unto them: Ask me not concerning this mystery. If I should begin to tell you, fire will issue forth out of my mouth and consume all the world.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">or Do ye indeed ask me</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">or Do ye indeed ask me</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.6" n="6">But they continued yet the more to ask her. And she, for she could not refuse to hear the apostles, said: Let us stand up in prayer.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.7" n="7">And the apostles stood behind Mary: but she said unto Peter: Peter, thou chief, thou great pillar, standest thou behind us? Said not our Lord: the head of the man is Christ ? now therefore stand ye before me and pray.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.8" n="8">But they said unto her: In thee did the Lord set his tabernacle, and it was his good pleasure that thou shouldest contain him, and thou oughtest to be the leader in the prayer .
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">al. to go with us to</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">al. to go with us to</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.9" n="9">But she said unto them: Ye are shining stars, and as the prophet said, 'I did lift up mine eyes unto the hills, from whence shall come mine help'; ye, therefore, are the hills, and it behoveth you to pray.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.10" n="10">The apostles say unto her: Thou oughtest to pray, thou art the mother of the heavenly king.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.11" n="11">Mary saith unto them: In your likeness did God form the sparrows, and sent them forth into the four corners of the world.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.12" n="12">But they say unto her: He that is scarce contained by the</verse>
           <verse canonical="true" osisID="GosBarthQ.2.13" n="13">Then Mary stood up before them and spread out her hands toward the heaven and began to speak thus: Elphue Zarethra Charboum Nemioth Melitho Thraboutha Mephnounos Chemiath Aroura Maridon Elison Marmiadon Seption Hesaboutha Ennouna Saktinos Athoor Belelam Opheoth Abo Chrasar , which is in the Greek tongue: O God the exceeding great and all-wise and king of the worlds (ages), that art not to be described, the ineffable, that didst establish the greatness of the heavens and all things by a word, that out of darkness didst constitute and fasten together the poles of heaven in harmony, didst bring into shape the matter that was in confusion, didst bring into order the things that were without order, didst part the misty darkness from the light, didst establish in one place the foundations of the waters, thou that makest the beings of the air to tremble, and art the fear of them that are on the earth, that didst settle the earth and not suffer it to perish, and filledst it, which is the nourisher of all things, with showers of blessing: (Son of) the Father, thou whom the seven heavens hardly contained, but who wast well-pleased to be contained without pain in me, thou that art thyself the full word of the Father in whom all things came to be: give glory to thine exceeding great name, and bid me to speak before thy holy
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">this is the reading of one Greek copy: the others and the or the unknown or under</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">this is the reading of one Greek copy: the others and the or the unknown or under</note>
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Slavonic have many differences as in all such cases: but as the original words-assuming them to have once had a meaning-are hopelessly corrupted, the matter is not of importance Hebrew, Slav.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.14" n="14">And when she had ended the prayer she began to say unto them: Let us sit down upon the ground; and come thou, Peter the chief, and sit on my right hand and put thy left hand beneath mine armpit; and thou, Andrew, do so on my left hand; and thou, John, the virgin, hold together my bosom; and thou, Bartholomew, set thy knees against my back and hold my shoulders, lest when I begin to speak my bones be loosed one from another.</verse>
@@ -136,11 +136,11 @@
           <verse canonical="true" osisID="GosBarthQ.2.18" n="18">And said unto me: Hail, thou that art highly favoured, the chosen vessel, grace inexhaustible. And he smote his garment upon the right hand and there came a very great loaf, and he set it upon the altar of the temple and did eat of it first himself, and gave unto me also.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.19" n="19">And again he smote his garment upon the left hand and there came a very great cup full of wine: and he set it upon the altar of the temple and did drink of it first himself, and gave also unto me. And I beheld and saw the bread and the cup whole as they were.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.20" n="20">And he said unto me: Yet three years, and I will send my word unto thee and then shalt conceive my son, and through him shall the whole creation be saved. Peace be unto
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">or a</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">or a</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.2.21" n="21">And when he had so said he vanished away from mine eyes, and the temple was restored as it had been before.</verse>
           <verse canonical="true" osisID="GosBarthQ.2.22" n="22">And as she was saying this, fire issued out of her mouth; and the world was at the point to come to an end: but Jesus appeared quickly and said unto Mary: Utter not this mystery, or this day my whole creation will come to an end . And the apostles were taken with fear lest haply the Lord should be wroth with them.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, and laid his hand upon her mouth Lat. 2, and the flame from her mouth ceased</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, and laid his hand upon her mouth Lat. 2, and the flame from her mouth ceased</note>
           </verse>
         </div>
         <div canonical="true" type="chapter" osisID="GosBarthQ.3" TEIform="div">
@@ -150,12 +150,12 @@
           <verse canonical="true" osisID="GosBarthQ.3.3" n="3">And Jesus answered and said unto them: Ask me what ye will that I should teach you, and I will show it you. For yet seven days, and I ascend unto my Father, and I shall no more be seen of you in this likeness.</verse>
           <verse canonical="true" osisID="GosBarthQ.3.4" n="4">But they, yet doubting, said unto him: Lord, show us the deep (abyss) according unto thy promise.</verse>
           <verse canonical="true" osisID="GosBarthQ.3.5" n="5">And Jesus said unto them: It is not good for you to see the deep: notwithstanding, if ye desire it, according to my promise, come, follow me and behold.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, is good</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, is good</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.3.6" n="6">And he led them away into a place that is called Cherubim , that is the place of truth.
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Cherukt</note>
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">Chairoudee</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">omits</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">Chairoudee</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">omits</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.3.7" n="7">And he beckoned unto the angels of the West and the earth was rolled up like a volume of a book and the deep was revealed unto them.</verse>
           <verse canonical="true" osisID="GosBarthQ.3.8" n="8">And when the apostles saw it they fell on their faces upon the earth.</verse>
@@ -168,20 +168,20 @@
           <verse canonical="true" osisID="GosBarthQ.4.3" n="3">And Mary said unto Peter: O stone hewn out of the rock, did not the Lord build his church upon thee? Go thou therefore first and ask him.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.4" n="4">Peter saith again: O tabernacle that art spread abroad .</verse>
           <verse canonical="true" osisID="GosBarthQ.4.5" n="5">Mary saith: Thou art the image of Adam: was not he first formed and then Eve? Look upon the sun, that according to the likeness of Adam it is bright. and upon the moon, that because of the transgression of Eve it is full of clay. For God did place Adam in the east and Eve in the west, and appointed the lights that the sun should shine on the earth unto Adam in the east in his fiery chariots, and the moon in the west should give light unto Eve with a countenance like milk. And she defiled the commandment of the Lord. Therefore was the moon stained with clay and her light is not bright. Thou therefore, since thou art the likeness of Adam, oughtest to ask him: but in me was he contained that I might recover the strength of the female.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, is cloudy</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, is cloudy</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.6" n="6">Now when they came up to the top of the mount, and the Master was withdrawn from them a little space, Peter saith unto Mary: Thou art she that hast brought to nought the transgression of Eve, changing it from shame into joy; it is lawful, therefore, for thee to ask.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.7" n="7">When Jesus appeared again, Bartholomew saith unto him: Lord, show us the adversary of men that we may behold him, of what fashion he is, and what is his work, and whence he cometh forth, and what power he hath that he spared not even thee, but caused thee to be hanged upon the tree.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.8" n="8">But Jesus looked upon him and said: Thou bold heart! thou askest for that which thou art not able to look upon.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.9" n="9">But Bartholomew was troubled and fell at Jesus' feet and began to speak thus: O lamp that cannot be quenched, Lord Jesus Christ, maker of the eternal light that hast given unto them that love thee the grace that beautifieth all, and hast given us the eternal light by thy coming into the world, that hast accomplished the work of the Father, hast turned the shame-facedness of Adam into mirth, hast done away the sorrow of Eve with a cheerful countenance by thy birth from a virgin: remember not evil against me but grant me the word of mine asking.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, who didst come down into the world, who hast confirmed the eternal word of the Father, who hast called the sadness of joy, who hast made the shame of Eve glad, and restored her by vouchsafing to be contained in the womb.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, who didst come down into the world, who hast confirmed the eternal word of the Father, who hast called the sadness of joy, who hast made the shame of Eve glad, and restored her by vouchsafing to be contained in the womb.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.10" n="10">And as he thus spake, Jesus raised him up and said unto him: Bartholomew, wilt thou see the adversary of men? I tell thee that when thou beholdest him, not thou only but the rest of</verse>
           <verse canonical="true" osisID="GosBarthQ.4.11" n="11">But they all said unto him: Lord, let us behold him.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.12" n="12">And he led them down from the Mount of Olives and looked wrathfully upon the angels that keep hell (Tartarus), and beckoned unto Michael to sound the trumpet in the height of the heavens. And Michael sounded, and the earth shook, and Beliar came up, being held by 660 angels and bound with fiery chains.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">560 Gr., 6,064</note>
-            <note canonical="false" type="variant" n="Latin 1" xml:lang="en" TEIform="note">Lat. 1, 6,060 Lat. 1, 300</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2 Lat. 2, his length 1,900 cubits, his breadth 700, one wing of him 80</note>And the length of him was 1,600 cubits and his breadth 40 cubits , and his face was like a lightning of fire and his eyes full of darkness . And out of his nostrils came a stinking smoke; and his mouth was as the gulf of a precipice, and the one of his wings was four-score cubits.
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">560 Gr., 6,064</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 1" xml:lang="en" TEIform="note">Lat. 1, 6,060 Lat. 1, 300</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2 Lat. 2, his length 1,900 cubits, his breadth 700, one wing of him 80</note>And the length of him was 1,600 cubits and his breadth 40 cubits , and his face was like a lightning of fire and his eyes full of darkness . And out of his nostrils came a stinking smoke; and his mouth was as the gulf of a precipice, and the one of his wings was four-score cubits.
             <note canonical="false" type="variant" n="Slavonic" xml:lang="en" TEIform="note">Slav. 17 like sparks, Slav.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.14" n="14">And straightway when the apostles saw him, they fell to the earth on their faces and became as dead.</verse>
@@ -189,16 +189,16 @@
           <verse canonical="true" osisID="GosBarthQ.4.16" n="16">And Jesus stood afar off with the rest of the apostles.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.17" n="17">And Barthololmew feared, and raised his voice and said: Blessed be the name of thine immortal kingdom from henceforth even for ever. And when he had spoken, Jesus permitted him, saying: Go and tread upon the neck of Beliar: and Bartholomew ran quickly upon him and trode upon his neck: and Beliar trembled.
             <note canonical="false" type="variant" n="Vienna MS" xml:lang="en" TEIform="note">For this verse the Vienna MS. has: And Bartholomew raised his voice and said thus: O womb more spacious than a city, wider than the spreading of the heavens, that contained him whom the seven heavens contain not, but thou without pain didst contain sanctified in thy bosom, &amp;c.: evidently out of place.</note>
-            <note canonical="false" type="variant" n="Latin 1" xml:lang="en" TEIform="note">Latin 1 has only: Then did Antichrist tremble and was filled with fury.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 1" xml:lang="en" TEIform="note">Latin 1 has only: Then did Antichrist tremble and was filled with fury.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.18" n="18">And Bartholomew was afraid, and fled, and said unto Jesus: Lord, give me an hem of thy garments that I may have courage to draw near unto him.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, the kerchief (?) from thy shoulders</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, the kerchief (?) from thy shoulders</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.19" n="19">But Jesus said unto him: Thou canst not take an hem of my garments, for these are not my garments which I wore before I was crucified.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.20" n="20">And Bartholomew said: Lord, I fear lest, like as he spared not thine angels, he swallow me up also.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.21" n="21">Jesus saith unto him: Were not all things made by my word, and by the will of my Father the spirits were made subject unto Solomon? thou, therefore, being commanded by my word, go in my name and ask him what thou wilt.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">lat. 2 omits 20.</note>22 And Bartholomew went and trode upon his neck, and pressed down his face into the earth as far as his ears.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">And Bartholomew made the sign of the cross and prayed unto Jesus and went behind him. And Jesus said to him: Draw near. And as Bartholomew drew near, fire was kindled on every side, so that his garments appeared fiery. Jesus saith to Bartholomew: As I said unto thee, tread upon his neck and ask him what is his power.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">lat. 2 omits 20.</note>22 And Bartholomew went and trode upon his neck, and pressed down his face into the earth as far as his ears.
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">And Bartholomew made the sign of the cross and prayed unto Jesus and went behind him. And Jesus said to him: Draw near. And as Bartholomew drew near, fire was kindled on every side, so that his garments appeared fiery. Jesus saith to Bartholomew: As I said unto thee, tread upon his neck and ask him what is his power.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.23" n="23">And Bartholomew saith unto him: Tell me who thou art and what is thy name. And he said to him: Lighten me a little, and I will tell thee who I am and how I came hither, and what my work is and what my power is.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.24" n="24">And he lightened him and saith to him: Say all that thou hast done and all that thou doest.</verse>
@@ -206,46 +206,46 @@
           <verse canonical="true" osisID="GosBarthQ.4.26" n="26">And again Bartholomew saith unto him: Reveal unto me all things and hide nothing from me.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.27" n="27">And he said unto him: I swear unto thee by the power of the glory of God that even if I would hide aught I cannot, for he is near that would convict me. For if I were able I would have destroyed you like one of them that were before you.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.28" n="28">For, indeed, I was formed the first angel: for when God made the heavens, he took a handful of fire and formed me first, Michael second , Gabriel third, Uriel fourth, Raphael fifth, Nathanael sixth, and other angels of whom I cannot tell the names. For they are the rod-bearers (lictors) of God, and they smite me with their rods and pursue me seven times in the night and seven times in the day, and leave me not at all and break in pieces all my power. These are the angels of vengeance which stand before the throne of God: these are the angels that were first formed.
-            <note canonical="false" type="variant" n="Greek" xml:lang="en" TEIform="note">al. called</note>
+            <note canonical="false" type="variant" subType="x-source-lang-grc" n="Greek" xml:lang="en" TEIform="note">al. called</note>
             <note canonical="false" type="variant" n="Vienna MS" xml:lang="en" TEIform="note">Vienna MS. here has these sentences: for he had his Son before the heavens and the earth and we were formed (for when he took thought to create all things, his Son spake a word), so that we also were created by the will of the Son and the consent of the Father. He formed, I say, first me, next Michael the chief captain of the hosts that are above</note>
             <note canonical="false" type="variant" n="Jerusalem MS" xml:lang="en" TEIform="note">Jerusalem MS., Michael, Gabriel, Raphael, Uriel, Xathanael, and other 6,000 angels.</note>
-            <note canonical="false" type="variant" n="Latin 1" xml:lang="en" TEIform="note">Lat. I, Michael the honour of power, third Raphael, fourth Gabriel, and other seven.</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Raphael third, Gabriel fourth, Uriel fifth, Zathael sixth, and other six. twelve, lat. 2</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 1" xml:lang="en" TEIform="note">Lat. I, Michael the honour of power, third Raphael, fourth Gabriel, and other seven.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Raphael third, Gabriel fourth, Uriel fifth, Zathael sixth, and other six. twelve, lat. 2</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.30" n="30">And after them were formed all the angels. In the first heaven are an hundred myriads, and in the second an hundred myriads, and in the third an hundred myriads, and in the fourth an hundred myriads, and in the fifth an hundred myriads, and in the sixth an hundred myriads, and in the seventh is the first firmament (flat surface) wherein are the powers which work upon men.
             <note canonical="false" type="variant" n="Jerusalem MS" xml:lang="en" TEIform="note">an hundred myriads, and outside the seven heavens, Jerusalem MS.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.31" n="31">For there are four other angels set over the winds. The first angel is over the north, and he is called Chairoum , and hath in his hand a rod of fire, and restraineth the super-fluity of moisture that the earth be not overmuch wet.
             <note canonical="false" type="variant" n="Jerusalem MS" xml:lang="en" TEIform="note">. . . broil, Jerusalem MS.</note>
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, angel of the north, Mauch</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, angel of the north, Mauch</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.32" n="32">And the angel that is over the north is called Oertha : he hath a torch of fire and putteth it to his sides, and they warm the great coldness of him that he freeze not the world.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Alfatha</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Alfatha</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.33" n="33">And the angel that is over the south is called Kerkoutha and they break his fierceness that he shake not the earth.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Cedar</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, Cedar</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.34" n="34">And the angel that is over the south-west is called Naoutha, and he hath a rod of snow in his hand and putteth it into his mouth, and quencheth the fire that cometh out of his mouth. And if the angel quenched it not at his mouth it would set all the world on fire.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.35" n="35">And there is another angel over the sea which maketh it rough with the waves thereof.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.36" n="36">But the</verse>
           <verse canonical="true" osisID="GosBarthQ.4.37" n="37">Bartholomew saith unto him: Flow chastisest thou the souls of men?</verse>
           <verse canonical="true" osisID="GosBarthQ.4.38" n="38">Beliar saith unto him: Wilt thou that I declare unto thee the punishment of the hypocrites, of the back-biters, of the jesters, of the idolaters, and the covetous, and the adulterers, and the wizards, and the diviners, and of them that believe in us, and of all whom I look upon (deceive?)?
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">When I will show any illusion by them. But they that do these things, and they that consent unto them or follow them, do perish with me.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">When I will show any illusion by them. But they that do these things, and they that consent unto them or follow them, do perish with me.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.39" n="39">
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Bartholomew said unto him: Declare quickly how thou persuadest men not to follow God and thine evil arts, that are slippery and dark, that they should leave the straight and shining paths of the Lord.</note>Bartholomew saith unto him: I will that thou declare it in few words.
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Bartholomew said unto him: Declare quickly how thou persuadest men not to follow God and thine evil arts, that are slippery and dark, that they should leave the straight and shining paths of the Lord.</note>Bartholomew saith unto him: I will that thou declare it in few words.
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.40" n="40">And he smote his teeth together, gnashing them, and there came up out of the bottomless pit a wheel having a sword flashing with fire, and in the sword were pipes.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">And Antichrist said: I will tell thee. And a wheel came up out of the abyss, having seven fiery knives. The first knife hath twelve pipes (canales) . . .</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">And Antichrist said: I will tell thee. And a wheel came up out of the abyss, having seven fiery knives. The first knife hath twelve pipes (canales) . . .</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.41" n="41">And I (he) asked him, saying: What is this sword?</verse>
           <verse canonical="true" osisID="GosBarthQ.4.42" n="42">And he said: This sword is the sword of the gluttonous: for into this pipe are sent they that through their gluttony devise all manner of sin; into the second pipe are sent the backbiters which backbite their neighbour secretly; into the third pipe are sent the hypocrites and the rest whom I overthrow by my contrivance.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Antichrist answered: The pipe of fire in the first knife, in it are put the casters of lots and diviners and enchanters, and they that believe in them or have sought them, because in the iniquity of their heart they have invented false divinations. In the second pipe of fire are first the blasphemers ... suicides ... idolaters.... In the rest are first perjurers . . . (long enumeration).</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Antichrist answered: The pipe of fire in the first knife, in it are put the casters of lots and diviners and enchanters, and they that believe in them or have sought them, because in the iniquity of their heart they have invented false divinations. In the second pipe of fire are first the blasphemers ... suicides ... idolaters.... In the rest are first perjurers . . . (long enumeration).</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.43" n="43">And Bartholomew said: Dost thou then do these things by thyself alone?</verse>
           <verse canonical="true" osisID="GosBarthQ.4.44" n="44">And Satan said: If I were able to go forth by myself, I would have destroyed the whole world in three days: but neither I nor any of the six hundred go forth. For we have other swift ministers whom we command, and we furnish them with an hook of many points and send them forth to hunt, and they catch for us souls of men, enticing them with sweetness of divers baits, that is by drunkenness and laughter, by backbiting, hypocrisy, pleasures, fornication, and the rest of the</verse>
           <verse canonical="true" osisID="GosBarthQ.4.45" n="45">And I will tell thee also the rest of the names of the angels. The angel of the hail is called Mermeoth, and he holdeth the hail upon his head, and my ministers do adjure him and send him whither they will. And other angels are there over the snow, and other over the thunder, and other over the lightning, and when any spirit of us would go forth either by land or by sea, these angels send forth fiery stones and set our limbs on fire.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2 enumerates all the transgressions</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2 enumerates all the transgressions</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.46" n="46">Bartholomew saith: Be still (be muzzled) thou dragon of the pit.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.47" n="47">And Beliar said: Many things will I tell thee of the angels. They that run together throughout the heavenly places and the earthly are these: Mermeoth, Onomatath, Douth, Melioth, Charouth, Graphathas, Oethra, Nephonos, Chalkatoura. With them do fly (are administered?) the things that are in heaven and on earth and under the earth.</verse>
@@ -253,7 +253,7 @@
           <verse canonical="true" osisID="GosBarthQ.4.49" n="49">And Bartholomew fell upon his face and cast earth upon his head and began to say: O Lord Jesu Christ, the great and glorious name. All the choirs of the angels praise thee, O Master, and I that am unworthy with my lips . . . do praise thee, O Master. Hearken unto me thy servant, and as thou didst choose me from the receipt of custom and didst not suffer me to have my conversation unto the end in my former deeds, O Lord Jesu Christ, hearken unto me and have mercy upon the sinners.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.50" n="50">And when he had so said, the Lord saith unto him: Rise up, suffer him that groaneth to arise: I will declare the rest unto thee.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.51" n="51">And Bartholomew raised up Satan and said unto him: Go unto thy place, with thine angels, but the Lord hath mercy upon all his world.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">50, 51, again enormously amplified in lat. 2. Satan complains that he has been tricked into telling his secrets before the time. The interpolation is to some extent dated by this sentence: ' Simon Magus and Zaroes and Arfaxir and Jannes and Mambres are my brothers.' Zaroes and Arfaxatare wizards who figure in the Latin Acts of Matthew and of Simon and Jude (see below).</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">50, 51, again enormously amplified in lat. 2. Satan complains that he has been tricked into telling his secrets before the time. The interpolation is to some extent dated by this sentence: ' Simon Magus and Zaroes and Arfaxir and Jannes and Mambres are my brothers.' Zaroes and Arfaxatare wizards who figure in the Latin Acts of Matthew and of Simon and Jude (see below).</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.52" n="52">But the devil said: Suffer me, and I will tell thee how I was cast down into this place and how the Lord did make man.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.53" n="53">I was going to and fro in the world, and God said unto Michael: Bring me a clod from the four corners of the earth, and water out of the four rivers of paradise. And when Michael brought them God formed Adam in the regions of the east, and shaped the clod which was shapeless, and stretched sinews and veins upon it and established it with Joints; and he worshipped him, himself for his own sake first, because he was the image of God, therefore he worshipped him.</verse>
@@ -263,11 +263,11 @@
           <verse canonical="true" osisID="GosBarthQ.4.57" n="57">And when we were cast down upon the earth we were senseless for forty years, and when the sun shone forth seven times brighter than fire, suddenly I awaked; and I looked about and saw the six hundred that were under me senseless.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.58" n="58">And I awaked my son Salpsan and took him to counsel how I might deceive the man on whose account I was cast out of the heavens.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.59" n="59">And thus did I contrive it. I took a vial in mine hand and scraped the sweat from off my breast and the hair of mine armpits, and washed myself in the springs of the waters whence the four rivers flow out, and Eve drank of it and desire came upon her: for if she had not drunk of that water I should not have been able to deceive her.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, I took fig leaves in my hands and wiped the sweat from my bosom and below mine arms and cast it down beside the streams of waters. 69 is greatly prolonged in this text</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, I took fig leaves in my hands and wiped the sweat from my bosom and below mine arms and cast it down beside the streams of waters. 69 is greatly prolonged in this text</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.61" n="61">And Bartholomew came and fell at Jesus' feet and began with tears to say thus: Abba, Father, that art past finding out by us, Word of the Father, whom the seven heavens hardly contained, but who wast pleased to be contained easily and without pain within the body of the Virgin: whom the Virgin knew not that she bare: thou by thy thought hast ordained all things to be: thou givest us that which we need before thou art entreated.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.62" n="62">Thou that didst wear a crown of thorns that thou mightest prepare for us that repent the precious crown from heaven; that didst hang upon the tree, that (a clause gone): (that didst drink wine mingled with gall) that thou mightest give us to drink of the wine of compunction, and wast pierced in the side with a spear that thou mightest fill us with thy body and thy blood:
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, that thou mightest turn from us the tree of lust and concupiscence (etc., etc.). The verse is prolonged for over 40 lines</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, that thou mightest turn from us the tree of lust and concupiscence (etc., etc.). The verse is prolonged for over 40 lines</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.63" n="63">Thou that gavest names unto the four rivers: to the first Phison, because of the faith (pistis) which thou didst appear in the world to preach; to the second Geon, for that man was made of earth (ge); to the third Tigris, because by thee was revealed unto us the consubstantial Trinity in the heavens (to make anything of this we must read Trigis); to the fourth Euphrates, because by thy presence in the world thou madest every soul to rejoice (euphranai) through the word of immortality.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.64" n="64">My God, and Father, the greatest, my King: save, Lord, the sinners.</verse>
@@ -276,7 +276,7 @@
           <verse canonical="true" osisID="GosBarthQ.4.68" n="68">And also they are secret, because of those that cannot contain them; for as many as can contain them shall have a part in them. Herein ( Hitherto?) therefore, my beloved, have I spoken unto thee, for blessed art thou and all thy kindred which of their choice have this word entrusted unto them; for all they that of my judgement.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.69" n="69">Then I, Bartholomew, which wrote these things in mine heart, took hold on the hand of Glory be to thee, O Lord Jesus Christ, that givest unto all thy grace which all we have perceived. Alleluia. Glory be to thee, O Lord, the life of sinners. Glory be to thee, O Lord, death is put to shame. Glory be to thee, O Lord, the treasure of righteousness. For unto God do we sing.</verse>
           <verse canonical="true" osisID="GosBarthQ.4.70" n="70">And as Bartholomew thus spake again, Jesus put off his mantle and took a kerchief from the neck of Bartholomew and began to rejoice and say : I am good. Alleluia. I am meek and gentle. Alleluia. Glory be to thee, O Lord: for I give gifts unto all them that desire me. Alleluia.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">70 lat. 2, Then Jesus took a kerchief (?) I and said: I am good: mild and gracious and merciful, strong and righteous, wonderful and holy</note>Glory be to thee, O Lord, world without end. Amen. Alleluia.
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">70 lat. 2, Then Jesus took a kerchief (?) I and said: I am good: mild and gracious and merciful, strong and righteous, wonderful and holy</note>Glory be to thee, O Lord, world without end. Amen. Alleluia.
           </verse>
           <verse canonical="true" osisID="GosBarthQ.4.71" n="71">And when he had ceased, the apostles kissed him, and he gave them the peace of love.</verse>
         </div>
@@ -290,13 +290,13 @@
           <verse canonical="true" osisID="GosBarthQ.6.6" n="6">Ye, therefore, go ye and preach unto all the world the word of truth, and thou, Bartholomew, preach this word unto every one that desireth it; and as many as</verse>
           <verse canonical="true" osisID="GosBarthQ.6.7" n="7">Bartholomew saith: O Lord, and if any sin with sin of the body, what is their reward?</verse>
           <verse canonical="true" osisID="GosBarthQ.6.8" n="8">And Jesus said: It is good if he that is baptized present his baptism blameless: but the pleasure of the flesh will become a lover. For a single marriage belongeth to sobriety: for verily I say unto thee, he that sinneth after the third marriage (wife) is unworthy of God.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">8 Lat. 2 is to this effect: . . . But if the lust of the flesh come upon him, he ought to be the husband of one wife. The married, if they are good and pay tithes, will receive a hundredfold. A second marriage is lawful, on condition of the diligent performance of good works, and due payment of tithes: but a third marriage is reprobated: and virginity is best.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">8 Lat. 2 is to this effect: . . . But if the lust of the flesh come upon him, he ought to be the husband of one wife. The married, if they are good and pay tithes, will receive a hundredfold. A second marriage is lawful, on condition of the diligent performance of good works, and due payment of tithes: but a third marriage is reprobated: and virginity is best.</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.6.9" n="9">But ye, preach ye unto every man that they keep themselves from such things: for I depart not from you and I do supply you with the Holy Ghost.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, At the end of 9, Jesus ascends in the clouds, and two angels appear and say: 'Ye men of Galilee', and the rest</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">lat. 2, At the end of 9, Jesus ascends in the clouds, and two angels appear and say: 'Ye men of Galilee', and the rest</note>
           </verse>
           <verse canonical="true" osisID="GosBarthQ.6.10" n="10">And Bartholomew worshipped him with the apostles, and glorified God earnestly, saying: Glory be to thee, Holy Father, Sun unquenchable, incomprehensible, full of light. Unto thee be glory, unto thee honour and adoration, world without end. Amen.
-            <note canonical="false" type="variant" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, End of the questioning of the most blessed Bartholomew and (or) the other apostles with the Lord Jesus Christ.</note>
+            <note canonical="false" type="variant" subType="x-source-lang-lat" n="Latin 2" xml:lang="en" TEIform="note">Lat. 2, End of the questioning of the most blessed Bartholomew and (or) the other apostles with the Lord Jesus Christ.</note>
           </verse>
         </div>
       </div>

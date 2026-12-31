@@ -710,3 +710,27 @@ async def test_build_book_single_chapter_via_redirect(site: FakeSite, make_clien
 def test_one_element_alias_is_bs4_node_type() -> None:
     """OneElement is BeautifulSoup's private node type alias, accepting both Tag and NavigableString."""
     assert build_osis.OneElement is not None
+
+
+def test_gr_note_retains_source_text_and_sets_separate_metadata() -> None:
+    """Record the source label's meaning without changing the note body."""
+    note = extract_footnote(
+        _tag(_NOTE_LINK),
+        {"note1a": lds_models.Footnote(id="note1a", text="<p>GR\u00a0sandal strap.</p>")},
+    )[0]
+    assert note.content == ["GR\u00a0sandal strap."]
+    assert note.sub_type == "x-source-lang-grc"
+    assert getattr(note.type_value, "value", note.type_value) == "alternative"
+
+
+def test_reviewed_two_language_note_keeps_one_note_with_two_segments() -> None:
+    """Assign source languages to their separate readings without splitting the note."""
+    note = extract_footnote(
+        _tag(_NOTE_LINK),
+        {"note1a": lds_models.Footnote(id="note1a", text="<p>HEB\u00a0gods; GR\u00a0angels.</p>")},
+    )[0]
+    assert len(note.content) == 2
+    assert note.content[0].sub_type == "x-source-lang-heb"
+    assert note.content[0].content == ["HEB\u00a0gods; "]
+    assert note.content[1].sub_type == "x-source-lang-grc"
+    assert note.content[1].content == ["GR\u00a0angels."]

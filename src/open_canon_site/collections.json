@@ -9,7 +9,7 @@
   },
   {
     "name": "Ethiopic Orthodox (Ge'ez) Canon",
-    "work_ids": ["1En", "Jub"]
+    "osis_ids": ["1En", "Jub", "4Bar", "1Meq", "2Meq", "3Meq", "Rep", "AddJer", "PsJos"]
   },
   {
     "name": "Enochian Literature",

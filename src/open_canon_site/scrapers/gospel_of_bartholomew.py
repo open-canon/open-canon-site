@@ -556,8 +556,15 @@ def _add_variant(
         None,
     )
     if existing is None:
+        source_code = {"Greek": "grc", "Latin 1": "lat", "Latin 2": "lat"}.get(language)
         verse.content.append(
-            pyosis.NoteCt(type_value="variant", n=language, lang="en", content=[text])
+            pyosis.NoteCt(
+                type_value="variant",
+                sub_type=f"x-source-lang-{source_code}" if source_code else None,
+                n=language,
+                lang="en",
+                content=[text],
+            )
         )
     elif text and text not in existing.content:
         existing.content[0] = normalize_whitespace(existing.content[0] + " " + text)

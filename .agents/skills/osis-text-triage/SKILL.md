@@ -123,52 +123,39 @@ checking the source, not by guessing:
 Triage at the level of the pattern, not the instance: if `( Acts 3:21)` has a stray
 space because a link was stripped, every stripped link probably does too.
 
-### Variant apparatus and versification
+### Source-language and witness notes
 
-For editions that print parallel readings or manuscript witnesses, keep the selected
-base reading in its verse and put each source-text or manuscript alternative in an
-OSIS `<note type="variant">` attached to that same verse. Use one note per source language or named witness per
-verse, with `n` identifying the source (for example `Latin 2`, `Slavonic`, `Vienna MS`,
-or `Jerusalem MS`). If several fragments from one witness occur in the same verse,
-combine them in that one note. Keep the note's `xml:lang` set to the language of the
-transcribed note text; a translation of a Latin witness is still English text.
+Classify from the source, following the OSIS 2.1.1 User's Manual §8.3 and Appendix
+B.2.8. Use `variant` for an underlying source-text or manuscript difference,
+`alternative` for another translation of the same source, `translation` for a
+translation discussion, and `explanation` for a brief gloss. Use the exact OSIS
+types and prefix custom types with `x-`. Leave an uncertain classification open;
+never infer a manuscript variant merely from a language label or invent a witness
+citation. Section 8.3 uses alternative more broadly, but use the Appendix's more
+specific distinction consistently. Consider `<rdg>` for actual readings when the
+schema and renderer support it; its `witness` takes an OSIS reference.
 
-Classify notes by purpose using the [OSIS 2.1.1 User's Manual](https://crosswire.org/osis/OSIS%202.1.1%20User%20Manual%2006March2006.pdf), section 8.3 and
-Appendix B.2.8: use `variant` for differences in the underlying source text or
-manuscript witnesses; use `alternative` for an alternative translation of the
-same source reading, `translation` for discussion of a translation decision, and
-`explanation` for a brief explanatory gloss, as appropriate. Section 8.3 describes
-`alternative` broadly enough to include manuscript variation, while Appendix B.2.8
-draws a sharper distinction; follow the Appendix distinction consistently. A note
-such as `GR sandal strap` is not necessarily a manuscript variant: inspect the
-source before assigning a type. Cite the witness formally when available, and do
-not invent a citation or a certainty the source does not provide. Consider `<rdg>`
-for structured readings when supported by the schema and renderer. Use the OSIS
-type values exactly and prefix custom types with `x-`.
+Preserve the note-text language in `xml:lang`. For a note about one known source
+language, encode its ISO 639-3 code separately as `subType="x-source-lang-XXX"`
+(e.g. `x-source-lang-lat`), preserving a source or witness label in `n`. Do not
+replace an existing unrelated subtype or infer a specific language without evidence.
+Keep formal citations supplied by the edition and retain the edition's exact label.
+When one note discusses multiple source languages, keep the note together and
+wrap each language-specific passage in `<seg type="x-source-reading"
+subType="x-source-lang-XXX">` for its source language. This metadata describes
+the source under discussion, not the language of the English segment; retain the
+note's actual `xml:lang`. Keep spaces within adjacent segments when necessary for
+pyosis to preserve them. Leave shared explanatory text and references outside the
+segments. Validate schema compatibility and round-trip the generated OSIS with pyosis.
 
-Preserve the source language and any
-manuscript or witness identifier separately from the language in which the note is
-written. Prefer ISO language codes for source languages where the data model supports
-them; do not set `xml:lang` to the source language when the note itself is in
-English. Preserve existing labels until the site supports structured source-language
-metadata (see issue #170), and do not infer a specific language without evidence.
-
-When checking rendered language labels, use the standard works conventions: `grc` →
-GR, `lat` → LAT, `heb` → HEB, Aramaic codes such as `arc`, `tmr`, `jpa`, `oar`,
-and `sam` → ARAM, `syc` → SYR, `gez` → GEZ, `chu` → SLA, `cop` → COP,
-`kat` or `geo` → GEO, `got` → GOT, `ara` → ARA, `akk` → AKK, `ang` → OLD ENG,
-and `uga` → UGA. Labels should be small,
-uppercase, slightly grey serif text. Retain the underlying language code and any
-distinct witness designation even when labels share the same display abbreviation.
-
-Use the edition's printed verse numbers in both `osisID` and `n`; never renumber verses
-by counting scraper output blocks. Split a source paragraph when it contains multiple
-printed verse numbers. Keep a combined printed range as a range, and represent an
-explicit omission as a note on that verse rather than silently dropping the number.
-When variant punctuation spans source paragraphs, keep following it until its closing
-mark so the alternative remains attached to the right verse. Move witness labels and
-readings out of the base text together, including parenthetical and bracketed readings.
-
+The renderer displays the source language as a small muted serif abbreviation:
+`grc` GR, `lat` LAT, `heb` HEB, `arc`/`tmr`/`jpa`/`oar`/`sam` ARAM, `syc` SYR,
+`gez` GEZ, `chu` SLA, `cop` COP, `kat`/`geo` GEO, `got` GOT, `ara` ARA,
+`akk` AKK, `ang` OLD ENG and `uga` UGA. Preserve the individual code even where
+several share a display label. When both a language and witness are known, render
+both, e.g. `LAT Latin 2: text`. For uncertain or unknown source languages preserve
+the source label and do not invent a code. Check multiple notes on a verse and
+ensure a label already in the note text is not duplicated.
 
 ### 3. Fix in the scraper, never in the XML
 

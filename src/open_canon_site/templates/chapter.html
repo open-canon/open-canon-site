@@ -145,7 +145,11 @@
         {% for note in notes %}
         <div class="note-item"
              id="note-{{ note.id }}"
-             data-verse="{{ note.verse_id }}">
+             data-verse="{{ note.verse_id }}"
+             {% if note.source_language %}data-source-language="{{ note.source_language }}"{% endif %}
+             {% if note.note_type %}data-note-type="{{ note.note_type }}"{% endif %}
+             {% if note.text_language %}data-note-language="{{ note.text_language }}"{% endif %}
+             {% if note.source_label %}data-source-label="{{ note.source_label }}"{% endif %}>
           <div class="note-verse-ref">{{ note.verse_id }}</div>
           <div class="note-text">{{ note.html | safe }}</div>
         </div>
