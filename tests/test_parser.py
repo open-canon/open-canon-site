@@ -716,3 +716,23 @@ def test_source_metadata_survives_pyosis_serialization():
     assert (note.source_language, note.source_label, note.text_language, note.note_type) == (
         "lat", "Latin 2", "en", "variant"
     )
+
+
+def test_scoped_language_notes_survive_pyosis_and_keep_spacing():
+    """The two readings retain separate source codes and their intervening space."""
+    from open_canon_site.renderer import render_note_content
+
+    body = (
+        '<div type="book" osisID="B"><div type="chapter" osisID="B.1">'
+        '<verse osisID="B.1.1">Text<note>'
+        '<seg type="x-source-reading" subType="x-source-lang-heb">HEB\u00a0gods; </seg>'
+        '<seg type="x-source-reading" subType="x-source-lang-grc">GR\u00a0angels.</seg>'
+        '</note></verse></div></div>'
+    )
+    xml = pyosis.OsisXML.from_xml(_make_osis_xml(body))
+    round_trip = pyosis.OsisXML.from_xml(xml.to_xml())
+    note = parse_osis_text(round_trip.osis.osis_text).divisions[0].chapters[0].verses[0].notes[0]
+    result = render_note_content(note.content)
+    assert 'data-source-language="heb"' in result
+    assert 'data-source-language="grc"' in result
+    assert 'gods; </span><span' in result

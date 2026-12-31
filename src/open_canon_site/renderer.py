@@ -127,6 +127,22 @@ def _render_item(item: Any, nc: list[int]) -> str:
     if isinstance(item, ForeignCt):
         return f'<em class="foreign">{render_content(item.content, nc)}</em>'
     if isinstance(item, SegCt):
+        subtype = item.sub_type or ""
+        kind = getattr(item.type_value, "value", item.type_value)
+        if kind == "x-source-reading" and re.fullmatch(r"x-source-lang-[a-zA-Z]{3}", subtype):
+            code = subtype.removeprefix("x-source-lang-").lower()
+            abbreviation = _SOURCE_LANGUAGES.get(code)
+            contents = list(item.content)
+            prefix = ""
+            if abbreviation and contents and isinstance(contents[0], str):
+                match = re.match(r"^(GR|HEB)(\s+)", contents[0])
+                if match and match.group(1) == abbreviation:
+                    prefix = (
+                        f'<span class="note-source-language">{html.escape(abbreviation)}</span>'
+                    )
+                    contents[0] = match.group(2) + contents[0][match.end():]
+            return (f'<span class="seg note-source-reading" data-source-language="{code}">'
+                    f'{prefix}{render_content(contents, nc)}</span>')
         return f'<span class="seg">{render_content(item.content, nc)}</span>'
     if isinstance(item, RdgCt):
         return render_content(item.content, nc)

@@ -140,7 +140,13 @@ language, encode its ISO 639-3 code separately as `subType="x-source-lang-XXX"`
 (e.g. `x-source-lang-lat`), preserving a source or witness label in `n`. Do not
 replace an existing unrelated subtype or infer a specific language without evidence.
 Keep formal citations supplied by the edition and retain the edition's exact label.
-Validate schema compatibility and round-trip the generated OSIS with pyosis.
+When one note discusses multiple source languages, keep the note together and
+wrap each language-specific passage in `<seg type="x-source-reading"
+subType="x-source-lang-XXX">` for its source language. This metadata describes
+the source under discussion, not the language of the English segment; retain the
+note's actual `xml:lang`. Keep spaces within adjacent segments when necessary for
+pyosis to preserve them. Leave shared explanatory text and references outside the
+segments. Validate schema compatibility and round-trip the generated OSIS with pyosis.
 
 The renderer displays the source language as a small muted serif abbreviation:
 `grc` GR, `lat` LAT, `heb` HEB, `arc`/`tmr`/`jpa`/`oar`/`sam` ARAM, `syc` SYR,

@@ -227,3 +227,22 @@ def test_note_literal_language_prefix_is_rendered_once():
         '<span class="note-source-language">HEB</span> expanse.'
     )
     assert render_note_content(["GR\u00a0sandal strap."]) == "GR\u00a0sandal strap."
+
+
+def test_scoped_source_readings_keep_labels_in_place():
+    from pyosis.generated import SegCt
+
+    items = [
+        SegCt(
+            type_value="x-source-reading", sub_type="x-source-lang-heb", content=["HEB\u00a0gods;"]
+        ),
+        " ",
+        SegCt(
+            type_value="x-source-reading", sub_type="x-source-lang-grc", content=["GR\u00a0angels."]
+        ),
+    ]
+    rendered = render_note_content(items)
+    assert 'data-source-language="heb"' in rendered
+    assert 'data-source-language="grc"' in rendered
+    assert '<span class="note-source-language">HEB</span>\u00a0gods;' in rendered
+    assert '<span class="note-source-language">GR</span>\u00a0angels.' in rendered

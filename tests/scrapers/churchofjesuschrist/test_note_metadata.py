@@ -21,8 +21,17 @@ def test_migration_preserves_note_body_is_idempotent_and_leaves_unknowns():
               '<note canonical="false" TEIform="note">HEB\u00a0gods; GR\u00a0angels.</note>'
               '<note canonical="false" TEIform="note">OR\u00a0other.</note></osis>')
     after, count = migrate_archived_xml(before)
-    assert count == 1
+    assert count == 2
     assert ('<note canonical="false" TEIform="note" type="alternative" '
             'subType="x-source-lang-grc">GR\u00a0sandal strap.</note>') in after
-    assert before.split('</note>', 1)[1] == after.split('</note>', 1)[1]
+    assert ('<seg type="x-source-reading" subType="x-source-lang-heb">HEB\u00a0gods; </seg>'
+            '<seg type="x-source-reading" subType="x-source-lang-grc">GR\u00a0angels.</seg>') in after
+    assert '<note canonical="false" TEIform="note">OR\u00a0other.</note>' in after
     assert migrate_archived_xml(after) == (after, 0)
+
+
+def test_reviewed_notes_are_matched_by_the_complete_source_text():
+    """Apply the review only to exactly the text the review considered."""
+    reviewed = 'HEB\u00a0probably “consolation,” from verb naham, “be sorry, console oneself.”'
+    assert source_metadata(reviewed) == ("heb", "explanation")
+    assert source_metadata(reviewed + " Revised.") == ("heb", None)
