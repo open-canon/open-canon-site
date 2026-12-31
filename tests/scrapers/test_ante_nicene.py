@@ -5,9 +5,19 @@ from pathlib import Path
 import pytest
 from bs4 import BeautifulSoup
 from open_canon_site.parser import parse_osis_file
-from open_canon_site.scrapers.ante_nicene import MOSES, ZOSIMUS, _paragraph, parse_book
+from open_canon_site.scrapers.ante_nicene import MOSES, ZOSIMUS, _note, _paragraph, parse_book
 
 DOCUMENTS = Path(__file__).resolve().parents[2] / "open-canon-osis-documents"
+
+
+def test_notes_distinguish_manuscript_and_translation_alternatives():
+    """Keep manuscript variants distinct from translations and ordinary explanations."""
+    variant = _note("One ms. adds: And Adam lived 930 years.")
+    alternative = _note("Or, plagues.")
+    explanation = _note("i.e., of the garden.")
+    assert (variant.type_value, variant.sub_type) == ("variant", "x-source-lang-grc")
+    assert (alternative.type_value, alternative.sub_type) == ("alternative", "x-source-lang-grc")
+    assert (explanation.type_value, explanation.sub_type) == ("explanation", None)
 
 
 def test_mixed_content_preserves_spaces_and_note_position():

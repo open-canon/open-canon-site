@@ -32,6 +32,39 @@ TITLES = {
 }
 
 
+def _note(text: str) -> pyosis.NoteCt:
+    """Classify the edition's notes without inferring a manuscript witness.
+
+    Returns:
+        The note with its reviewed OSIS type and, where clear, source language.
+    """
+    variant_prefixes = (
+        "There is great variety as to these names", "One ms. adds:", "One ms. has:",
+        "Perhaps for ἴσον", "C has:", "C has,", "I have read ταχυνθήσει",
+        "The text has ματαίοις", "Inserted from", "ms. B.",
+        "Perhaps τάφον", "The text has πονήσαντα", "The last clause is not in C",
+        "ms. A here ends", "The mss. originally had", "Probably the reading should be",
+        "ms. D ends",
+    )
+    if text.startswith(variant_prefixes):
+        kind = "variant"
+    elif text.startswith(("Or,", "Lit.,", "Lit,")):
+        kind = "alternative"
+    elif text.startswith("It seems to be settled") or text.startswith("This is after the version"):
+        kind = "translation"
+    else:
+        kind = "explanation"
+    # The text is a Greek edition; mixed Greek/Hebrew and Greek/Arabic notes
+    # cannot be described by a single source-language code.
+    greek = kind in {"alternative", "variant"}
+    return pyosis.NoteCt(
+        type_value=kind,
+        sub_type="x-source-lang-grc" if greek else None,
+        lang="en",
+        content=[text],
+    )
+
+
 def _paragraph(p: Tag, notes: dict[str, str]) -> pyosis.PCt:
     """Keep the edition's emphasis and place each note at its call site.
 
@@ -48,7 +81,7 @@ def _paragraph(p: Tag, notes: dict[str, str]) -> pyosis.PCt:
             key = anchor["href"].split("#")[-1] if anchor else ""
             if not notes.get(key):
                 raise ValueError(f"Missing footnote: {key}")
-            parts.append(pyosis.NoteCt(type_value="explanation", content=[notes.pop(key)]))
+            parts.append(_note(notes.pop(key)))
         elif isinstance(item, Tag) and item.name == "i":
             parts.append(pyosis.HiCt(type_value="italic", content=[item.get_text()]))
         else:

@@ -10,6 +10,7 @@ from open_canon_site.scrapers.churchofjesuschrist.living_christ import SPEC as L
 from open_canon_site.scrapers.churchofjesuschrist.proclamations import SPEC as LDS_PROCLAMATIONS
 from open_canon_site.scrapers.churchofjesuschrist.standard_works import SPEC as LDS_STANDARD_WORKS
 from open_canon_site.scrapers.ebible.kjv_apocrypha import SPEC as KJV_APOCRYPHA
+from open_canon_site.scrapers.gospel_of_bartholomew import SPEC as GOSPEL_OF_BARTHOLOMEW
 from open_canon_site.scrapers.gutenberg.elias import SPEC as ELIAS
 from open_canon_site.scrapers.lecturesonfaith.lectures_on_faith import SPEC as LECTURES_ON_FAITH
 from open_canon_site.scrapers.nauvoo_sermons import SPEC as NAUVOO_SERMONS
@@ -51,6 +52,7 @@ SCRAPERS: tuple[ScraperSpec, ...] = (
     NAUVOO_SERMONS,
     ELIAS,
     *ANTE_NICENE,
+    GOSPEL_OF_BARTHOLOMEW,
     APOCALYPSE_PETER,
     APPAREL,
 )

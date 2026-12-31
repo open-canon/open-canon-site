@@ -2,6 +2,14 @@
 
 <!-- version list -->
 
+## v1.23.0 (2026-12-31)
+
+### Features
+
+- **texts**: Add the Apocalypse of Moses and History of the Rechabites
+  ([`2cc5ec8`](https://github.com/open-canon/open-canon-site/commit/2cc5ec8d7e82809af30dbc76016feb69435b8554))
+
+
 ## v1.22.0 (2026-12-31)
 
 ### Bug Fixes
