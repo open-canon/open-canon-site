@@ -1,49 +1,35 @@
-"""Tests for 3 Baruch's prologue, source numbering and chapter synopses."""
+"""Regression checks for the Hughes 3 Baruch transcription and verse boundaries."""
 
+import re
 from pathlib import Path
 
 import pytest
 from bs4 import BeautifulSoup
 from open_canon_site.parser import parse_osis_file
-from open_canon_site.scrapers.three_baruch import FILENAME, ROW_COUNTS, parse_book
+from open_canon_site.scrapers._osis import normalize_whitespace
+from open_canon_site.scrapers.three_baruch import FILENAME, parse_book
+from open_canon_site.scrapers.three_baruch_boundaries import VERSE_STARTS
+
+FIXTURE = Path(__file__).parent / "fixtures/three_baruch_source.html"
 
 
 def _html() -> str:
-    """Build source-shaped rows with navigation distinct from the transcribed text.
+    """Read the source-shaped fixture for all 18 pages.
 
     Returns:
-        A small complete page with one descriptive heading.
+        The HTML fixture.
     """
-    parts = ["<div>Download</div>"]
-    fixture = BeautifulSoup(
-        (Path(__file__).parent / "fixtures/three_baruch_chapters_2_3.html").read_text(),
-        "html.parser",
-    )
-    for page, count in enumerate(ROW_COUNTS, 1):
-        title = f"Chapter {page - 1}." if page > 1 else "Prologue"
-        if page == 4:
-            title += " The Second Heaven"
-        parts.append(f'<div class="fa-chap" id="c{page}">{title}</div>')
-        for n in range(1, count + 1):
-            row = fixture.select_one(f"#s{page}-{n}")
-            if row:
-                parts.append(str(row))
-                continue
-            parts.append(
-                f'<div class="fa-row" id="s{page}-{n}"><div class="fa-num">{page}.{n}</div>'
-                f'<div class="fa-col" lang="en">Paragraph {n} &amp; words.</div></div>'
-            )
-    return "".join(parts)
+    return FIXTURE.read_text()
 
 
 def test_page_numbers_do_not_shift_chapter_titles():
-    """A prologue precedes chapter 1 and the heading detail becomes a summary."""
+    """A prologue precedes chapter 1 and heading detail becomes a summary."""
     book = parse_book(_html())
     prologue, first, _, third = book.content[1:5]
     assert prologue.osis_id == ["3Bar.Prologue"]
     assert first.osis_id == ["3Bar.1"]
     assert first.content[0].content == ["Chapter 1"]
-    assert first.content[2].content == ["Paragraph 2 & words."]
+    assert first.content[2].content[0].startswith("Lord, why didst Thou")
     assert third.content[0].content == ["Chapter 3"]
     assert third.content[1].content[0].content == ["The Second Heaven"]
 
@@ -56,62 +42,50 @@ def test_source_order(old, new):
 
 
 def test_whole_translation():
-    """Retain unnumbered passages, combined numbers and the last doxology."""
+    """Render the three-verse prologue, 17 chapters and final doxology."""
     document = Path(__file__).resolve().parents[2] / "open-canon-osis-documents" / FILENAME
     (book,) = parse_osis_file(document).divisions
     assert [c.number for c in book.chapters] == ["", *map(str, range(1, 18))]
-    assert sum(len(c.verses) for c in book.chapters) == 76
-    assert [(v.number, v.content[0]) for v in book.chapters[0].verses] == [
-        (
-            "1",
-            "A narrative and revelation of Baruch, concerning those ineffable things which he saw by command of God. Bless Thou, O Lord.",
-        ),
-        (
-            "2",
-            "A revelation of Baruch, who stood upon the river Gel weeping over the captivity of Jerusalem, when also Abimelech was preserved by the hand of God, at the farm of Agrippa.",
-        ),
-        ("3", "And he was sitting thus at the beautiful gates, where the Holy of holies lay."),
-    ]
-    assert book.chapters[4].verses[0].number == "1–8"
-    assert any(
-        "Noah" in str(c.body) or "Noah" in str([v.content for v in c.verses]) for c in book.chapters
-    )
+    assert len(book.chapters[0].verses) == 3
+    assert sum(len(c.verses) for c in book.chapters) == 129
+    assert book.chapters[0].verses[0].content[0].startswith("A narrative and revelation")
     assert any(v.content[-1].strip().endswith("Amen.") for v in book.chapters[-1].verses)
 
 
-def test_numbered_verses_in_prologue_and_chapters_are_separate():
-    """Split printed inline verse markers while keeping unnumbered prose paragraphs."""
-    source = (
-        _html()
-        .replace(
-            'lang="en">Paragraph 1 &amp; words.',
-            'lang="en">1. First verse. 2. Second verse. 3. Third verse.',
-            1,
-        )
-        .replace(
-            'lang="en">Paragraph 2 &amp; words.',
-            'lang="en">1. – 2. Grouped opening. 3. Third verse.',
-            1,
-        )
-    )
-    prologue, first = parse_book(source).content[1:3]
-    assert [(v.osis_id, v.n) for v in prologue.content[1:]] == [
-        (["3Bar.0.1"], "1"),
-        (["3Bar.0.2"], "2"),
-        (["3Bar.0.3"], "3"),
-    ]
-    assert [(v.osis_id, v.n) for v in first.content if hasattr(v, "osis_id") and v.osis_id] == [
-        (["3Bar.1.1", "3Bar.1.2"], "1–2"),
-        (["3Bar.1.3"], "3"),
-    ]
-
-
-def test_printed_verse_boundaries_in_first_and_second_heavens():
-    """Restore scan-verified markers missing from the online transcription."""
+def test_numbered_verses_preserve_source_readings_and_reference_ids():
+    """Every chapter uses consecutive IDs and the selected reference boundaries."""
     book = parse_book(_html())
+    for chapter, anchors in VERSE_STARTS.items():
+        verses = [v for v in book.content[chapter + 1].content if getattr(v, "osis_id", [])]
+        assert len(verses) == len(anchors)
+        for number, (verse, anchor) in enumerate(zip(verses, anchors, strict=True), 1):
+            assert verse.osis_id == [f"3Bar.{chapter}.{number}"]
+            assert verse.n == str(number)
+            assert verse.content[0].startswith(anchor)
     second = book.content[3]
-    third = book.content[4]
-    assert [v.n for v in second.content[1:]] == ["1", "2", "3", "4", "5", "6–7"]
-    assert second.content[2].content[0].startswith("which no one")
-    assert [v.n for v in third.content[2:]] == [str(n) for n in range(1, 9)]
-    assert third.content[5].content[0].startswith("men, whose appearance")
+    assert second.content[2].content[0].startswith("And he took me and led me to the first heaven")
+    chapter4 = book.content[5]
+    verses4 = [v for v in chapter4.content if getattr(v, "osis_id", [])]
+    assert verses4[8].content[0].startswith("[And I Baruch")
+    chapter8 = book.content[9]
+    assert chapter8.content[-1].content[0].startswith("For, as we said before")
+
+
+def test_missing_anchor_is_rejected():
+    """Do not silently assign verse numbers after source wording changes."""
+    with pytest.raises(ValueError, match="verse anchor missing"):
+        parse_book(
+            _html().replace("And he took me and led me to the first heaven", "Changed source")
+        )
+
+
+def test_verse_segmentation_preserves_the_source_text():
+    """Rejoin every verse and compare it with the source apart from verse labels."""
+    book = parse_book(_html())
+    soup = BeautifulSoup(_html(), "html.parser")
+    for chapter in range(1, 18):
+        rows = soup.select(f'div.fa-row[id^="s{chapter + 1}-"] .fa-col[lang="en"]')
+        source = " ".join(normalize_whitespace(row.get_text()) for row in rows)
+        source = re.sub(r"(?<![\w.])\d{1,3}\.(?:\s*[–-]\s*\d{1,3}\.)?\s*", "", source)
+        verses = [v for v in book.content[chapter + 1].content if getattr(v, "osis_id", [])]
+        assert normalize_whitespace(" ".join(v.content[0] for v in verses)) == source

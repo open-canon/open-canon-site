@@ -16,6 +16,7 @@ from bs4 import BeautifulSoup
 from open_canon_site.scrapers._http import CachedHttpFetcher
 from open_canon_site.scrapers._osis import normalize_whitespace
 from open_canon_site.scrapers.base import ScraperSpec
+from open_canon_site.scrapers.three_baruch_boundaries import VERSE_STARTS
 
 WORK = "3-baruch"
 TITLE = "Greek Apocalypse of Baruch (3 Baruch)"
@@ -24,7 +25,8 @@ FILENAME = WORK + ".xml"
 EDITION = (
     "Translated by H. M. Hughes in R. H. Charles, ed., The Apocrypha and Pseudepigrapha "
     "of the Old Testament in English, vol. II (Oxford: Clarendon Press, 1913). "
-    "SermonIndex OCR transcription. Printed verse numbers and ranges are used where available. "
+    "SermonIndex OCR transcription. Verse boundaries follow the numbered Hughes transcription "
+    "at https://apocryphalibrary.weebly.com/3-baruch.html; verse 8:7 follows SermonIndex. "
     "Source: " + SOURCE
 )
 # Include every source row, even continuations that have no verse number.
@@ -70,6 +72,7 @@ def parse_book(html: str) -> pyosis.DivCt:
                 )
             )
         paragraphs = []
+        chapter_rows: list[str] = []
         row_number = 0
         for row in heading.find_next_siblings("div"):
             if "fa-chap" in row.get("class", []):
@@ -83,43 +86,9 @@ def parse_book(html: str) -> pyosis.DivCt:
             columns = row.select(".fa-col[lang=en]")
             if len(columns) != 1 or not (body := normalize_whitespace(columns[0].get_text())):
                 raise ValueError(f"Expected one English text at {row_id}")
-            if row_id == "s3-1":
-                # SermonIndex drops all the chapter 2 verse markers. Restore the
-                # line-position markers printed in Hughes (1913), p. 534.
-                for before, after in (
-                    (
-                        "And he took me and led me where the firmament",
-                        "1. And he took me and led me where the firmament",
-                    ),
-                    ("which no one can cross", "2. which no one can cross"),
-                    ("through it, and we entered", "3. through it, and we entered"),
-                    ("oxen, and the horns of stags", "4. oxen, and the horns of stags"),
-                    ("or what is its extent", "5. or what is its extent"),
-                    ("But I said, I pray thee show me", "But 6. – 7. I said, I pray thee show me"),
-                ):
-                    if body.count(before) != 1:
-                        raise ValueError(f"Chapter 2 source no longer matches: {before}")
-                    body = body.replace(before, after, 1)
-            if row_id == "s4-1":
-                for before, after in (
-                    ("And the angel of the Lord took me", "1. And the angel of the Lord took me"),
-                    ("also a door like the first", "2. also a door like the first"),
-                    (
-                        "a distance of about sixty days’ journey",
-                        "3. a distance of about sixty days’ journey",
-                    ),
-                    (
-                        "men, whose appearance was like that of dogs",
-                        "4. men, whose appearance was like that of dogs",
-                    ),
-                    ("the angel: I pray thee, Lord", "5. the angel: I pray thee, Lord"),
-                    ("continued to make bricks", "6. continued to make bricks"),
-                    ("had built the tower to the height", "7. had built the tower to the height"),
-                    ("brass, or of iron", "8. brass, or of iron"),
-                ):
-                    if body.count(before) != 1:
-                        raise ValueError(f"Chapter 3 source no longer matches: {before}")
-                    body = body.replace(before, after, 1)
+            if chapter:
+                chapter_rows.append(body)
+                continue
             # Charles marks verses inline in the transcription. Split only on a
             # numbered marker followed by prose; ranges remain identified in n.
             # Adjacent labels such as 5. 6. identify a grouped verse range.
@@ -158,6 +127,8 @@ def parse_book(html: str) -> pyosis.DivCt:
             raise ValueError(
                 f"Incomplete {title}: expected {ROW_COUNTS[chapter]} source rows, got {row_number}"
             )
+        if chapter:
+            paragraphs = _numbered_chapter(chapter, chapter_rows)
         book.content.append(
             pyosis.DivCt(
                 type_value=pyosis.OsisDivs.CHAPTER if chapter else pyosis.OsisDivs.INTRODUCTION,
@@ -167,6 +138,41 @@ def parse_book(html: str) -> pyosis.DivCt:
             )
         )
     return book
+
+
+def _numbered_chapter(chapter: int, rows: list[str]) -> list[pyosis.VerseCt]:
+    """Split unchanged source prose at the reviewed verse-start anchors.
+
+    Returns:
+        Verses using the later transcription's numbering and the source's wording.
+
+    Raises:
+        ValueError: If source changes make a reviewed anchor missing or ambiguous.
+    """
+    text = " ".join(rows)
+    text = re.sub(r"(?<![\w.])\d{1,3}\.(?:\s*[–-]\s*\d{1,3}\.)?\s*", "", text)
+    positions = []
+    for anchor in VERSE_STARTS[chapter]:
+        if text.count(anchor) != 1:
+            raise ValueError(f"Chapter {chapter} verse anchor missing or ambiguous: {anchor!r}")
+        positions.append(text.index(anchor))
+    if positions != sorted(set(positions)) or text[: positions[0]].strip():
+        raise ValueError(f"Chapter {chapter} verse anchors out of source order")
+    result = []
+    for index, start in enumerate(positions):
+        end = positions[index + 1] if index + 1 < len(positions) else len(text)
+        reading = text[start:end].strip()
+        if not reading:
+            raise ValueError(f"Empty chapter {chapter} verse {index + 1}")
+        result.append(
+            pyosis.VerseCt(
+                osis_id=[f"3Bar.{chapter}.{index + 1}"],
+                n=str(index + 1),
+                canonical=True,
+                content=[reading],
+            )
+        )
+    return result
 
 
 def run(args: argparse.Namespace) -> list[Path]:
